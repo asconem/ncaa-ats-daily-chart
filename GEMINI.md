@@ -52,7 +52,12 @@ Every generated chart (Web UI, `.xlsx`, and `.pdf`) has the exact 8-column struc
   - `build_team_mappers.py`: Fetches live ESPN D1 teams and TeamRankings ATS table, validates the 365-to-365 bijection, and writes the `config/` JSON files.
   - `verify_team_mappers.py`: Offline and `--live` verification CLI.
 - `tests/`
-  - `test_team_mapper.py`: `unittest` regression suite (13 tests covering bijection integrity, collision detection, non-D1 rejection, scraper parsing, and chart rules).
+  - `test_team_mapper.py`: Bijection integrity, collision detection, non-D1 rejection, and sync validation tests.
+  - `test_espn_scraper.py`: Odds/spread parsing (`PK`, favorites, `homeTeamOdds`/`awayTeamOdds` fallbacks) and chronological scoreboard parsing.
+  - `test_teamrankings_scraper.py`: HTML table parsing (4/5-column layouts, `--` placeholders, duplicate/empty table guards) and HTTP error handling.
+  - `test_processor.py`: Spread formatting and chart derivation rules (including D1 `0.0%` vs non-D1 `N/A` selection).
+  - `test_exporters.py`: `.xlsx` (`openpyxl` workbook structure, fonts, borders, widths) and `.pdf` (`reportlab` `%PDF-` signature) verification.
+  - `test_app.py`: FastAPI endpoint tests (`/`, `/api/chart`, `/api/export/excel`, `/api/export/pdf`) and `HTTPException(500)` error handling.
 
 ---
 

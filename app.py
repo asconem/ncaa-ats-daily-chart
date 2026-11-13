@@ -18,7 +18,7 @@ templates = Jinja2Templates(directory="templates")
 async def index(request: Request, date: Optional[str] = None):
     if not date:
         date = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
-    return templates.TemplateResponse("index.html", {"request": request, "selected_date": date})
+    return templates.TemplateResponse(request, "index.html", {"selected_date": date})
 
 
 @app.get("/api/chart")
