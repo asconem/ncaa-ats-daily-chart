@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-13T23:58:33.583692+00:00",
+  "updated_at": "2026-11-13T23:59:03.352795+00:00",
   "metadata": {},
   "rows": [
     {
@@ -93,9 +93,9 @@
       "_away_matched": "N Alabama",
       "_home_matched": "Miami",
       "_away_score": 47,
-      "_home_score": 88,
+      "_home_score": 91,
       "_is_final": false,
-      "_status_detail": "1:14 - 2nd Half",
+      "_status_detail": "1:11 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
