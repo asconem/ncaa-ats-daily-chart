@@ -17,3 +17,5 @@ output/
 *.xlsx
 *.pdf
 .DS_Store
+.vercel
+.env*
