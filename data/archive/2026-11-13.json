@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-13T23:59:03.352795+00:00",
+  "updated_at": "2026-11-13T23:59:34.201946+00:00",
   "metadata": {},
   "rows": [
     {
@@ -92,10 +92,10 @@
       "_home_canonical": "University of Miami",
       "_away_matched": "N Alabama",
       "_home_matched": "Miami",
-      "_away_score": 47,
+      "_away_score": 49,
       "_home_score": 91,
       "_is_final": false,
-      "_status_detail": "1:11 - 2nd Half",
+      "_status_detail": "0:36 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -124,7 +124,7 @@
       "_home_canonical": "Florida State University",
       "_away_matched": "Texas A&M-CC",
       "_home_matched": "Florida St",
-      "_away_score": 46,
+      "_away_score": 47,
       "_home_score": 71,
       "_is_final": false,
       "_status_detail": "7:44 - 2nd Half",
@@ -221,9 +221,9 @@
       "_away_matched": "Pittsburgh",
       "_home_matched": "Butler",
       "_away_score": 19,
-      "_home_score": 23,
+      "_home_score": 26,
       "_is_final": false,
-      "_status_detail": "8:19 - 1st Half",
+      "_status_detail": "7:53 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
