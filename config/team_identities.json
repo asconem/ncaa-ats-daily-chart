@@ -1,0 +1,1865 @@
+{
+  "103": {
+    "aliases": [],
+    "ats_name": "Boston College",
+    "canonical_name": "Boston College"
+  },
+  "104": {
+    "aliases": [],
+    "ats_name": "Boston U",
+    "canonical_name": "Boston University"
+  },
+  "107": {
+    "aliases": [],
+    "ats_name": "Holy Cross",
+    "canonical_name": "College of the Holy Cross"
+  },
+  "108": {
+    "aliases": [],
+    "ats_name": "Harvard",
+    "canonical_name": "Harvard University"
+  },
+  "111": {
+    "aliases": [],
+    "ats_name": "Northeastern",
+    "canonical_name": "Northeastern University"
+  },
+  "112358": {
+    "aliases": [],
+    "ats_name": "LIU",
+    "canonical_name": "Long Island University"
+  },
+  "113": {
+    "aliases": [],
+    "ats_name": "UMass",
+    "canonical_name": "University of Massachusetts Amherst"
+  },
+  "116": {
+    "aliases": [],
+    "ats_name": "Mt St Mary's",
+    "canonical_name": "Mount St. Mary's University"
+  },
+  "119": {
+    "aliases": [],
+    "ats_name": "Towson",
+    "canonical_name": "Towson University"
+  },
+  "12": {
+    "aliases": [],
+    "ats_name": "Arizona",
+    "canonical_name": "University of Arizona"
+  },
+  "120": {
+    "aliases": [],
+    "ats_name": "Maryland",
+    "canonical_name": "University of Maryland, College Park"
+  },
+  "127": {
+    "aliases": [],
+    "ats_name": "Michigan St",
+    "canonical_name": "Michigan State University"
+  },
+  "13": {
+    "aliases": [],
+    "ats_name": "Cal Poly",
+    "canonical_name": "California Polytechnic State University, San Luis Obispo"
+  },
+  "130": {
+    "aliases": [],
+    "ats_name": "Michigan",
+    "canonical_name": "University of Michigan"
+  },
+  "135": {
+    "aliases": [],
+    "ats_name": "Minnesota",
+    "canonical_name": "University of Minnesota Twin Cities"
+  },
+  "139": {
+    "aliases": [],
+    "ats_name": "Saint Louis",
+    "canonical_name": "Saint Louis University"
+  },
+  "140": {
+    "aliases": [
+      "UMKC"
+    ],
+    "ats_name": "Kansas City",
+    "canonical_name": "University of Missouri-Kansas City"
+  },
+  "142": {
+    "aliases": [],
+    "ats_name": "Missouri",
+    "canonical_name": "University of Missouri"
+  },
+  "145": {
+    "aliases": [
+      "Mississippi"
+    ],
+    "ats_name": "Mississippi",
+    "canonical_name": "University of Mississippi"
+  },
+  "147": {
+    "aliases": [],
+    "ats_name": "Montana St",
+    "canonical_name": "Montana State University"
+  },
+  "149": {
+    "aliases": [],
+    "ats_name": "Montana",
+    "canonical_name": "University of Montana"
+  },
+  "150": {
+    "aliases": [],
+    "ats_name": "Duke",
+    "canonical_name": "Duke University"
+  },
+  "151": {
+    "aliases": [],
+    "ats_name": "E Carolina",
+    "canonical_name": "East Carolina University"
+  },
+  "152": {
+    "aliases": [],
+    "ats_name": "NC State",
+    "canonical_name": "North Carolina State University"
+  },
+  "153": {
+    "aliases": [],
+    "ats_name": "North Carolina",
+    "canonical_name": "University of North Carolina at Chapel Hill"
+  },
+  "154": {
+    "aliases": [],
+    "ats_name": "Wake Forest",
+    "canonical_name": "Wake Forest University"
+  },
+  "155": {
+    "aliases": [],
+    "ats_name": "North Dakota",
+    "canonical_name": "University of North Dakota"
+  },
+  "156": {
+    "aliases": [],
+    "ats_name": "Creighton",
+    "canonical_name": "Creighton University"
+  },
+  "158": {
+    "aliases": [],
+    "ats_name": "Nebraska",
+    "canonical_name": "University of Nebraska-Lincoln"
+  },
+  "159": {
+    "aliases": [],
+    "ats_name": "Dartmouth",
+    "canonical_name": "Dartmouth College"
+  },
+  "16": {
+    "aliases": [],
+    "ats_name": "Sacramento St",
+    "canonical_name": "California State University, Sacramento"
+  },
+  "160": {
+    "aliases": [],
+    "ats_name": "New Hampshire",
+    "canonical_name": "University of New Hampshire"
+  },
+  "161": {
+    "aliases": [],
+    "ats_name": "F Dickinson",
+    "canonical_name": "Fairleigh Dickinson University"
+  },
+  "163": {
+    "aliases": [],
+    "ats_name": "Princeton",
+    "canonical_name": "Princeton University"
+  },
+  "164": {
+    "aliases": [],
+    "ats_name": "Rutgers",
+    "canonical_name": "Rutgers University-New Brunswick"
+  },
+  "166": {
+    "aliases": [],
+    "ats_name": "New Mexico St",
+    "canonical_name": "New Mexico State University"
+  },
+  "167": {
+    "aliases": [],
+    "ats_name": "New Mexico",
+    "canonical_name": "University of New Mexico"
+  },
+  "171": {
+    "aliases": [],
+    "ats_name": "Columbia",
+    "canonical_name": "Columbia University"
+  },
+  "172": {
+    "aliases": [],
+    "ats_name": "Cornell",
+    "canonical_name": "Cornell University"
+  },
+  "179": {
+    "aliases": [],
+    "ats_name": "St Bonaventure",
+    "canonical_name": "St. Bonaventure University"
+  },
+  "183": {
+    "aliases": [],
+    "ats_name": "Syracuse",
+    "canonical_name": "Syracuse University"
+  },
+  "189": {
+    "aliases": [],
+    "ats_name": "Bowling Green",
+    "canonical_name": "Bowling Green State University"
+  },
+  "193": {
+    "aliases": [],
+    "ats_name": "Miami OH",
+    "canonical_name": "Miami University"
+  },
+  "194": {
+    "aliases": [],
+    "ats_name": "Ohio St",
+    "canonical_name": "Ohio State University"
+  },
+  "195": {
+    "aliases": [],
+    "ats_name": "Ohio",
+    "canonical_name": "Ohio University"
+  },
+  "197": {
+    "aliases": [],
+    "ats_name": "Oklahoma St",
+    "canonical_name": "Oklahoma State University"
+  },
+  "198": {
+    "aliases": [],
+    "ats_name": "Oral Roberts",
+    "canonical_name": "Oral Roberts University"
+  },
+  "2": {
+    "aliases": [],
+    "ats_name": "Auburn",
+    "canonical_name": "Auburn University"
+  },
+  "2000": {
+    "aliases": [],
+    "ats_name": "Abl Christian",
+    "canonical_name": "Abilene Christian University"
+  },
+  "2005": {
+    "aliases": [],
+    "ats_name": "Air Force",
+    "canonical_name": "United States Air Force Academy"
+  },
+  "2006": {
+    "aliases": [],
+    "ats_name": "Akron",
+    "canonical_name": "University of Akron"
+  },
+  "201": {
+    "aliases": [],
+    "ats_name": "Oklahoma",
+    "canonical_name": "University of Oklahoma"
+  },
+  "2010": {
+    "aliases": [],
+    "ats_name": "Alabama A&M",
+    "canonical_name": "Alabama A&M University"
+  },
+  "2011": {
+    "aliases": [],
+    "ats_name": "Alabama St",
+    "canonical_name": "Alabama State University"
+  },
+  "2016": {
+    "aliases": [],
+    "ats_name": "Alcorn St",
+    "canonical_name": "Alcorn State University"
+  },
+  "202": {
+    "aliases": [],
+    "ats_name": "Tulsa",
+    "canonical_name": "University of Tulsa"
+  },
+  "2026": {
+    "aliases": [
+      "Appalachian State"
+    ],
+    "ats_name": "App State",
+    "canonical_name": "Appalachian State University"
+  },
+  "2029": {
+    "aliases": [],
+    "ats_name": "AR-Pine Bluff",
+    "canonical_name": "University of Arkansas at Pine Bluff"
+  },
+  "2031": {
+    "aliases": [],
+    "ats_name": "Little Rock",
+    "canonical_name": "University of Arkansas at Little Rock"
+  },
+  "2032": {
+    "aliases": [],
+    "ats_name": "Arkansas St",
+    "canonical_name": "Arkansas State University"
+  },
+  "204": {
+    "aliases": [],
+    "ats_name": "Oregon St",
+    "canonical_name": "Oregon State University"
+  },
+  "2046": {
+    "aliases": [],
+    "ats_name": "Austin Peay",
+    "canonical_name": "Austin Peay State University"
+  },
+  "2050": {
+    "aliases": [],
+    "ats_name": "Ball St",
+    "canonical_name": "Ball State University"
+  },
+  "2057": {
+    "aliases": [],
+    "ats_name": "Belmont",
+    "canonical_name": "Belmont University"
+  },
+  "2065": {
+    "aliases": [],
+    "ats_name": "Bethune",
+    "canonical_name": "Bethune-Cookman University"
+  },
+  "2066": {
+    "aliases": [],
+    "ats_name": "Binghamton",
+    "canonical_name": "Binghamton University"
+  },
+  "2083": {
+    "aliases": [],
+    "ats_name": "Bucknell",
+    "canonical_name": "Bucknell University"
+  },
+  "2084": {
+    "aliases": [],
+    "ats_name": "Buffalo",
+    "canonical_name": "University at Buffalo"
+  },
+  "2086": {
+    "aliases": [],
+    "ats_name": "Butler",
+    "canonical_name": "Butler University"
+  },
+  "2097": {
+    "aliases": [],
+    "ats_name": "Campbell",
+    "canonical_name": "Campbell University"
+  },
+  "2099": {
+    "aliases": [],
+    "ats_name": "Canisius",
+    "canonical_name": "Canisius University"
+  },
+  "21": {
+    "aliases": [],
+    "ats_name": "San Diego St",
+    "canonical_name": "San Diego State University"
+  },
+  "2110": {
+    "aliases": [],
+    "ats_name": "C Arkansas",
+    "canonical_name": "University of Central Arkansas"
+  },
+  "2115": {
+    "aliases": [],
+    "ats_name": "C Connecticut",
+    "canonical_name": "Central Connecticut State University"
+  },
+  "2116": {
+    "aliases": [],
+    "ats_name": "UCF",
+    "canonical_name": "University of Central Florida"
+  },
+  "2117": {
+    "aliases": [],
+    "ats_name": "C Michigan",
+    "canonical_name": "Central Michigan University"
+  },
+  "2127": {
+    "aliases": [],
+    "ats_name": "Charleston So",
+    "canonical_name": "Charleston Southern University"
+  },
+  "213": {
+    "aliases": [],
+    "ats_name": "Penn St",
+    "canonical_name": "Pennsylvania State University"
+  },
+  "2130": {
+    "aliases": [],
+    "ats_name": "Chicago St",
+    "canonical_name": "Chicago State University"
+  },
+  "2132": {
+    "aliases": [],
+    "ats_name": "Cincinnati",
+    "canonical_name": "University of Cincinnati"
+  },
+  "2142": {
+    "aliases": [],
+    "ats_name": "Colgate",
+    "canonical_name": "Colgate University"
+  },
+  "2154": {
+    "aliases": [],
+    "ats_name": "Coppin St",
+    "canonical_name": "Coppin State University"
+  },
+  "2166": {
+    "aliases": [],
+    "ats_name": "Davidson",
+    "canonical_name": "Davidson College"
+  },
+  "2168": {
+    "aliases": [],
+    "ats_name": "Dayton",
+    "canonical_name": "University of Dayton"
+  },
+  "2169": {
+    "aliases": [],
+    "ats_name": "Delaware St",
+    "canonical_name": "Delaware State University"
+  },
+  "2172": {
+    "aliases": [],
+    "ats_name": "Denver",
+    "canonical_name": "University of Denver"
+  },
+  "2174": {
+    "aliases": [],
+    "ats_name": "Detroit Mercy",
+    "canonical_name": "University of Detroit Mercy"
+  },
+  "218": {
+    "aliases": [],
+    "ats_name": "Temple",
+    "canonical_name": "Temple University"
+  },
+  "2181": {
+    "aliases": [],
+    "ats_name": "Drake",
+    "canonical_name": "Drake University"
+  },
+  "2182": {
+    "aliases": [],
+    "ats_name": "Drexel",
+    "canonical_name": "Drexel University"
+  },
+  "2184": {
+    "aliases": [],
+    "ats_name": "Duquesne",
+    "canonical_name": "Duquesne University"
+  },
+  "219": {
+    "aliases": [],
+    "ats_name": "Penn",
+    "canonical_name": "University of Pennsylvania"
+  },
+  "2193": {
+    "aliases": [],
+    "ats_name": "E Tennessee St",
+    "canonical_name": "East Tennessee State University"
+  },
+  "2197": {
+    "aliases": [],
+    "ats_name": "E Illinois",
+    "canonical_name": "Eastern Illinois University"
+  },
+  "2198": {
+    "aliases": [],
+    "ats_name": "E Kentucky",
+    "canonical_name": "Eastern Kentucky University"
+  },
+  "2199": {
+    "aliases": [],
+    "ats_name": "E Michigan",
+    "canonical_name": "Eastern Michigan University"
+  },
+  "221": {
+    "aliases": [],
+    "ats_name": "Pittsburgh",
+    "canonical_name": "University of Pittsburgh"
+  },
+  "2210": {
+    "aliases": [],
+    "ats_name": "Elon",
+    "canonical_name": "Elon University"
+  },
+  "2217": {
+    "aliases": [],
+    "ats_name": "Fairfield",
+    "canonical_name": "Fairfield University"
+  },
+  "222": {
+    "aliases": [],
+    "ats_name": "Villanova",
+    "canonical_name": "Villanova University"
+  },
+  "2226": {
+    "aliases": [],
+    "ats_name": "Florida Atlantic",
+    "canonical_name": "Florida Atlantic University"
+  },
+  "2229": {
+    "aliases": [],
+    "ats_name": "Florida Intl",
+    "canonical_name": "Florida International University"
+  },
+  "2230": {
+    "aliases": [],
+    "ats_name": "Fordham",
+    "canonical_name": "Fordham University"
+  },
+  "2239": {
+    "aliases": [],
+    "ats_name": "CS Fullerton",
+    "canonical_name": "California State University, Fullerton"
+  },
+  "2241": {
+    "aliases": [],
+    "ats_name": "Gardner-Webb",
+    "canonical_name": "Gardner-Webb University"
+  },
+  "2244": {
+    "aliases": [],
+    "ats_name": "George Mason",
+    "canonical_name": "George Mason University"
+  },
+  "2247": {
+    "aliases": [],
+    "ats_name": "Georgia St",
+    "canonical_name": "Georgia State University"
+  },
+  "225": {
+    "aliases": [],
+    "ats_name": "Brown",
+    "canonical_name": "Brown University"
+  },
+  "2250": {
+    "aliases": [],
+    "ats_name": "Gonzaga",
+    "canonical_name": "Gonzaga University"
+  },
+  "2253": {
+    "aliases": [],
+    "ats_name": "Grand Canyon",
+    "canonical_name": "Grand Canyon University"
+  },
+  "2261": {
+    "aliases": [],
+    "ats_name": "Hampton",
+    "canonical_name": "Hampton University"
+  },
+  "227": {
+    "aliases": [],
+    "ats_name": "Rhode Island",
+    "canonical_name": "University of Rhode Island"
+  },
+  "2272": {
+    "aliases": [],
+    "ats_name": "High Point",
+    "canonical_name": "High Point University"
+  },
+  "2275": {
+    "aliases": [],
+    "ats_name": "Hofstra",
+    "canonical_name": "Hofstra University"
+  },
+  "2277": {
+    "aliases": [],
+    "ats_name": "Hou Christian",
+    "canonical_name": "Houston Christian University"
+  },
+  "228": {
+    "aliases": [],
+    "ats_name": "Clemson",
+    "canonical_name": "Clemson University"
+  },
+  "2287": {
+    "aliases": [],
+    "ats_name": "Illinois St",
+    "canonical_name": "Illinois State University"
+  },
+  "2294": {
+    "aliases": [],
+    "ats_name": "Iowa",
+    "canonical_name": "University of Iowa"
+  },
+  "2296": {
+    "aliases": [],
+    "ats_name": "Jackson St",
+    "canonical_name": "Jackson State University"
+  },
+  "23": {
+    "aliases": [
+      "San Jose State"
+    ],
+    "ats_name": "San Jose St",
+    "canonical_name": "San José State University"
+  },
+  "2305": {
+    "aliases": [],
+    "ats_name": "Kansas",
+    "canonical_name": "University of Kansas"
+  },
+  "2306": {
+    "aliases": [],
+    "ats_name": "Kansas St",
+    "canonical_name": "Kansas State University"
+  },
+  "2309": {
+    "aliases": [],
+    "ats_name": "Kent St",
+    "canonical_name": "Kent State University"
+  },
+  "231": {
+    "aliases": [],
+    "ats_name": "Furman",
+    "canonical_name": "Furman University"
+  },
+  "232": {
+    "aliases": [
+      "College of Charleston"
+    ],
+    "ats_name": "Charleston",
+    "canonical_name": "College of Charleston"
+  },
+  "2320": {
+    "aliases": [],
+    "ats_name": "Lamar",
+    "canonical_name": "Lamar University"
+  },
+  "2325": {
+    "aliases": [],
+    "ats_name": "La Salle",
+    "canonical_name": "La Salle University"
+  },
+  "2329": {
+    "aliases": [],
+    "ats_name": "Lehigh",
+    "canonical_name": "Lehigh University"
+  },
+  "233": {
+    "aliases": [],
+    "ats_name": "South Dakota",
+    "canonical_name": "University of South Dakota"
+  },
+  "2330": {
+    "aliases": [],
+    "ats_name": "Le Moyne",
+    "canonical_name": "Le Moyne College"
+  },
+  "2335": {
+    "aliases": [],
+    "ats_name": "Liberty",
+    "canonical_name": "Liberty University"
+  },
+  "2344": {
+    "aliases": [],
+    "ats_name": "Longwood",
+    "canonical_name": "Longwood University"
+  },
+  "2348": {
+    "aliases": [],
+    "ats_name": "Louisiana Tech",
+    "canonical_name": "Louisiana Tech University"
+  },
+  "2349": {
+    "aliases": [],
+    "ats_name": "UMass Lowell",
+    "canonical_name": "University of Massachusetts Lowell"
+  },
+  "235": {
+    "aliases": [],
+    "ats_name": "Memphis",
+    "canonical_name": "University of Memphis"
+  },
+  "2350": {
+    "aliases": [],
+    "ats_name": "Loyola Chi",
+    "canonical_name": "Loyola University Chicago"
+  },
+  "2351": {
+    "aliases": [],
+    "ats_name": "Loyola Mymt",
+    "canonical_name": "Loyola Marymount University"
+  },
+  "2352": {
+    "aliases": [],
+    "ats_name": "Loyola MD",
+    "canonical_name": "Loyola University Maryland"
+  },
+  "236": {
+    "aliases": [],
+    "ats_name": "Chattanooga",
+    "canonical_name": "University of Tennessee at Chattanooga"
+  },
+  "2363": {
+    "aliases": [],
+    "ats_name": "Manhattan",
+    "canonical_name": "Manhattan University"
+  },
+  "2368": {
+    "aliases": [],
+    "ats_name": "Marist",
+    "canonical_name": "Marist University"
+  },
+  "2377": {
+    "aliases": [
+      "McNeese State"
+    ],
+    "ats_name": "McNeese",
+    "canonical_name": "McNeese State University"
+  },
+  "2378": {
+    "aliases": [],
+    "ats_name": "UMBC",
+    "canonical_name": "University of Maryland, Baltimore County"
+  },
+  "2379": {
+    "aliases": [],
+    "ats_name": "Maryland ES",
+    "canonical_name": "University of Maryland Eastern Shore"
+  },
+  "238": {
+    "aliases": [],
+    "ats_name": "Vanderbilt",
+    "canonical_name": "Vanderbilt University"
+  },
+  "2382": {
+    "aliases": [],
+    "ats_name": "Mercer",
+    "canonical_name": "Mercer University"
+  },
+  "2385": {
+    "aliases": [],
+    "ats_name": "Mercyhurst",
+    "canonical_name": "Mercyhurst University"
+  },
+  "239": {
+    "aliases": [],
+    "ats_name": "Baylor",
+    "canonical_name": "Baylor University"
+  },
+  "2390": {
+    "aliases": [
+      "Miami (FL)"
+    ],
+    "ats_name": "Miami",
+    "canonical_name": "University of Miami"
+  },
+  "2393": {
+    "aliases": [],
+    "ats_name": "Middle Tenn",
+    "canonical_name": "Middle Tennessee State University"
+  },
+  "24": {
+    "aliases": [],
+    "ats_name": "Stanford",
+    "canonical_name": "Stanford University"
+  },
+  "2400": {
+    "aliases": [],
+    "ats_name": "Miss Valley St",
+    "canonical_name": "Mississippi Valley State University"
+  },
+  "2405": {
+    "aliases": [],
+    "ats_name": "Monmouth",
+    "canonical_name": "Monmouth University"
+  },
+  "2413": {
+    "aliases": [],
+    "ats_name": "Morehead St",
+    "canonical_name": "Morehead State University"
+  },
+  "2415": {
+    "aliases": [],
+    "ats_name": "Morgan St",
+    "canonical_name": "Morgan State University"
+  },
+  "242": {
+    "aliases": [],
+    "ats_name": "Rice",
+    "canonical_name": "Rice University"
+  },
+  "2426": {
+    "aliases": [],
+    "ats_name": "Navy",
+    "canonical_name": "United States Naval Academy"
+  },
+  "2427": {
+    "aliases": [],
+    "ats_name": "NC Asheville",
+    "canonical_name": "University of North Carolina Asheville"
+  },
+  "2428": {
+    "aliases": [],
+    "ats_name": "NC Central",
+    "canonical_name": "North Carolina Central University"
+  },
+  "2429": {
+    "aliases": [],
+    "ats_name": "Charlotte",
+    "canonical_name": "University of North Carolina at Charlotte"
+  },
+  "2430": {
+    "aliases": [],
+    "ats_name": "NC Greensboro",
+    "canonical_name": "University of North Carolina Greensboro"
+  },
+  "2433": {
+    "aliases": [],
+    "ats_name": "UL Monroe",
+    "canonical_name": "University of Louisiana Monroe"
+  },
+  "2437": {
+    "aliases": [],
+    "ats_name": "Omaha",
+    "canonical_name": "University of Nebraska Omaha"
+  },
+  "2439": {
+    "aliases": [],
+    "ats_name": "UNLV",
+    "canonical_name": "University of Nevada, Las Vegas"
+  },
+  "2440": {
+    "aliases": [],
+    "ats_name": "Nevada",
+    "canonical_name": "University of Nevada, Reno"
+  },
+  "2441": {
+    "aliases": [],
+    "ats_name": "New Haven",
+    "canonical_name": "University of New Haven"
+  },
+  "2443": {
+    "aliases": [],
+    "ats_name": "LSU New Orleans",
+    "canonical_name": "LSU New Orleans"
+  },
+  "2447": {
+    "aliases": [
+      "Nicholls State"
+    ],
+    "ats_name": "Nicholls",
+    "canonical_name": "Nicholls State University"
+  },
+  "2448": {
+    "aliases": [],
+    "ats_name": "NC A&T",
+    "canonical_name": "North Carolina A&T State University"
+  },
+  "2449": {
+    "aliases": [],
+    "ats_name": "N Dakota St",
+    "canonical_name": "North Dakota State University"
+  },
+  "245": {
+    "aliases": [],
+    "ats_name": "Texas A&M",
+    "canonical_name": "Texas A&M University"
+  },
+  "2450": {
+    "aliases": [],
+    "ats_name": "Norfolk St",
+    "canonical_name": "Norfolk State University"
+  },
+  "2453": {
+    "aliases": [],
+    "ats_name": "N Alabama",
+    "canonical_name": "University of North Alabama"
+  },
+  "2454": {
+    "aliases": [],
+    "ats_name": "N Florida",
+    "canonical_name": "University of North Florida"
+  },
+  "2458": {
+    "aliases": [],
+    "ats_name": "N Colorado",
+    "canonical_name": "University of Northern Colorado"
+  },
+  "2459": {
+    "aliases": [],
+    "ats_name": "N Illinois",
+    "canonical_name": "Northern Illinois University"
+  },
+  "2460": {
+    "aliases": [],
+    "ats_name": "N Iowa",
+    "canonical_name": "University of Northern Iowa"
+  },
+  "2463": {
+    "aliases": [],
+    "ats_name": "CS Northridge",
+    "canonical_name": "California State University, Northridge"
+  },
+  "2464": {
+    "aliases": [],
+    "ats_name": "N Arizona",
+    "canonical_name": "Northern Arizona University"
+  },
+  "2466": {
+    "aliases": [],
+    "ats_name": "NW State",
+    "canonical_name": "Northwestern State University"
+  },
+  "2473": {
+    "aliases": [],
+    "ats_name": "Oakland",
+    "canonical_name": "Oakland University"
+  },
+  "248": {
+    "aliases": [],
+    "ats_name": "Houston",
+    "canonical_name": "University of Houston"
+  },
+  "2483": {
+    "aliases": [],
+    "ats_name": "Oregon",
+    "canonical_name": "University of Oregon"
+  },
+  "249": {
+    "aliases": [],
+    "ats_name": "N Texas",
+    "canonical_name": "University of North Texas"
+  },
+  "2492": {
+    "aliases": [],
+    "ats_name": "Pepperdine",
+    "canonical_name": "Pepperdine University"
+  },
+  "25": {
+    "aliases": [],
+    "ats_name": "California",
+    "canonical_name": "University of California, Berkeley"
+  },
+  "250": {
+    "aliases": [],
+    "ats_name": "UT Arlington",
+    "canonical_name": "University of Texas at Arlington"
+  },
+  "2501": {
+    "aliases": [],
+    "ats_name": "Portland",
+    "canonical_name": "University of Portland"
+  },
+  "2502": {
+    "aliases": [],
+    "ats_name": "Portland St",
+    "canonical_name": "Portland State University"
+  },
+  "2504": {
+    "aliases": [],
+    "ats_name": "Prairie View",
+    "canonical_name": "Prairie View A&M University"
+  },
+  "2506": {
+    "aliases": [],
+    "ats_name": "Presbyterian",
+    "canonical_name": "Presbyterian College"
+  },
+  "2507": {
+    "aliases": [],
+    "ats_name": "Providence",
+    "canonical_name": "Providence College"
+  },
+  "2509": {
+    "aliases": [],
+    "ats_name": "Purdue",
+    "canonical_name": "Purdue University"
+  },
+  "251": {
+    "aliases": [],
+    "ats_name": "Texas",
+    "canonical_name": "University of Texas at Austin"
+  },
+  "2511": {
+    "aliases": [],
+    "ats_name": "Queens",
+    "canonical_name": "Queens University of Charlotte"
+  },
+  "2514": {
+    "aliases": [],
+    "ats_name": "Quinnipiac",
+    "canonical_name": "Quinnipiac University"
+  },
+  "2515": {
+    "aliases": [],
+    "ats_name": "Radford",
+    "canonical_name": "Radford University"
+  },
+  "252": {
+    "aliases": [],
+    "ats_name": "BYU",
+    "canonical_name": "Brigham Young University"
+  },
+  "2520": {
+    "aliases": [],
+    "ats_name": "Rider",
+    "canonical_name": "Rider University"
+  },
+  "2523": {
+    "aliases": [],
+    "ats_name": "Robert Morris",
+    "canonical_name": "Robert Morris University"
+  },
+  "2529": {
+    "aliases": [],
+    "ats_name": "Sacred Heart",
+    "canonical_name": "Sacred Heart University"
+  },
+  "253": {
+    "aliases": [],
+    "ats_name": "S Utah",
+    "canonical_name": "Southern Utah University"
+  },
+  "2534": {
+    "aliases": [
+      "Sam Houston State"
+    ],
+    "ats_name": "Sam Houston",
+    "canonical_name": "Sam Houston State University"
+  },
+  "2535": {
+    "aliases": [],
+    "ats_name": "Samford",
+    "canonical_name": "Samford University"
+  },
+  "2539": {
+    "aliases": [],
+    "ats_name": "San Francisco",
+    "canonical_name": "University of San Francisco"
+  },
+  "254": {
+    "aliases": [],
+    "ats_name": "Utah",
+    "canonical_name": "University of Utah"
+  },
+  "2540": {
+    "aliases": [],
+    "ats_name": "UCSB",
+    "canonical_name": "University of California, Santa Barbara"
+  },
+  "2541": {
+    "aliases": [],
+    "ats_name": "Santa Clara",
+    "canonical_name": "Santa Clara University"
+  },
+  "2545": {
+    "aliases": [
+      "Southeastern Louisiana"
+    ],
+    "ats_name": "SE Louisiana",
+    "canonical_name": "Southeastern Louisiana University"
+  },
+  "2546": {
+    "aliases": [],
+    "ats_name": "SE Missouri St",
+    "canonical_name": "Southeast Missouri State University"
+  },
+  "2547": {
+    "aliases": [],
+    "ats_name": "Seattle",
+    "canonical_name": "Seattle University"
+  },
+  "2550": {
+    "aliases": [],
+    "ats_name": "Seton Hall",
+    "canonical_name": "Seton Hall University"
+  },
+  "256": {
+    "aliases": [],
+    "ats_name": "J Madison",
+    "canonical_name": "James Madison University"
+  },
+  "2561": {
+    "aliases": [],
+    "ats_name": "Siena",
+    "canonical_name": "Siena University"
+  },
+  "2565": {
+    "aliases": [],
+    "ats_name": "SIU Edward",
+    "canonical_name": "Southern Illinois University Edwardsville"
+  },
+  "2567": {
+    "aliases": [],
+    "ats_name": "SMU",
+    "canonical_name": "Southern Methodist University"
+  },
+  "2569": {
+    "aliases": [],
+    "ats_name": "S Carolina St",
+    "canonical_name": "South Carolina State University"
+  },
+  "257": {
+    "aliases": [],
+    "ats_name": "Richmond",
+    "canonical_name": "University of Richmond"
+  },
+  "2571": {
+    "aliases": [],
+    "ats_name": "S Dakota St",
+    "canonical_name": "South Dakota State University"
+  },
+  "2572": {
+    "aliases": [],
+    "ats_name": "Southern Miss",
+    "canonical_name": "University of Southern Mississippi"
+  },
+  "2579": {
+    "aliases": [],
+    "ats_name": "South Carolina",
+    "canonical_name": "University of South Carolina"
+  },
+  "258": {
+    "aliases": [],
+    "ats_name": "Virginia",
+    "canonical_name": "University of Virginia"
+  },
+  "2582": {
+    "aliases": [
+      "Southern University"
+    ],
+    "ats_name": "Southern",
+    "canonical_name": "Southern University and A&M College"
+  },
+  "259": {
+    "aliases": [],
+    "ats_name": "Virginia Tech",
+    "canonical_name": "Virginia Polytechnic Institute and State University"
+  },
+  "2599": {
+    "aliases": [],
+    "ats_name": "St John's",
+    "canonical_name": "St. John's University"
+  },
+  "26": {
+    "aliases": [],
+    "ats_name": "UCLA",
+    "canonical_name": "University of California, Los Angeles"
+  },
+  "2603": {
+    "aliases": [],
+    "ats_name": "Saint Joseph's",
+    "canonical_name": "Saint Joseph's University"
+  },
+  "2608": {
+    "aliases": [],
+    "ats_name": "Saint Mary's",
+    "canonical_name": "Saint Mary's College of California"
+  },
+  "261": {
+    "aliases": [],
+    "ats_name": "Vermont",
+    "canonical_name": "University of Vermont"
+  },
+  "2612": {
+    "aliases": [],
+    "ats_name": "Saint Peter's",
+    "canonical_name": "Saint Peter's University"
+  },
+  "2617": {
+    "aliases": [],
+    "ats_name": "SF Austin",
+    "canonical_name": "Stephen F. Austin State University"
+  },
+  "2619": {
+    "aliases": [],
+    "ats_name": "Stony Brook",
+    "canonical_name": "Stony Brook University"
+  },
+  "2623": {
+    "aliases": [],
+    "ats_name": "Missouri St",
+    "canonical_name": "Missouri State University"
+  },
+  "2627": {
+    "aliases": [],
+    "ats_name": "Tarleton St",
+    "canonical_name": "Tarleton State University"
+  },
+  "2628": {
+    "aliases": [],
+    "ats_name": "TCU",
+    "canonical_name": "Texas Christian University"
+  },
+  "2630": {
+    "aliases": [],
+    "ats_name": "UT Martin",
+    "canonical_name": "University of Tennessee at Martin"
+  },
+  "2633": {
+    "aliases": [],
+    "ats_name": "Tennessee",
+    "canonical_name": "University of Tennessee, Knoxville"
+  },
+  "2634": {
+    "aliases": [],
+    "ats_name": "Tennessee St",
+    "canonical_name": "Tennessee State University"
+  },
+  "2635": {
+    "aliases": [],
+    "ats_name": "Tenn Tech",
+    "canonical_name": "Tennessee Technological University"
+  },
+  "2636": {
+    "aliases": [],
+    "ats_name": "UTSA",
+    "canonical_name": "University of Texas at San Antonio"
+  },
+  "2638": {
+    "aliases": [],
+    "ats_name": "UTEP",
+    "canonical_name": "University of Texas at El Paso"
+  },
+  "264": {
+    "aliases": [],
+    "ats_name": "Washington",
+    "canonical_name": "University of Washington"
+  },
+  "2640": {
+    "aliases": [],
+    "ats_name": "Texas So",
+    "canonical_name": "Texas Southern University"
+  },
+  "2641": {
+    "aliases": [],
+    "ats_name": "Texas Tech",
+    "canonical_name": "Texas Tech University"
+  },
+  "2643": {
+    "aliases": [],
+    "ats_name": "The Citadel",
+    "canonical_name": "The Citadel"
+  },
+  "2649": {
+    "aliases": [],
+    "ats_name": "Toledo",
+    "canonical_name": "University of Toledo"
+  },
+  "265": {
+    "aliases": [],
+    "ats_name": "Washington St",
+    "canonical_name": "Washington State University"
+  },
+  "2653": {
+    "aliases": [],
+    "ats_name": "Troy",
+    "canonical_name": "Troy University"
+  },
+  "2655": {
+    "aliases": [],
+    "ats_name": "Tulane",
+    "canonical_name": "Tulane University"
+  },
+  "2670": {
+    "aliases": [],
+    "ats_name": "VCU",
+    "canonical_name": "Virginia Commonwealth University"
+  },
+  "2674": {
+    "aliases": [],
+    "ats_name": "Valparaiso",
+    "canonical_name": "Valparaiso University"
+  },
+  "2678": {
+    "aliases": [],
+    "ats_name": "VMI",
+    "canonical_name": "Virginia Military Institute"
+  },
+  "2681": {
+    "aliases": [],
+    "ats_name": "Wagner",
+    "canonical_name": "Wagner College"
+  },
+  "269": {
+    "aliases": [],
+    "ats_name": "Marquette",
+    "canonical_name": "Marquette University"
+  },
+  "2692": {
+    "aliases": [],
+    "ats_name": "Weber St",
+    "canonical_name": "Weber State University"
+  },
+  "2697": {
+    "aliases": [],
+    "ats_name": "W Florida",
+    "canonical_name": "University of West Florida"
+  },
+  "2698": {
+    "aliases": [],
+    "ats_name": "W Georgia",
+    "canonical_name": "University of West Georgia"
+  },
+  "27": {
+    "aliases": [],
+    "ats_name": "UC Riverside",
+    "canonical_name": "University of California, Riverside"
+  },
+  "270": {
+    "aliases": [],
+    "ats_name": "Milwaukee",
+    "canonical_name": "University of Wisconsin-Milwaukee"
+  },
+  "2710": {
+    "aliases": [],
+    "ats_name": "W Illinois",
+    "canonical_name": "Western Illinois University"
+  },
+  "2711": {
+    "aliases": [],
+    "ats_name": "W Michigan",
+    "canonical_name": "Western Michigan University"
+  },
+  "2717": {
+    "aliases": [],
+    "ats_name": "W Carolina",
+    "canonical_name": "Western Carolina University"
+  },
+  "2724": {
+    "aliases": [],
+    "ats_name": "Wichita St",
+    "canonical_name": "Wichita State University"
+  },
+  "2729": {
+    "aliases": [],
+    "ats_name": "William & Mary",
+    "canonical_name": "William & Mary"
+  },
+  "2737": {
+    "aliases": [],
+    "ats_name": "Winthrop",
+    "canonical_name": "Winthrop University"
+  },
+  "2739": {
+    "aliases": [],
+    "ats_name": "Green Bay",
+    "canonical_name": "University of Wisconsin-Green Bay"
+  },
+  "2747": {
+    "aliases": [],
+    "ats_name": "Wofford",
+    "canonical_name": "Wofford College"
+  },
+  "275": {
+    "aliases": [],
+    "ats_name": "Wisconsin",
+    "canonical_name": "University of Wisconsin-Madison"
+  },
+  "2750": {
+    "aliases": [],
+    "ats_name": "Wright St",
+    "canonical_name": "Wright State University"
+  },
+  "2751": {
+    "aliases": [],
+    "ats_name": "Wyoming",
+    "canonical_name": "University of Wyoming"
+  },
+  "2752": {
+    "aliases": [],
+    "ats_name": "Xavier",
+    "canonical_name": "Xavier University"
+  },
+  "2754": {
+    "aliases": [],
+    "ats_name": "Youngstown St",
+    "canonical_name": "Youngstown State University"
+  },
+  "2755": {
+    "aliases": [
+      "Grambling State"
+    ],
+    "ats_name": "Grambling",
+    "canonical_name": "Grambling State University"
+  },
+  "276": {
+    "aliases": [],
+    "ats_name": "Marshall",
+    "canonical_name": "Marshall University"
+  },
+  "277": {
+    "aliases": [],
+    "ats_name": "West Virginia",
+    "canonical_name": "West Virginia University"
+  },
+  "2771": {
+    "aliases": [],
+    "ats_name": "Merrimack",
+    "canonical_name": "Merrimack College"
+  },
+  "278": {
+    "aliases": [],
+    "ats_name": "Fresno St",
+    "canonical_name": "California State University, Fresno"
+  },
+  "279": {
+    "aliases": [],
+    "ats_name": "Pacific",
+    "canonical_name": "University of the Pacific"
+  },
+  "28": {
+    "aliases": [],
+    "ats_name": "UCSD",
+    "canonical_name": "University of California, San Diego"
+  },
+  "2803": {
+    "aliases": [],
+    "ats_name": "Bryant",
+    "canonical_name": "Bryant University"
+  },
+  "2815": {
+    "aliases": [],
+    "ats_name": "Lindenwood",
+    "canonical_name": "Lindenwood University"
+  },
+  "282": {
+    "aliases": [],
+    "ats_name": "Indiana St",
+    "canonical_name": "Indiana State University"
+  },
+  "2837": {
+    "aliases": [],
+    "ats_name": "E Texas A&M",
+    "canonical_name": "East Texas A&M University"
+  },
+  "284": {
+    "aliases": [],
+    "ats_name": "Stonehill",
+    "canonical_name": "Stonehill College"
+  },
+  "2856": {
+    "aliases": [],
+    "ats_name": "Cal Baptist",
+    "canonical_name": "California Baptist University"
+  },
+  "2870": {
+    "aliases": [],
+    "ats_name": "Purdue FW",
+    "canonical_name": "Purdue University Fort Wayne"
+  },
+  "288": {
+    "aliases": [],
+    "ats_name": "Lipscomb",
+    "canonical_name": "Lipscomb University"
+  },
+  "2885": {
+    "aliases": [],
+    "ats_name": "NJIT",
+    "canonical_name": "New Jersey Institute of Technology"
+  },
+  "290": {
+    "aliases": [],
+    "ats_name": "Georgia So",
+    "canonical_name": "Georgia Southern University"
+  },
+  "2900": {
+    "aliases": [
+      "Saint Thomas",
+      "St. Thomas-Minnesota"
+    ],
+    "ats_name": "St Thomas",
+    "canonical_name": "University of St. Thomas"
+  },
+  "2908": {
+    "aliases": [
+      "USC Upstate"
+    ],
+    "ats_name": "SC Upstate",
+    "canonical_name": "University of South Carolina Upstate"
+  },
+  "2916": {
+    "aliases": [],
+    "ats_name": "Incarnate Word",
+    "canonical_name": "University of the Incarnate Word"
+  },
+  "292": {
+    "aliases": [
+      "UTRGV"
+    ],
+    "ats_name": "UT Rio Grande",
+    "canonical_name": "University of Texas Rio Grande Valley"
+  },
+  "2934": {
+    "aliases": [],
+    "ats_name": "CS Bakersfield",
+    "canonical_name": "California State University, Bakersfield"
+  },
+  "294": {
+    "aliases": [],
+    "ats_name": "Jacksonville",
+    "canonical_name": "Jacksonville University"
+  },
+  "295": {
+    "aliases": [],
+    "ats_name": "Old Dominion",
+    "canonical_name": "Old Dominion University"
+  },
+  "299": {
+    "aliases": [],
+    "ats_name": "Long Beach St",
+    "canonical_name": "California State University, Long Beach"
+  },
+  "30": {
+    "aliases": [],
+    "ats_name": "USC",
+    "canonical_name": "University of Southern California"
+  },
+  "300": {
+    "aliases": [],
+    "ats_name": "UC Irvine",
+    "canonical_name": "University of California, Irvine"
+  },
+  "301": {
+    "aliases": [],
+    "ats_name": "San Diego",
+    "canonical_name": "University of San Diego"
+  },
+  "302": {
+    "aliases": [],
+    "ats_name": "UC Davis",
+    "canonical_name": "University of California, Davis"
+  },
+  "304": {
+    "aliases": [],
+    "ats_name": "Idaho St",
+    "canonical_name": "Idaho State University"
+  },
+  "305": {
+    "aliases": [],
+    "ats_name": "DePaul",
+    "canonical_name": "DePaul University"
+  },
+  "3084": {
+    "aliases": [],
+    "ats_name": "Utah Valley",
+    "canonical_name": "Utah Valley University"
+  },
+  "309": {
+    "aliases": [],
+    "ats_name": "Louisiana",
+    "canonical_name": "University of Louisiana at Lafayette"
+  },
+  "3101": {
+    "aliases": [],
+    "ats_name": "Utah Tech",
+    "canonical_name": "Utah Tech University"
+  },
+  "311": {
+    "aliases": [],
+    "ats_name": "Maine",
+    "canonical_name": "University of Maine"
+  },
+  "314": {
+    "aliases": [],
+    "ats_name": "Iona",
+    "canonical_name": "Iona University"
+  },
+  "315": {
+    "aliases": [],
+    "ats_name": "Niagara",
+    "canonical_name": "Niagara University"
+  },
+  "322": {
+    "aliases": [],
+    "ats_name": "Lafayette",
+    "canonical_name": "Lafayette College"
+  },
+  "324": {
+    "aliases": [],
+    "ats_name": "Coastal Car",
+    "canonical_name": "Coastal Carolina University"
+  },
+  "325": {
+    "aliases": [],
+    "ats_name": "Cleveland St",
+    "canonical_name": "Cleveland State University"
+  },
+  "326": {
+    "aliases": [],
+    "ats_name": "Texas St",
+    "canonical_name": "Texas State University"
+  },
+  "328": {
+    "aliases": [],
+    "ats_name": "Utah St",
+    "canonical_name": "Utah State University"
+  },
+  "331": {
+    "aliases": [],
+    "ats_name": "E Washington",
+    "canonical_name": "Eastern Washington University"
+  },
+  "333": {
+    "aliases": [],
+    "ats_name": "Alabama",
+    "canonical_name": "University of Alabama"
+  },
+  "338": {
+    "aliases": [],
+    "ats_name": "Kennesaw St",
+    "canonical_name": "Kennesaw State University"
+  },
+  "339": {
+    "aliases": [],
+    "ats_name": "Evansville",
+    "canonical_name": "University of Evansville"
+  },
+  "344": {
+    "aliases": [],
+    "ats_name": "Mississippi St",
+    "canonical_name": "Mississippi State University"
+  },
+  "349": {
+    "aliases": [],
+    "ats_name": "Army",
+    "canonical_name": "United States Military Academy"
+  },
+  "350": {
+    "aliases": [],
+    "ats_name": "NC Wilmington",
+    "canonical_name": "University of North Carolina Wilmington"
+  },
+  "356": {
+    "aliases": [],
+    "ats_name": "Illinois",
+    "canonical_name": "University of Illinois Urbana-Champaign"
+  },
+  "357": {
+    "aliases": [],
+    "ats_name": "Texas A&M-CC",
+    "canonical_name": "Texas A&M University-Corpus Christi"
+  },
+  "36": {
+    "aliases": [],
+    "ats_name": "Colorado St",
+    "canonical_name": "Colorado State University"
+  },
+  "38": {
+    "aliases": [],
+    "ats_name": "Colorado",
+    "canonical_name": "University of Colorado Boulder"
+  },
+  "399": {
+    "aliases": [],
+    "ats_name": "Albany",
+    "canonical_name": "University at Albany"
+  },
+  "41": {
+    "aliases": [
+      "Connecticut",
+      "Connecticut Huskies"
+    ],
+    "ats_name": "UConn",
+    "canonical_name": "University of Connecticut"
+  },
+  "43": {
+    "aliases": [],
+    "ats_name": "Yale",
+    "canonical_name": "Yale University"
+  },
+  "44": {
+    "aliases": [],
+    "ats_name": "American",
+    "canonical_name": "American University"
+  },
+  "45": {
+    "aliases": [],
+    "ats_name": "G Washington",
+    "canonical_name": "George Washington University"
+  },
+  "46": {
+    "aliases": [],
+    "ats_name": "Georgetown",
+    "canonical_name": "Georgetown University"
+  },
+  "47": {
+    "aliases": [],
+    "ats_name": "Howard",
+    "canonical_name": "Howard University"
+  },
+  "48": {
+    "aliases": [],
+    "ats_name": "Delaware",
+    "canonical_name": "University of Delaware"
+  },
+  "5": {
+    "aliases": [],
+    "ats_name": "UAB",
+    "canonical_name": "University of Alabama at Birmingham"
+  },
+  "50": {
+    "aliases": [],
+    "ats_name": "Florida A&M",
+    "canonical_name": "Florida A&M University"
+  },
+  "52": {
+    "aliases": [],
+    "ats_name": "Florida St",
+    "canonical_name": "Florida State University"
+  },
+  "526": {
+    "aliases": [],
+    "ats_name": "FGCU",
+    "canonical_name": "Florida Gulf Coast University"
+  },
+  "55": {
+    "aliases": [],
+    "ats_name": "Jacksonville St",
+    "canonical_name": "Jacksonville State University"
+  },
+  "56": {
+    "aliases": [],
+    "ats_name": "Stetson",
+    "canonical_name": "Stetson University"
+  },
+  "57": {
+    "aliases": [],
+    "ats_name": "Florida",
+    "canonical_name": "University of Florida"
+  },
+  "58": {
+    "aliases": [],
+    "ats_name": "S Florida",
+    "canonical_name": "University of South Florida"
+  },
+  "59": {
+    "aliases": [],
+    "ats_name": "Georgia Tech",
+    "canonical_name": "Georgia Institute of Technology"
+  },
+  "6": {
+    "aliases": [],
+    "ats_name": "S Alabama",
+    "canonical_name": "University of South Alabama"
+  },
+  "61": {
+    "aliases": [],
+    "ats_name": "Georgia",
+    "canonical_name": "University of Georgia"
+  },
+  "62": {
+    "aliases": [
+      "Hawaii"
+    ],
+    "ats_name": "Hawai'i",
+    "canonical_name": "University of Hawai'i at Manoa"
+  },
+  "66": {
+    "aliases": [],
+    "ats_name": "Iowa St",
+    "canonical_name": "Iowa State University"
+  },
+  "68": {
+    "aliases": [],
+    "ats_name": "Boise St",
+    "canonical_name": "Boise State University"
+  },
+  "70": {
+    "aliases": [],
+    "ats_name": "Idaho",
+    "canonical_name": "University of Idaho"
+  },
+  "71": {
+    "aliases": [],
+    "ats_name": "Bradley",
+    "canonical_name": "Bradley University"
+  },
+  "77": {
+    "aliases": [],
+    "ats_name": "Northwestern",
+    "canonical_name": "Northwestern University"
+  },
+  "79": {
+    "aliases": [],
+    "ats_name": "S Illinois",
+    "canonical_name": "Southern Illinois University Carbondale"
+  },
+  "8": {
+    "aliases": [],
+    "ats_name": "Arkansas",
+    "canonical_name": "University of Arkansas"
+  },
+  "82": {
+    "aliases": [],
+    "ats_name": "Illinois Chicago",
+    "canonical_name": "University of Illinois Chicago"
+  },
+  "84": {
+    "aliases": [],
+    "ats_name": "Indiana",
+    "canonical_name": "Indiana University Bloomington"
+  },
+  "85": {
+    "aliases": [
+      "IUPUI"
+    ],
+    "ats_name": "IU Indy",
+    "canonical_name": "Indiana University Indianapolis"
+  },
+  "87": {
+    "aliases": [],
+    "ats_name": "Notre Dame",
+    "canonical_name": "University of Notre Dame"
+  },
+  "88": {
+    "aliases": [],
+    "ats_name": "S Indiana",
+    "canonical_name": "University of Southern Indiana"
+  },
+  "9": {
+    "aliases": [],
+    "ats_name": "Arizona St",
+    "canonical_name": "Arizona State University"
+  },
+  "91": {
+    "aliases": [],
+    "ats_name": "Bellarmine",
+    "canonical_name": "Bellarmine University"
+  },
+  "93": {
+    "aliases": [],
+    "ats_name": "Murray St",
+    "canonical_name": "Murray State University"
+  },
+  "94": {
+    "aliases": [],
+    "ats_name": "N Kentucky",
+    "canonical_name": "Northern Kentucky University"
+  },
+  "96": {
+    "aliases": [],
+    "ats_name": "Kentucky",
+    "canonical_name": "University of Kentucky"
+  },
+  "97": {
+    "aliases": [],
+    "ats_name": "Louisville",
+    "canonical_name": "University of Louisville"
+  },
+  "98": {
+    "aliases": [],
+    "ats_name": "W Kentucky",
+    "canonical_name": "Western Kentucky University"
+  },
+  "99": {
+    "aliases": [],
+    "ats_name": "LSU",
+    "canonical_name": "Louisiana State University"
+  }
+}

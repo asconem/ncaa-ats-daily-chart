@@ -1,0 +1,58 @@
+{
+  "mode": "live",
+  "registry_teams": 365,
+  "non_d1_examples_rejected": [
+    "Viterbo",
+    "Corban",
+    "Mary Baldwin",
+    "Champion Christian",
+    "Kentucky State"
+  ],
+  "generated_files_consistent": true,
+  "sources": {
+    "espn": {
+      "total": 365,
+      "matched": 365,
+      "unmatched": 0,
+      "collisions": 0
+    },
+    "teamrankings": {
+      "total": 365,
+      "matched": 365,
+      "unmatched": 0,
+      "collisions": 0
+    }
+  },
+  "scoreboard": {
+    "date": "2026-11-13",
+    "games": 61,
+    "rows": 61,
+    "matched_d1_sides": 116,
+    "unregistered_opponents": [
+      {
+        "id": "2677",
+        "name": "Viterbo"
+      },
+      {
+        "id": "2310",
+        "name": "Kentucky State"
+      },
+      {
+        "id": "3134",
+        "name": "Champion Christian"
+      },
+      {
+        "id": "124942",
+        "name": "Mary Baldwin"
+      },
+      {
+        "id": "128256",
+        "name": "College of Biblical Studies"
+      },
+      {
+        "id": "3106",
+        "name": "Corban"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3325 @@
+{
+  "Abilene Christian University": {
+    "abbreviation": "ACU",
+    "aliases": [],
+    "display_name": "Abilene Christian Wildcats",
+    "id": "2000",
+    "location": "Abilene Christian",
+    "nickname": "Wildcats",
+    "short_display_name": "Abilene Chrstn"
+  },
+  "Alabama A&M University": {
+    "abbreviation": "AAMU",
+    "aliases": [],
+    "display_name": "Alabama A&M Bulldogs",
+    "id": "2010",
+    "location": "Alabama A&M",
+    "nickname": "Bulldogs",
+    "short_display_name": "Alabama A&M"
+  },
+  "Alabama State University": {
+    "abbreviation": "ALST",
+    "aliases": [],
+    "display_name": "Alabama State Hornets",
+    "id": "2011",
+    "location": "Alabama State",
+    "nickname": "Hornets",
+    "short_display_name": "Alabama St"
+  },
+  "Alcorn State University": {
+    "abbreviation": "ALCN",
+    "aliases": [],
+    "display_name": "Alcorn State Braves",
+    "id": "2016",
+    "location": "Alcorn State",
+    "nickname": "Braves",
+    "short_display_name": "Alcorn St"
+  },
+  "American University": {
+    "abbreviation": "AMER",
+    "aliases": [],
+    "display_name": "American University Eagles",
+    "id": "44",
+    "location": "American University",
+    "nickname": "Eagles",
+    "short_display_name": "American"
+  },
+  "Appalachian State University": {
+    "abbreviation": "APP",
+    "aliases": [
+      "Appalachian State"
+    ],
+    "display_name": "App State Mountaineers",
+    "id": "2026",
+    "location": "App State",
+    "nickname": "Mountaineers",
+    "short_display_name": "App State"
+  },
+  "Arizona State University": {
+    "abbreviation": "ASU",
+    "aliases": [],
+    "display_name": "Arizona State Sun Devils",
+    "id": "9",
+    "location": "Arizona State",
+    "nickname": "Sun Devils",
+    "short_display_name": "Arizona St"
+  },
+  "Arkansas State University": {
+    "abbreviation": "ARST",
+    "aliases": [],
+    "display_name": "Arkansas State Red Wolves",
+    "id": "2032",
+    "location": "Arkansas State",
+    "nickname": "Red Wolves",
+    "short_display_name": "Arkansas St"
+  },
+  "Auburn University": {
+    "abbreviation": "AUB",
+    "aliases": [],
+    "display_name": "Auburn Tigers",
+    "id": "2",
+    "location": "Auburn",
+    "nickname": "Tigers",
+    "short_display_name": "Auburn"
+  },
+  "Austin Peay State University": {
+    "abbreviation": "APSU",
+    "aliases": [],
+    "display_name": "Austin Peay Governors",
+    "id": "2046",
+    "location": "Austin Peay",
+    "nickname": "Governors",
+    "short_display_name": "Austin Peay"
+  },
+  "Ball State University": {
+    "abbreviation": "BALL",
+    "aliases": [],
+    "display_name": "Ball State Cardinals",
+    "id": "2050",
+    "location": "Ball State",
+    "nickname": "Cardinals",
+    "short_display_name": "Ball State"
+  },
+  "Baylor University": {
+    "abbreviation": "BAY",
+    "aliases": [],
+    "display_name": "Baylor Bears",
+    "id": "239",
+    "location": "Baylor",
+    "nickname": "Bears",
+    "short_display_name": "Baylor"
+  },
+  "Bellarmine University": {
+    "abbreviation": "BELL",
+    "aliases": [],
+    "display_name": "Bellarmine Knights",
+    "id": "91",
+    "location": "Bellarmine",
+    "nickname": "Knights",
+    "short_display_name": "Bellarmine"
+  },
+  "Belmont University": {
+    "abbreviation": "BEL",
+    "aliases": [],
+    "display_name": "Belmont Bruins",
+    "id": "2057",
+    "location": "Belmont",
+    "nickname": "Bruins",
+    "short_display_name": "Belmont"
+  },
+  "Bethune-Cookman University": {
+    "abbreviation": "BCU",
+    "aliases": [],
+    "display_name": "Bethune-Cookman Wildcats",
+    "id": "2065",
+    "location": "Bethune-Cookman",
+    "nickname": "Wildcats",
+    "short_display_name": "Bethune"
+  },
+  "Binghamton University": {
+    "abbreviation": "BING",
+    "aliases": [],
+    "display_name": "Binghamton Bearcats",
+    "id": "2066",
+    "location": "Binghamton",
+    "nickname": "Bearcats",
+    "short_display_name": "Binghamton"
+  },
+  "Boise State University": {
+    "abbreviation": "BOIS",
+    "aliases": [],
+    "display_name": "Boise State Broncos",
+    "id": "68",
+    "location": "Boise State",
+    "nickname": "Broncos",
+    "short_display_name": "Boise St"
+  },
+  "Boston College": {
+    "abbreviation": "BC",
+    "aliases": [],
+    "display_name": "Boston College Eagles",
+    "id": "103",
+    "location": "Boston College",
+    "nickname": "Eagles",
+    "short_display_name": "Boston College"
+  },
+  "Boston University": {
+    "abbreviation": "BU",
+    "aliases": [],
+    "display_name": "Boston University Terriers",
+    "id": "104",
+    "location": "Boston University",
+    "nickname": "Terriers",
+    "short_display_name": "Boston U"
+  },
+  "Bowling Green State University": {
+    "abbreviation": "BGSU",
+    "aliases": [],
+    "display_name": "Bowling Green Falcons",
+    "id": "189",
+    "location": "Bowling Green",
+    "nickname": "Falcons",
+    "short_display_name": "Bowling Green"
+  },
+  "Bradley University": {
+    "abbreviation": "BRAD",
+    "aliases": [],
+    "display_name": "Bradley Braves",
+    "id": "71",
+    "location": "Bradley",
+    "nickname": "Braves",
+    "short_display_name": "Bradley"
+  },
+  "Brigham Young University": {
+    "abbreviation": "BYU",
+    "aliases": [],
+    "display_name": "BYU Cougars",
+    "id": "252",
+    "location": "BYU",
+    "nickname": "Cougars",
+    "short_display_name": "BYU"
+  },
+  "Brown University": {
+    "abbreviation": "BRWN",
+    "aliases": [],
+    "display_name": "Brown Bears",
+    "id": "225",
+    "location": "Brown",
+    "nickname": "Bears",
+    "short_display_name": "Brown"
+  },
+  "Bryant University": {
+    "abbreviation": "BRY",
+    "aliases": [],
+    "display_name": "Bryant Bulldogs",
+    "id": "2803",
+    "location": "Bryant",
+    "nickname": "Bulldogs",
+    "short_display_name": "Bryant"
+  },
+  "Bucknell University": {
+    "abbreviation": "BUCK",
+    "aliases": [],
+    "display_name": "Bucknell Bison",
+    "id": "2083",
+    "location": "Bucknell",
+    "nickname": "Bison",
+    "short_display_name": "Bucknell"
+  },
+  "Butler University": {
+    "abbreviation": "BTLR",
+    "aliases": [],
+    "display_name": "Butler Bulldogs",
+    "id": "2086",
+    "location": "Butler",
+    "nickname": "Bulldogs",
+    "short_display_name": "Butler"
+  },
+  "California Baptist University": {
+    "abbreviation": "CBU",
+    "aliases": [],
+    "display_name": "California Baptist Lancers",
+    "id": "2856",
+    "location": "California Baptist",
+    "nickname": "Lancers",
+    "short_display_name": "CA Baptist"
+  },
+  "California Polytechnic State University, San Luis Obispo": {
+    "abbreviation": "CP",
+    "aliases": [],
+    "display_name": "Cal Poly Mustangs",
+    "id": "13",
+    "location": "Cal Poly",
+    "nickname": "Mustangs",
+    "short_display_name": "Cal Poly"
+  },
+  "California State University, Bakersfield": {
+    "abbreviation": "CSUB",
+    "aliases": [],
+    "display_name": "Cal State Bakersfield Roadrunners",
+    "id": "2934",
+    "location": "Cal State Bakersfield",
+    "nickname": "Roadrunners",
+    "short_display_name": "Bakersfield"
+  },
+  "California State University, Fresno": {
+    "abbreviation": "FRES",
+    "aliases": [],
+    "display_name": "Fresno State Bulldogs",
+    "id": "278",
+    "location": "Fresno State",
+    "nickname": "Bulldogs",
+    "short_display_name": "Fresno St"
+  },
+  "California State University, Fullerton": {
+    "abbreviation": "CSUF",
+    "aliases": [],
+    "display_name": "Cal State Fullerton Titans",
+    "id": "2239",
+    "location": "Cal State Fullerton",
+    "nickname": "Titans",
+    "short_display_name": "Fullerton"
+  },
+  "California State University, Long Beach": {
+    "abbreviation": "LBSU",
+    "aliases": [],
+    "display_name": "Long Beach State Beach",
+    "id": "299",
+    "location": "Long Beach State",
+    "nickname": "Beach",
+    "short_display_name": "Long Beach St"
+  },
+  "California State University, Northridge": {
+    "abbreviation": "CSUN",
+    "aliases": [],
+    "display_name": "Cal State Northridge Matadors",
+    "id": "2463",
+    "location": "Cal State Northridge",
+    "nickname": "Matadors",
+    "short_display_name": "CSU Northridge"
+  },
+  "California State University, Sacramento": {
+    "abbreviation": "SAC",
+    "aliases": [],
+    "display_name": "Sacramento State Hornets",
+    "id": "16",
+    "location": "Sacramento State",
+    "nickname": "Hornets",
+    "short_display_name": "Sacramento St"
+  },
+  "Campbell University": {
+    "abbreviation": "CAM",
+    "aliases": [],
+    "display_name": "Campbell Fighting Camels",
+    "id": "2097",
+    "location": "Campbell",
+    "nickname": "Fighting Camels",
+    "short_display_name": "Campbell"
+  },
+  "Canisius University": {
+    "abbreviation": "CAN",
+    "aliases": [],
+    "display_name": "Canisius Golden Griffins",
+    "id": "2099",
+    "location": "Canisius",
+    "nickname": "Golden Griffins",
+    "short_display_name": "Canisius"
+  },
+  "Central Connecticut State University": {
+    "abbreviation": "CCSU",
+    "aliases": [],
+    "display_name": "Central Connecticut Blue Devils",
+    "id": "2115",
+    "location": "Central Connecticut",
+    "nickname": "Blue Devils",
+    "short_display_name": "C Connecticut"
+  },
+  "Central Michigan University": {
+    "abbreviation": "CMU",
+    "aliases": [],
+    "display_name": "Central Michigan Chippewas",
+    "id": "2117",
+    "location": "Central Michigan",
+    "nickname": "Chippewas",
+    "short_display_name": "C Michigan"
+  },
+  "Charleston Southern University": {
+    "abbreviation": "CHSO",
+    "aliases": [],
+    "display_name": "Charleston Southern Buccaneers",
+    "id": "2127",
+    "location": "Charleston Southern",
+    "nickname": "Buccaneers",
+    "short_display_name": "Charleston So"
+  },
+  "Chicago State University": {
+    "abbreviation": "CHST",
+    "aliases": [],
+    "display_name": "Chicago State Cougars",
+    "id": "2130",
+    "location": "Chicago State",
+    "nickname": "Cougars",
+    "short_display_name": "Chicago St"
+  },
+  "Clemson University": {
+    "abbreviation": "CLEM",
+    "aliases": [],
+    "display_name": "Clemson Tigers",
+    "id": "228",
+    "location": "Clemson",
+    "nickname": "Tigers",
+    "short_display_name": "Clemson"
+  },
+  "Cleveland State University": {
+    "abbreviation": "CLE",
+    "aliases": [],
+    "display_name": "Cleveland State Vikings",
+    "id": "325",
+    "location": "Cleveland State",
+    "nickname": "Vikings",
+    "short_display_name": "Cleveland St"
+  },
+  "Coastal Carolina University": {
+    "abbreviation": "CCU",
+    "aliases": [],
+    "display_name": "Coastal Carolina Chanticleers",
+    "id": "324",
+    "location": "Coastal Carolina",
+    "nickname": "Chanticleers",
+    "short_display_name": "Coastal"
+  },
+  "Colgate University": {
+    "abbreviation": "COLG",
+    "aliases": [],
+    "display_name": "Colgate Raiders",
+    "id": "2142",
+    "location": "Colgate",
+    "nickname": "Raiders",
+    "short_display_name": "Colgate"
+  },
+  "College of Charleston": {
+    "abbreviation": "COFC",
+    "aliases": [
+      "College of Charleston"
+    ],
+    "display_name": "Charleston Cougars",
+    "id": "232",
+    "location": "Charleston",
+    "nickname": "Cougars",
+    "short_display_name": "Charleston"
+  },
+  "College of the Holy Cross": {
+    "abbreviation": "HC",
+    "aliases": [],
+    "display_name": "Holy Cross Crusaders",
+    "id": "107",
+    "location": "Holy Cross",
+    "nickname": "Crusaders",
+    "short_display_name": "Holy Cross"
+  },
+  "Colorado State University": {
+    "abbreviation": "CSU",
+    "aliases": [],
+    "display_name": "Colorado State Rams",
+    "id": "36",
+    "location": "Colorado State",
+    "nickname": "Rams",
+    "short_display_name": "Colorado St"
+  },
+  "Columbia University": {
+    "abbreviation": "COLU",
+    "aliases": [],
+    "display_name": "Columbia Lions",
+    "id": "171",
+    "location": "Columbia",
+    "nickname": "Lions",
+    "short_display_name": "Columbia"
+  },
+  "Coppin State University": {
+    "abbreviation": "COPP",
+    "aliases": [],
+    "display_name": "Coppin State Eagles",
+    "id": "2154",
+    "location": "Coppin State",
+    "nickname": "Eagles",
+    "short_display_name": "Coppin St"
+  },
+  "Cornell University": {
+    "abbreviation": "COR",
+    "aliases": [],
+    "display_name": "Cornell Big Red",
+    "id": "172",
+    "location": "Cornell",
+    "nickname": "Big Red",
+    "short_display_name": "Cornell"
+  },
+  "Creighton University": {
+    "abbreviation": "CREI",
+    "aliases": [],
+    "display_name": "Creighton Bluejays",
+    "id": "156",
+    "location": "Creighton",
+    "nickname": "Bluejays",
+    "short_display_name": "Creighton"
+  },
+  "Dartmouth College": {
+    "abbreviation": "DART",
+    "aliases": [],
+    "display_name": "Dartmouth Big Green",
+    "id": "159",
+    "location": "Dartmouth",
+    "nickname": "Big Green",
+    "short_display_name": "Dartmouth"
+  },
+  "Davidson College": {
+    "abbreviation": "DAV",
+    "aliases": [],
+    "display_name": "Davidson Wildcats",
+    "id": "2166",
+    "location": "Davidson",
+    "nickname": "Wildcats",
+    "short_display_name": "Davidson"
+  },
+  "DePaul University": {
+    "abbreviation": "DEP",
+    "aliases": [],
+    "display_name": "DePaul Blue Demons",
+    "id": "305",
+    "location": "DePaul",
+    "nickname": "Blue Demons",
+    "short_display_name": "DePaul"
+  },
+  "Delaware State University": {
+    "abbreviation": "DSU",
+    "aliases": [],
+    "display_name": "Delaware State Hornets",
+    "id": "2169",
+    "location": "Delaware State",
+    "nickname": "Hornets",
+    "short_display_name": "Delaware St"
+  },
+  "Drake University": {
+    "abbreviation": "DRKE",
+    "aliases": [],
+    "display_name": "Drake Bulldogs",
+    "id": "2181",
+    "location": "Drake",
+    "nickname": "Bulldogs",
+    "short_display_name": "Drake"
+  },
+  "Drexel University": {
+    "abbreviation": "DREX",
+    "aliases": [],
+    "display_name": "Drexel Dragons",
+    "id": "2182",
+    "location": "Drexel",
+    "nickname": "Dragons",
+    "short_display_name": "Drexel"
+  },
+  "Duke University": {
+    "abbreviation": "DUKE",
+    "aliases": [],
+    "display_name": "Duke Blue Devils",
+    "id": "150",
+    "location": "Duke",
+    "nickname": "Blue Devils",
+    "short_display_name": "Duke"
+  },
+  "Duquesne University": {
+    "abbreviation": "DUQ",
+    "aliases": [],
+    "display_name": "Duquesne Dukes",
+    "id": "2184",
+    "location": "Duquesne",
+    "nickname": "Dukes",
+    "short_display_name": "Duquesne"
+  },
+  "East Carolina University": {
+    "abbreviation": "ECU",
+    "aliases": [],
+    "display_name": "East Carolina Pirates",
+    "id": "151",
+    "location": "East Carolina",
+    "nickname": "Pirates",
+    "short_display_name": "East Carolina"
+  },
+  "East Tennessee State University": {
+    "abbreviation": "ETSU",
+    "aliases": [],
+    "display_name": "East Tennessee State Buccaneers",
+    "id": "2193",
+    "location": "East Tennessee State",
+    "nickname": "Buccaneers",
+    "short_display_name": "ETSU"
+  },
+  "East Texas A&M University": {
+    "abbreviation": "ETAM",
+    "aliases": [],
+    "display_name": "East Texas A&M Lions",
+    "id": "2837",
+    "location": "East Texas A&M",
+    "nickname": "Lions",
+    "short_display_name": "East Texas A&M"
+  },
+  "Eastern Illinois University": {
+    "abbreviation": "EIU",
+    "aliases": [],
+    "display_name": "Eastern Illinois Panthers",
+    "id": "2197",
+    "location": "Eastern Illinois",
+    "nickname": "Panthers",
+    "short_display_name": "E Illinois"
+  },
+  "Eastern Kentucky University": {
+    "abbreviation": "EKU",
+    "aliases": [],
+    "display_name": "Eastern Kentucky Colonels",
+    "id": "2198",
+    "location": "Eastern Kentucky",
+    "nickname": "Colonels",
+    "short_display_name": "E Kentucky"
+  },
+  "Eastern Michigan University": {
+    "abbreviation": "EMU",
+    "aliases": [],
+    "display_name": "Eastern Michigan Eagles",
+    "id": "2199",
+    "location": "Eastern Michigan",
+    "nickname": "Eagles",
+    "short_display_name": "E Michigan"
+  },
+  "Eastern Washington University": {
+    "abbreviation": "EWU",
+    "aliases": [],
+    "display_name": "Eastern Washington Eagles",
+    "id": "331",
+    "location": "Eastern Washington",
+    "nickname": "Eagles",
+    "short_display_name": "E Washington"
+  },
+  "Elon University": {
+    "abbreviation": "ELON",
+    "aliases": [],
+    "display_name": "Elon Phoenix",
+    "id": "2210",
+    "location": "Elon",
+    "nickname": "Phoenix",
+    "short_display_name": "Elon"
+  },
+  "Fairfield University": {
+    "abbreviation": "FAIR",
+    "aliases": [],
+    "display_name": "Fairfield Stags",
+    "id": "2217",
+    "location": "Fairfield",
+    "nickname": "Stags",
+    "short_display_name": "Fairfield"
+  },
+  "Fairleigh Dickinson University": {
+    "abbreviation": "FDU",
+    "aliases": [],
+    "display_name": "Fairleigh Dickinson Knights",
+    "id": "161",
+    "location": "Fairleigh Dickinson",
+    "nickname": "Knights",
+    "short_display_name": "FDU"
+  },
+  "Florida A&M University": {
+    "abbreviation": "FAMU",
+    "aliases": [],
+    "display_name": "Florida A&M Rattlers",
+    "id": "50",
+    "location": "Florida A&M",
+    "nickname": "Rattlers",
+    "short_display_name": "Florida A&M"
+  },
+  "Florida Atlantic University": {
+    "abbreviation": "FAU",
+    "aliases": [],
+    "display_name": "Florida Atlantic Owls",
+    "id": "2226",
+    "location": "Florida Atlantic",
+    "nickname": "Owls",
+    "short_display_name": "FAU"
+  },
+  "Florida Gulf Coast University": {
+    "abbreviation": "FGCU",
+    "aliases": [],
+    "display_name": "Florida Gulf Coast Eagles",
+    "id": "526",
+    "location": "Florida Gulf Coast",
+    "nickname": "Eagles",
+    "short_display_name": "FGCU"
+  },
+  "Florida International University": {
+    "abbreviation": "FIU",
+    "aliases": [],
+    "display_name": "Florida International Panthers",
+    "id": "2229",
+    "location": "Florida International",
+    "nickname": "Panthers",
+    "short_display_name": "FIU"
+  },
+  "Florida State University": {
+    "abbreviation": "FSU",
+    "aliases": [],
+    "display_name": "Florida State Seminoles",
+    "id": "52",
+    "location": "Florida State",
+    "nickname": "Seminoles",
+    "short_display_name": "Florida St"
+  },
+  "Fordham University": {
+    "abbreviation": "FOR",
+    "aliases": [],
+    "display_name": "Fordham Rams",
+    "id": "2230",
+    "location": "Fordham",
+    "nickname": "Rams",
+    "short_display_name": "Fordham"
+  },
+  "Furman University": {
+    "abbreviation": "FUR",
+    "aliases": [],
+    "display_name": "Furman Paladins",
+    "id": "231",
+    "location": "Furman",
+    "nickname": "Paladins",
+    "short_display_name": "Furman"
+  },
+  "Gardner-Webb University": {
+    "abbreviation": "GWEB",
+    "aliases": [],
+    "display_name": "Gardner-Webb Runnin' Bulldogs",
+    "id": "2241",
+    "location": "Gardner-Webb",
+    "nickname": "Runnin' Bulldogs",
+    "short_display_name": "Gardner-Webb"
+  },
+  "George Mason University": {
+    "abbreviation": "GMU",
+    "aliases": [],
+    "display_name": "George Mason Patriots",
+    "id": "2244",
+    "location": "George Mason",
+    "nickname": "Patriots",
+    "short_display_name": "George Mason"
+  },
+  "George Washington University": {
+    "abbreviation": "GW",
+    "aliases": [],
+    "display_name": "George Washington Revolutionaries",
+    "id": "45",
+    "location": "George Washington",
+    "nickname": "Revolutionaries",
+    "short_display_name": "G Washington"
+  },
+  "Georgetown University": {
+    "abbreviation": "GTWN",
+    "aliases": [],
+    "display_name": "Georgetown Hoyas",
+    "id": "46",
+    "location": "Georgetown",
+    "nickname": "Hoyas",
+    "short_display_name": "Georgetown"
+  },
+  "Georgia Institute of Technology": {
+    "abbreviation": "GT",
+    "aliases": [],
+    "display_name": "Georgia Tech Yellow Jackets",
+    "id": "59",
+    "location": "Georgia Tech",
+    "nickname": "Yellow Jackets",
+    "short_display_name": "Georgia Tech"
+  },
+  "Georgia Southern University": {
+    "abbreviation": "GASO",
+    "aliases": [],
+    "display_name": "Georgia Southern Eagles",
+    "id": "290",
+    "location": "Georgia Southern",
+    "nickname": "Eagles",
+    "short_display_name": "GA Southern"
+  },
+  "Georgia State University": {
+    "abbreviation": "GAST",
+    "aliases": [],
+    "display_name": "Georgia State Panthers",
+    "id": "2247",
+    "location": "Georgia State",
+    "nickname": "Panthers",
+    "short_display_name": "Georgia St"
+  },
+  "Gonzaga University": {
+    "abbreviation": "GONZ",
+    "aliases": [],
+    "display_name": "Gonzaga Bulldogs",
+    "id": "2250",
+    "location": "Gonzaga",
+    "nickname": "Bulldogs",
+    "short_display_name": "Gonzaga"
+  },
+  "Grambling State University": {
+    "abbreviation": "GRAM",
+    "aliases": [
+      "Grambling State"
+    ],
+    "display_name": "Grambling Tigers",
+    "id": "2755",
+    "location": "Grambling",
+    "nickname": "Tigers",
+    "short_display_name": "Grambling"
+  },
+  "Grand Canyon University": {
+    "abbreviation": "GCU",
+    "aliases": [],
+    "display_name": "Grand Canyon Lopes",
+    "id": "2253",
+    "location": "Grand Canyon",
+    "nickname": "Lopes",
+    "short_display_name": "Grand Canyon"
+  },
+  "Hampton University": {
+    "abbreviation": "HAMP",
+    "aliases": [],
+    "display_name": "Hampton Pirates",
+    "id": "2261",
+    "location": "Hampton",
+    "nickname": "Pirates",
+    "short_display_name": "Hampton"
+  },
+  "Harvard University": {
+    "abbreviation": "HARV",
+    "aliases": [],
+    "display_name": "Harvard Crimson",
+    "id": "108",
+    "location": "Harvard",
+    "nickname": "Crimson",
+    "short_display_name": "Harvard"
+  },
+  "High Point University": {
+    "abbreviation": "HPU",
+    "aliases": [],
+    "display_name": "High Point Panthers",
+    "id": "2272",
+    "location": "High Point",
+    "nickname": "Panthers",
+    "short_display_name": "High Point"
+  },
+  "Hofstra University": {
+    "abbreviation": "HOF",
+    "aliases": [],
+    "display_name": "Hofstra Pride",
+    "id": "2275",
+    "location": "Hofstra",
+    "nickname": "Pride",
+    "short_display_name": "Hofstra"
+  },
+  "Houston Christian University": {
+    "abbreviation": "HCU",
+    "aliases": [],
+    "display_name": "Houston Christian Huskies",
+    "id": "2277",
+    "location": "Houston Christian",
+    "nickname": "Huskies",
+    "short_display_name": "Hou Christian"
+  },
+  "Howard University": {
+    "abbreviation": "HOW",
+    "aliases": [],
+    "display_name": "Howard Bison",
+    "id": "47",
+    "location": "Howard",
+    "nickname": "Bison",
+    "short_display_name": "Howard"
+  },
+  "Idaho State University": {
+    "abbreviation": "IDST",
+    "aliases": [],
+    "display_name": "Idaho State Bengals",
+    "id": "304",
+    "location": "Idaho State",
+    "nickname": "Bengals",
+    "short_display_name": "Idaho St"
+  },
+  "Illinois State University": {
+    "abbreviation": "ILST",
+    "aliases": [],
+    "display_name": "Illinois State Redbirds",
+    "id": "2287",
+    "location": "Illinois State",
+    "nickname": "Redbirds",
+    "short_display_name": "Illinois St"
+  },
+  "Indiana State University": {
+    "abbreviation": "INST",
+    "aliases": [],
+    "display_name": "Indiana State Sycamores",
+    "id": "282",
+    "location": "Indiana State",
+    "nickname": "Sycamores",
+    "short_display_name": "Indiana St"
+  },
+  "Indiana University Bloomington": {
+    "abbreviation": "IU",
+    "aliases": [],
+    "display_name": "Indiana Hoosiers",
+    "id": "84",
+    "location": "Indiana",
+    "nickname": "Hoosiers",
+    "short_display_name": "Indiana"
+  },
+  "Indiana University Indianapolis": {
+    "abbreviation": "IUIN",
+    "aliases": [
+      "IUPUI"
+    ],
+    "display_name": "IU Indianapolis Jaguars",
+    "id": "85",
+    "location": "IU Indianapolis",
+    "nickname": "Jaguars",
+    "short_display_name": "IU Indy"
+  },
+  "Iona University": {
+    "abbreviation": "IONA",
+    "aliases": [],
+    "display_name": "Iona Gaels",
+    "id": "314",
+    "location": "Iona",
+    "nickname": "Gaels",
+    "short_display_name": "Iona"
+  },
+  "Iowa State University": {
+    "abbreviation": "ISU",
+    "aliases": [],
+    "display_name": "Iowa State Cyclones",
+    "id": "66",
+    "location": "Iowa State",
+    "nickname": "Cyclones",
+    "short_display_name": "Iowa State"
+  },
+  "Jackson State University": {
+    "abbreviation": "JKST",
+    "aliases": [],
+    "display_name": "Jackson State Tigers",
+    "id": "2296",
+    "location": "Jackson State",
+    "nickname": "Tigers",
+    "short_display_name": "Jackson St"
+  },
+  "Jacksonville State University": {
+    "abbreviation": "JXST",
+    "aliases": [],
+    "display_name": "Jacksonville State Gamecocks",
+    "id": "55",
+    "location": "Jacksonville State",
+    "nickname": "Gamecocks",
+    "short_display_name": "Jax State"
+  },
+  "Jacksonville University": {
+    "abbreviation": "JAX",
+    "aliases": [],
+    "display_name": "Jacksonville Dolphins",
+    "id": "294",
+    "location": "Jacksonville",
+    "nickname": "Dolphins",
+    "short_display_name": "Jacksonville"
+  },
+  "James Madison University": {
+    "abbreviation": "JMU",
+    "aliases": [],
+    "display_name": "James Madison Dukes",
+    "id": "256",
+    "location": "James Madison",
+    "nickname": "Dukes",
+    "short_display_name": "James Madison"
+  },
+  "Kansas State University": {
+    "abbreviation": "KSU",
+    "aliases": [],
+    "display_name": "Kansas State Wildcats",
+    "id": "2306",
+    "location": "Kansas State",
+    "nickname": "Wildcats",
+    "short_display_name": "Kansas St"
+  },
+  "Kennesaw State University": {
+    "abbreviation": "KENN",
+    "aliases": [],
+    "display_name": "Kennesaw State Owls",
+    "id": "338",
+    "location": "Kennesaw State",
+    "nickname": "Owls",
+    "short_display_name": "Kennesaw St"
+  },
+  "Kent State University": {
+    "abbreviation": "KENT",
+    "aliases": [],
+    "display_name": "Kent State Golden Flashes",
+    "id": "2309",
+    "location": "Kent State",
+    "nickname": "Golden Flashes",
+    "short_display_name": "Kent State"
+  },
+  "LSU New Orleans": {
+    "abbreviation": "NOLA",
+    "aliases": [],
+    "display_name": "LSU New Orleans Privateers",
+    "id": "2443",
+    "location": "LSU New Orleans",
+    "nickname": "Privateers",
+    "short_display_name": "LSU N Orleans"
+  },
+  "La Salle University": {
+    "abbreviation": "LAS",
+    "aliases": [],
+    "display_name": "La Salle Explorers",
+    "id": "2325",
+    "location": "La Salle",
+    "nickname": "Explorers",
+    "short_display_name": "La Salle"
+  },
+  "Lafayette College": {
+    "abbreviation": "LAF",
+    "aliases": [],
+    "display_name": "Lafayette Leopards",
+    "id": "322",
+    "location": "Lafayette",
+    "nickname": "Leopards",
+    "short_display_name": "Lafayette"
+  },
+  "Lamar University": {
+    "abbreviation": "LAM",
+    "aliases": [],
+    "display_name": "Lamar Cardinals",
+    "id": "2320",
+    "location": "Lamar",
+    "nickname": "Cardinals",
+    "short_display_name": "Lamar"
+  },
+  "Le Moyne College": {
+    "abbreviation": "LEM",
+    "aliases": [],
+    "display_name": "Le Moyne Dolphins",
+    "id": "2330",
+    "location": "Le Moyne",
+    "nickname": "Dolphins",
+    "short_display_name": "Le Moyne"
+  },
+  "Lehigh University": {
+    "abbreviation": "LEH",
+    "aliases": [],
+    "display_name": "Lehigh Mountain Hawks",
+    "id": "2329",
+    "location": "Lehigh",
+    "nickname": "Mountain Hawks",
+    "short_display_name": "Lehigh"
+  },
+  "Liberty University": {
+    "abbreviation": "LIB",
+    "aliases": [],
+    "display_name": "Liberty Flames",
+    "id": "2335",
+    "location": "Liberty",
+    "nickname": "Flames",
+    "short_display_name": "Liberty"
+  },
+  "Lindenwood University": {
+    "abbreviation": "LIN",
+    "aliases": [],
+    "display_name": "Lindenwood Lions",
+    "id": "2815",
+    "location": "Lindenwood",
+    "nickname": "Lions",
+    "short_display_name": "Lindenwood"
+  },
+  "Lipscomb University": {
+    "abbreviation": "LIP",
+    "aliases": [],
+    "display_name": "Lipscomb Bisons",
+    "id": "288",
+    "location": "Lipscomb",
+    "nickname": "Bisons",
+    "short_display_name": "Lipscomb"
+  },
+  "Long Island University": {
+    "abbreviation": "LIU",
+    "aliases": [],
+    "display_name": "Long Island University Sharks",
+    "id": "112358",
+    "location": "Long Island University",
+    "nickname": "Sharks",
+    "short_display_name": "Long Island"
+  },
+  "Longwood University": {
+    "abbreviation": "LONG",
+    "aliases": [],
+    "display_name": "Longwood Lancers",
+    "id": "2344",
+    "location": "Longwood",
+    "nickname": "Lancers",
+    "short_display_name": "Longwood"
+  },
+  "Louisiana State University": {
+    "abbreviation": "LSU",
+    "aliases": [],
+    "display_name": "LSU Tigers",
+    "id": "99",
+    "location": "LSU",
+    "nickname": "Tigers",
+    "short_display_name": "LSU"
+  },
+  "Louisiana Tech University": {
+    "abbreviation": "LT",
+    "aliases": [],
+    "display_name": "Louisiana Tech Bulldogs",
+    "id": "2348",
+    "location": "Louisiana Tech",
+    "nickname": "Bulldogs",
+    "short_display_name": "Louisiana Tech"
+  },
+  "Loyola Marymount University": {
+    "abbreviation": "LMU",
+    "aliases": [],
+    "display_name": "Loyola Marymount Lions",
+    "id": "2351",
+    "location": "Loyola Marymount",
+    "nickname": "Lions",
+    "short_display_name": "LMU"
+  },
+  "Loyola University Chicago": {
+    "abbreviation": "LUC",
+    "aliases": [],
+    "display_name": "Loyola Chicago Ramblers",
+    "id": "2350",
+    "location": "Loyola Chicago",
+    "nickname": "Ramblers",
+    "short_display_name": "Loyola Chicago"
+  },
+  "Loyola University Maryland": {
+    "abbreviation": "L-MD",
+    "aliases": [],
+    "display_name": "Loyola Maryland Greyhounds",
+    "id": "2352",
+    "location": "Loyola Maryland",
+    "nickname": "Greyhounds",
+    "short_display_name": "Loyola MD"
+  },
+  "Manhattan University": {
+    "abbreviation": "MAN",
+    "aliases": [],
+    "display_name": "Manhattan Jaspers",
+    "id": "2363",
+    "location": "Manhattan",
+    "nickname": "Jaspers",
+    "short_display_name": "Manhattan"
+  },
+  "Marist University": {
+    "abbreviation": "MRST",
+    "aliases": [],
+    "display_name": "Marist Red Foxes",
+    "id": "2368",
+    "location": "Marist",
+    "nickname": "Red Foxes",
+    "short_display_name": "Marist"
+  },
+  "Marquette University": {
+    "abbreviation": "MARQ",
+    "aliases": [],
+    "display_name": "Marquette Golden Eagles",
+    "id": "269",
+    "location": "Marquette",
+    "nickname": "Golden Eagles",
+    "short_display_name": "Marquette"
+  },
+  "Marshall University": {
+    "abbreviation": "MRSH",
+    "aliases": [],
+    "display_name": "Marshall Thundering Herd",
+    "id": "276",
+    "location": "Marshall",
+    "nickname": "Thundering Herd",
+    "short_display_name": "Marshall"
+  },
+  "McNeese State University": {
+    "abbreviation": "MCN",
+    "aliases": [
+      "McNeese State"
+    ],
+    "display_name": "McNeese Cowboys",
+    "id": "2377",
+    "location": "McNeese",
+    "nickname": "Cowboys",
+    "short_display_name": "McNeese"
+  },
+  "Mercer University": {
+    "abbreviation": "MER",
+    "aliases": [],
+    "display_name": "Mercer Bears",
+    "id": "2382",
+    "location": "Mercer",
+    "nickname": "Bears",
+    "short_display_name": "Mercer"
+  },
+  "Mercyhurst University": {
+    "abbreviation": "MERC",
+    "aliases": [],
+    "display_name": "Mercyhurst Lakers",
+    "id": "2385",
+    "location": "Mercyhurst",
+    "nickname": "Lakers",
+    "short_display_name": "Mercyhurst"
+  },
+  "Merrimack College": {
+    "abbreviation": "MRMK",
+    "aliases": [],
+    "display_name": "Merrimack Warriors",
+    "id": "2771",
+    "location": "Merrimack",
+    "nickname": "Warriors",
+    "short_display_name": "Merrimack"
+  },
+  "Miami University": {
+    "abbreviation": "M-OH",
+    "aliases": [],
+    "display_name": "Miami (OH) RedHawks",
+    "id": "193",
+    "location": "Miami (OH)",
+    "nickname": "RedHawks",
+    "short_display_name": "Miami OH"
+  },
+  "Michigan State University": {
+    "abbreviation": "MSU",
+    "aliases": [],
+    "display_name": "Michigan State Spartans",
+    "id": "127",
+    "location": "Michigan State",
+    "nickname": "Spartans",
+    "short_display_name": "Michigan St"
+  },
+  "Middle Tennessee State University": {
+    "abbreviation": "MTSU",
+    "aliases": [],
+    "display_name": "Middle Tennessee Blue Raiders",
+    "id": "2393",
+    "location": "Middle Tennessee",
+    "nickname": "Blue Raiders",
+    "short_display_name": "MTSU"
+  },
+  "Mississippi State University": {
+    "abbreviation": "MSST",
+    "aliases": [],
+    "display_name": "Mississippi State Bulldogs",
+    "id": "344",
+    "location": "Mississippi State",
+    "nickname": "Bulldogs",
+    "short_display_name": "Mississippi St"
+  },
+  "Mississippi Valley State University": {
+    "abbreviation": "MVSU",
+    "aliases": [],
+    "display_name": "Mississippi Valley State Delta Devils",
+    "id": "2400",
+    "location": "Mississippi Valley State",
+    "nickname": "Delta Devils",
+    "short_display_name": "Miss Valley St"
+  },
+  "Missouri State University": {
+    "abbreviation": "MOST",
+    "aliases": [],
+    "display_name": "Missouri State Bears",
+    "id": "2623",
+    "location": "Missouri State",
+    "nickname": "Bears",
+    "short_display_name": "Missouri St"
+  },
+  "Monmouth University": {
+    "abbreviation": "MONM",
+    "aliases": [],
+    "display_name": "Monmouth Hawks",
+    "id": "2405",
+    "location": "Monmouth",
+    "nickname": "Hawks",
+    "short_display_name": "Monmouth"
+  },
+  "Montana State University": {
+    "abbreviation": "MTST",
+    "aliases": [],
+    "display_name": "Montana State Bobcats",
+    "id": "147",
+    "location": "Montana State",
+    "nickname": "Bobcats",
+    "short_display_name": "Montana St"
+  },
+  "Morehead State University": {
+    "abbreviation": "MORE",
+    "aliases": [],
+    "display_name": "Morehead State Eagles",
+    "id": "2413",
+    "location": "Morehead State",
+    "nickname": "Eagles",
+    "short_display_name": "Morehead St"
+  },
+  "Morgan State University": {
+    "abbreviation": "MORG",
+    "aliases": [],
+    "display_name": "Morgan State Bears",
+    "id": "2415",
+    "location": "Morgan State",
+    "nickname": "Bears",
+    "short_display_name": "Morgan St"
+  },
+  "Mount St. Mary's University": {
+    "abbreviation": "MSM",
+    "aliases": [],
+    "display_name": "Mount St. Mary's Mountaineers",
+    "id": "116",
+    "location": "Mount St. Mary's",
+    "nickname": "Mountaineers",
+    "short_display_name": "Mount St Marys"
+  },
+  "Murray State University": {
+    "abbreviation": "MUR",
+    "aliases": [],
+    "display_name": "Murray State Racers",
+    "id": "93",
+    "location": "Murray State",
+    "nickname": "Racers",
+    "short_display_name": "Murray St"
+  },
+  "New Jersey Institute of Technology": {
+    "abbreviation": "NJIT",
+    "aliases": [],
+    "display_name": "NJIT Highlanders",
+    "id": "2885",
+    "location": "NJIT",
+    "nickname": "Highlanders",
+    "short_display_name": "NJIT"
+  },
+  "New Mexico State University": {
+    "abbreviation": "NMSU",
+    "aliases": [],
+    "display_name": "New Mexico State Aggies",
+    "id": "166",
+    "location": "New Mexico State",
+    "nickname": "Aggies",
+    "short_display_name": "New Mexico St"
+  },
+  "Niagara University": {
+    "abbreviation": "NIA",
+    "aliases": [],
+    "display_name": "Niagara Purple Eagles",
+    "id": "315",
+    "location": "Niagara",
+    "nickname": "Purple Eagles",
+    "short_display_name": "Niagara"
+  },
+  "Nicholls State University": {
+    "abbreviation": "NICH",
+    "aliases": [
+      "Nicholls State"
+    ],
+    "display_name": "Nicholls Colonels",
+    "id": "2447",
+    "location": "Nicholls",
+    "nickname": "Colonels",
+    "short_display_name": "Nicholls"
+  },
+  "Norfolk State University": {
+    "abbreviation": "NORF",
+    "aliases": [],
+    "display_name": "Norfolk State Spartans",
+    "id": "2450",
+    "location": "Norfolk State",
+    "nickname": "Spartans",
+    "short_display_name": "Norfolk St"
+  },
+  "North Carolina A&T State University": {
+    "abbreviation": "NCAT",
+    "aliases": [],
+    "display_name": "North Carolina A&T Aggies",
+    "id": "2448",
+    "location": "North Carolina A&T",
+    "nickname": "Aggies",
+    "short_display_name": "NC A&T"
+  },
+  "North Carolina Central University": {
+    "abbreviation": "NCCU",
+    "aliases": [],
+    "display_name": "North Carolina Central Eagles",
+    "id": "2428",
+    "location": "North Carolina Central",
+    "nickname": "Eagles",
+    "short_display_name": "NC Central"
+  },
+  "North Carolina State University": {
+    "abbreviation": "NCSU",
+    "aliases": [],
+    "display_name": "NC State Wolfpack",
+    "id": "152",
+    "location": "NC State",
+    "nickname": "Wolfpack",
+    "short_display_name": "NC State"
+  },
+  "North Dakota State University": {
+    "abbreviation": "NDSU",
+    "aliases": [],
+    "display_name": "North Dakota State Bison",
+    "id": "2449",
+    "location": "North Dakota State",
+    "nickname": "Bison",
+    "short_display_name": "N Dakota St"
+  },
+  "Northeastern University": {
+    "abbreviation": "NE",
+    "aliases": [],
+    "display_name": "Northeastern Huskies",
+    "id": "111",
+    "location": "Northeastern",
+    "nickname": "Huskies",
+    "short_display_name": "Northeastern"
+  },
+  "Northern Arizona University": {
+    "abbreviation": "NAU",
+    "aliases": [],
+    "display_name": "Northern Arizona Lumberjacks",
+    "id": "2464",
+    "location": "Northern Arizona",
+    "nickname": "Lumberjacks",
+    "short_display_name": "N Arizona"
+  },
+  "Northern Illinois University": {
+    "abbreviation": "NIU",
+    "aliases": [],
+    "display_name": "Northern Illinois Huskies",
+    "id": "2459",
+    "location": "Northern Illinois",
+    "nickname": "Huskies",
+    "short_display_name": "N Illinois"
+  },
+  "Northern Kentucky University": {
+    "abbreviation": "NKU",
+    "aliases": [],
+    "display_name": "Northern Kentucky Norse",
+    "id": "94",
+    "location": "Northern Kentucky",
+    "nickname": "Norse",
+    "short_display_name": "N Kentucky"
+  },
+  "Northwestern State University": {
+    "abbreviation": "NWST",
+    "aliases": [],
+    "display_name": "Northwestern State Demons",
+    "id": "2466",
+    "location": "Northwestern State",
+    "nickname": "Demons",
+    "short_display_name": "N'Western St"
+  },
+  "Northwestern University": {
+    "abbreviation": "NU",
+    "aliases": [],
+    "display_name": "Northwestern Wildcats",
+    "id": "77",
+    "location": "Northwestern",
+    "nickname": "Wildcats",
+    "short_display_name": "Northwestern"
+  },
+  "Oakland University": {
+    "abbreviation": "OAK",
+    "aliases": [],
+    "display_name": "Oakland Golden Grizzlies",
+    "id": "2473",
+    "location": "Oakland",
+    "nickname": "Golden Grizzlies",
+    "short_display_name": "Oakland"
+  },
+  "Ohio State University": {
+    "abbreviation": "OSU",
+    "aliases": [],
+    "display_name": "Ohio State Buckeyes",
+    "id": "194",
+    "location": "Ohio State",
+    "nickname": "Buckeyes",
+    "short_display_name": "Ohio State"
+  },
+  "Ohio University": {
+    "abbreviation": "OHIO",
+    "aliases": [],
+    "display_name": "Ohio Bobcats",
+    "id": "195",
+    "location": "Ohio",
+    "nickname": "Bobcats",
+    "short_display_name": "Ohio"
+  },
+  "Oklahoma State University": {
+    "abbreviation": "OKST",
+    "aliases": [],
+    "display_name": "Oklahoma State Cowboys",
+    "id": "197",
+    "location": "Oklahoma State",
+    "nickname": "Cowboys",
+    "short_display_name": "Oklahoma St"
+  },
+  "Old Dominion University": {
+    "abbreviation": "ODU",
+    "aliases": [],
+    "display_name": "Old Dominion Monarchs",
+    "id": "295",
+    "location": "Old Dominion",
+    "nickname": "Monarchs",
+    "short_display_name": "Old Dominion"
+  },
+  "Oral Roberts University": {
+    "abbreviation": "ORU",
+    "aliases": [],
+    "display_name": "Oral Roberts Golden Eagles",
+    "id": "198",
+    "location": "Oral Roberts",
+    "nickname": "Golden Eagles",
+    "short_display_name": "Oral Roberts"
+  },
+  "Oregon State University": {
+    "abbreviation": "ORST",
+    "aliases": [],
+    "display_name": "Oregon State Beavers",
+    "id": "204",
+    "location": "Oregon State",
+    "nickname": "Beavers",
+    "short_display_name": "Oregon St"
+  },
+  "Pennsylvania State University": {
+    "abbreviation": "PSU",
+    "aliases": [],
+    "display_name": "Penn State Nittany Lions",
+    "id": "213",
+    "location": "Penn State",
+    "nickname": "Nittany Lions",
+    "short_display_name": "Penn State"
+  },
+  "Pepperdine University": {
+    "abbreviation": "PEPP",
+    "aliases": [],
+    "display_name": "Pepperdine Waves",
+    "id": "2492",
+    "location": "Pepperdine",
+    "nickname": "Waves",
+    "short_display_name": "Pepperdine"
+  },
+  "Portland State University": {
+    "abbreviation": "PRST",
+    "aliases": [],
+    "display_name": "Portland State Vikings",
+    "id": "2502",
+    "location": "Portland State",
+    "nickname": "Vikings",
+    "short_display_name": "Portland St"
+  },
+  "Prairie View A&M University": {
+    "abbreviation": "PV",
+    "aliases": [],
+    "display_name": "Prairie View A&M Panthers",
+    "id": "2504",
+    "location": "Prairie View A&M",
+    "nickname": "Panthers",
+    "short_display_name": "Prairie View"
+  },
+  "Presbyterian College": {
+    "abbreviation": "PRES",
+    "aliases": [],
+    "display_name": "Presbyterian Blue Hose",
+    "id": "2506",
+    "location": "Presbyterian",
+    "nickname": "Blue Hose",
+    "short_display_name": "Presbyterian"
+  },
+  "Princeton University": {
+    "abbreviation": "PRIN",
+    "aliases": [],
+    "display_name": "Princeton Tigers",
+    "id": "163",
+    "location": "Princeton",
+    "nickname": "Tigers",
+    "short_display_name": "Princeton"
+  },
+  "Providence College": {
+    "abbreviation": "PROV",
+    "aliases": [],
+    "display_name": "Providence Friars",
+    "id": "2507",
+    "location": "Providence",
+    "nickname": "Friars",
+    "short_display_name": "Providence"
+  },
+  "Purdue University": {
+    "abbreviation": "PUR",
+    "aliases": [],
+    "display_name": "Purdue Boilermakers",
+    "id": "2509",
+    "location": "Purdue",
+    "nickname": "Boilermakers",
+    "short_display_name": "Purdue"
+  },
+  "Purdue University Fort Wayne": {
+    "abbreviation": "PFW",
+    "aliases": [],
+    "display_name": "Purdue Fort Wayne Mastodons",
+    "id": "2870",
+    "location": "Purdue Fort Wayne",
+    "nickname": "Mastodons",
+    "short_display_name": "Purdue FW"
+  },
+  "Queens University of Charlotte": {
+    "abbreviation": "QUC",
+    "aliases": [],
+    "display_name": "Queens University Royals",
+    "id": "2511",
+    "location": "Queens University",
+    "nickname": "Royals",
+    "short_display_name": "Queens"
+  },
+  "Quinnipiac University": {
+    "abbreviation": "QUIN",
+    "aliases": [],
+    "display_name": "Quinnipiac Bobcats",
+    "id": "2514",
+    "location": "Quinnipiac",
+    "nickname": "Bobcats",
+    "short_display_name": "Quinnipiac"
+  },
+  "Radford University": {
+    "abbreviation": "RAD",
+    "aliases": [],
+    "display_name": "Radford Highlanders",
+    "id": "2515",
+    "location": "Radford",
+    "nickname": "Highlanders",
+    "short_display_name": "Radford"
+  },
+  "Rice University": {
+    "abbreviation": "RICE",
+    "aliases": [],
+    "display_name": "Rice Owls",
+    "id": "242",
+    "location": "Rice",
+    "nickname": "Owls",
+    "short_display_name": "Rice"
+  },
+  "Rider University": {
+    "abbreviation": "RID",
+    "aliases": [],
+    "display_name": "Rider Broncs",
+    "id": "2520",
+    "location": "Rider",
+    "nickname": "Broncs",
+    "short_display_name": "Rider"
+  },
+  "Robert Morris University": {
+    "abbreviation": "RMU",
+    "aliases": [],
+    "display_name": "Robert Morris Colonials",
+    "id": "2523",
+    "location": "Robert Morris",
+    "nickname": "Colonials",
+    "short_display_name": "Robert Morris"
+  },
+  "Rutgers University-New Brunswick": {
+    "abbreviation": "RUTG",
+    "aliases": [],
+    "display_name": "Rutgers Scarlet Knights",
+    "id": "164",
+    "location": "Rutgers",
+    "nickname": "Scarlet Knights",
+    "short_display_name": "Rutgers"
+  },
+  "Sacred Heart University": {
+    "abbreviation": "SHU",
+    "aliases": [],
+    "display_name": "Sacred Heart Pioneers",
+    "id": "2529",
+    "location": "Sacred Heart",
+    "nickname": "Pioneers",
+    "short_display_name": "Sacred Heart"
+  },
+  "Saint Joseph's University": {
+    "abbreviation": "JOES",
+    "aliases": [],
+    "display_name": "Saint Joseph's Hawks",
+    "id": "2603",
+    "location": "Saint Joseph's",
+    "nickname": "Hawks",
+    "short_display_name": "Saint Joseph's"
+  },
+  "Saint Louis University": {
+    "abbreviation": "SLU",
+    "aliases": [],
+    "display_name": "Saint Louis Billikens",
+    "id": "139",
+    "location": "Saint Louis",
+    "nickname": "Billikens",
+    "short_display_name": "Saint Louis"
+  },
+  "Saint Mary's College of California": {
+    "abbreviation": "SMC",
+    "aliases": [],
+    "display_name": "Saint Mary's Gaels",
+    "id": "2608",
+    "location": "Saint Mary's",
+    "nickname": "Gaels",
+    "short_display_name": "Saint Mary's"
+  },
+  "Saint Peter's University": {
+    "abbreviation": "SPU",
+    "aliases": [],
+    "display_name": "Saint Peter's Peacocks",
+    "id": "2612",
+    "location": "Saint Peter's",
+    "nickname": "Peacocks",
+    "short_display_name": "Saint Peter's"
+  },
+  "Sam Houston State University": {
+    "abbreviation": "SHSU",
+    "aliases": [
+      "Sam Houston State"
+    ],
+    "display_name": "Sam Houston Bearkats",
+    "id": "2534",
+    "location": "Sam Houston",
+    "nickname": "Bearkats",
+    "short_display_name": "Sam Houston"
+  },
+  "Samford University": {
+    "abbreviation": "SAM",
+    "aliases": [],
+    "display_name": "Samford Bulldogs",
+    "id": "2535",
+    "location": "Samford",
+    "nickname": "Bulldogs",
+    "short_display_name": "Samford"
+  },
+  "San Diego State University": {
+    "abbreviation": "SDSU",
+    "aliases": [],
+    "display_name": "San Diego State Aztecs",
+    "id": "21",
+    "location": "San Diego State",
+    "nickname": "Aztecs",
+    "short_display_name": "San Diego St"
+  },
+  "San José State University": {
+    "abbreviation": "SJSU",
+    "aliases": [
+      "San Jose State"
+    ],
+    "display_name": "San José State Spartans",
+    "id": "23",
+    "location": "San José State",
+    "nickname": "Spartans",
+    "short_display_name": "San José St"
+  },
+  "Santa Clara University": {
+    "abbreviation": "SCU",
+    "aliases": [],
+    "display_name": "Santa Clara Broncos",
+    "id": "2541",
+    "location": "Santa Clara",
+    "nickname": "Broncos",
+    "short_display_name": "Santa Clara"
+  },
+  "Seattle University": {
+    "abbreviation": "SEA",
+    "aliases": [],
+    "display_name": "Seattle U Redhawks",
+    "id": "2547",
+    "location": "Seattle U",
+    "nickname": "Redhawks",
+    "short_display_name": "Seattle U"
+  },
+  "Seton Hall University": {
+    "abbreviation": "HALL",
+    "aliases": [],
+    "display_name": "Seton Hall Pirates",
+    "id": "2550",
+    "location": "Seton Hall",
+    "nickname": "Pirates",
+    "short_display_name": "Seton Hall"
+  },
+  "Siena University": {
+    "abbreviation": "SIE",
+    "aliases": [],
+    "display_name": "Siena Saints",
+    "id": "2561",
+    "location": "Siena",
+    "nickname": "Saints",
+    "short_display_name": "Siena"
+  },
+  "South Carolina State University": {
+    "abbreviation": "SCST",
+    "aliases": [],
+    "display_name": "South Carolina State Bulldogs",
+    "id": "2569",
+    "location": "South Carolina State",
+    "nickname": "Bulldogs",
+    "short_display_name": "SC State"
+  },
+  "South Dakota State University": {
+    "abbreviation": "SDST",
+    "aliases": [],
+    "display_name": "South Dakota State Jackrabbits",
+    "id": "2571",
+    "location": "South Dakota State",
+    "nickname": "Jackrabbits",
+    "short_display_name": "S Dakota St"
+  },
+  "Southeast Missouri State University": {
+    "abbreviation": "SEMO",
+    "aliases": [],
+    "display_name": "Southeast Missouri State Redhawks",
+    "id": "2546",
+    "location": "Southeast Missouri State",
+    "nickname": "Redhawks",
+    "short_display_name": "SE Missouri"
+  },
+  "Southeastern Louisiana University": {
+    "abbreviation": "SELA",
+    "aliases": [
+      "Southeastern Louisiana"
+    ],
+    "display_name": "SE Louisiana Lions",
+    "id": "2545",
+    "location": "SE Louisiana",
+    "nickname": "Lions",
+    "short_display_name": "SE Louisiana"
+  },
+  "Southern Illinois University Carbondale": {
+    "abbreviation": "SIU",
+    "aliases": [],
+    "display_name": "Southern Illinois Salukis",
+    "id": "79",
+    "location": "Southern Illinois",
+    "nickname": "Salukis",
+    "short_display_name": "S Illinois"
+  },
+  "Southern Illinois University Edwardsville": {
+    "abbreviation": "SIUE",
+    "aliases": [],
+    "display_name": "SIU Edwardsville Cougars",
+    "id": "2565",
+    "location": "SIU Edwardsville",
+    "nickname": "Cougars",
+    "short_display_name": "SIUE"
+  },
+  "Southern Methodist University": {
+    "abbreviation": "SMU",
+    "aliases": [],
+    "display_name": "SMU Mustangs",
+    "id": "2567",
+    "location": "SMU",
+    "nickname": "Mustangs",
+    "short_display_name": "SMU"
+  },
+  "Southern University and A&M College": {
+    "abbreviation": "SOU",
+    "aliases": [
+      "Southern University"
+    ],
+    "display_name": "Southern Jaguars",
+    "id": "2582",
+    "location": "Southern",
+    "nickname": "Jaguars",
+    "short_display_name": "Southern"
+  },
+  "Southern Utah University": {
+    "abbreviation": "SUU",
+    "aliases": [],
+    "display_name": "Southern Utah Thunderbirds",
+    "id": "253",
+    "location": "Southern Utah",
+    "nickname": "Thunderbirds",
+    "short_display_name": "Southern Utah"
+  },
+  "St. Bonaventure University": {
+    "abbreviation": "SBU",
+    "aliases": [],
+    "display_name": "St. Bonaventure Bonnies",
+    "id": "179",
+    "location": "St. Bonaventure",
+    "nickname": "Bonnies",
+    "short_display_name": "St Bonaventure"
+  },
+  "St. John's University": {
+    "abbreviation": "SJU",
+    "aliases": [],
+    "display_name": "St. John's Red Storm",
+    "id": "2599",
+    "location": "St. John's",
+    "nickname": "Red Storm",
+    "short_display_name": "St John's"
+  },
+  "Stanford University": {
+    "abbreviation": "STAN",
+    "aliases": [],
+    "display_name": "Stanford Cardinal",
+    "id": "24",
+    "location": "Stanford",
+    "nickname": "Cardinal",
+    "short_display_name": "Stanford"
+  },
+  "Stephen F. Austin State University": {
+    "abbreviation": "SFA",
+    "aliases": [],
+    "display_name": "Stephen F. Austin Lumberjacks",
+    "id": "2617",
+    "location": "Stephen F. Austin",
+    "nickname": "Lumberjacks",
+    "short_display_name": "SF Austin"
+  },
+  "Stetson University": {
+    "abbreviation": "STET",
+    "aliases": [],
+    "display_name": "Stetson Hatters",
+    "id": "56",
+    "location": "Stetson",
+    "nickname": "Hatters",
+    "short_display_name": "Stetson"
+  },
+  "Stonehill College": {
+    "abbreviation": "STO",
+    "aliases": [],
+    "display_name": "Stonehill Skyhawks",
+    "id": "284",
+    "location": "Stonehill",
+    "nickname": "Skyhawks",
+    "short_display_name": "Stonehill"
+  },
+  "Stony Brook University": {
+    "abbreviation": "STBK",
+    "aliases": [],
+    "display_name": "Stony Brook Seawolves",
+    "id": "2619",
+    "location": "Stony Brook",
+    "nickname": "Seawolves",
+    "short_display_name": "Stony Brook"
+  },
+  "Syracuse University": {
+    "abbreviation": "SYR",
+    "aliases": [],
+    "display_name": "Syracuse Orange",
+    "id": "183",
+    "location": "Syracuse",
+    "nickname": "Orange",
+    "short_display_name": "Syracuse"
+  },
+  "Tarleton State University": {
+    "abbreviation": "TAR",
+    "aliases": [],
+    "display_name": "Tarleton State Texans",
+    "id": "2627",
+    "location": "Tarleton State",
+    "nickname": "Texans",
+    "short_display_name": "Tarleton St"
+  },
+  "Temple University": {
+    "abbreviation": "TEM",
+    "aliases": [],
+    "display_name": "Temple Owls",
+    "id": "218",
+    "location": "Temple",
+    "nickname": "Owls",
+    "short_display_name": "Temple"
+  },
+  "Tennessee State University": {
+    "abbreviation": "TNST",
+    "aliases": [],
+    "display_name": "Tennessee State Tigers",
+    "id": "2634",
+    "location": "Tennessee State",
+    "nickname": "Tigers",
+    "short_display_name": "Tennessee St"
+  },
+  "Tennessee Technological University": {
+    "abbreviation": "TNTC",
+    "aliases": [],
+    "display_name": "Tennessee Tech Golden Eagles",
+    "id": "2635",
+    "location": "Tennessee Tech",
+    "nickname": "Golden Eagles",
+    "short_display_name": "Tennessee Tech"
+  },
+  "Texas A&M University": {
+    "abbreviation": "TA&M",
+    "aliases": [],
+    "display_name": "Texas A&M Aggies",
+    "id": "245",
+    "location": "Texas A&M",
+    "nickname": "Aggies",
+    "short_display_name": "Texas A&M"
+  },
+  "Texas A&M University-Corpus Christi": {
+    "abbreviation": "AMCC",
+    "aliases": [],
+    "display_name": "Texas A&M-Corpus Christi Islanders",
+    "id": "357",
+    "location": "Texas A&M-Corpus Christi",
+    "nickname": "Islanders",
+    "short_display_name": "Texas A&M-CC"
+  },
+  "Texas Christian University": {
+    "abbreviation": "TCU",
+    "aliases": [],
+    "display_name": "TCU Horned Frogs",
+    "id": "2628",
+    "location": "TCU",
+    "nickname": "Horned Frogs",
+    "short_display_name": "TCU"
+  },
+  "Texas Southern University": {
+    "abbreviation": "TXSO",
+    "aliases": [],
+    "display_name": "Texas Southern Tigers",
+    "id": "2640",
+    "location": "Texas Southern",
+    "nickname": "Tigers",
+    "short_display_name": "Texas Southern"
+  },
+  "Texas State University": {
+    "abbreviation": "TXST",
+    "aliases": [],
+    "display_name": "Texas State Bobcats",
+    "id": "326",
+    "location": "Texas State",
+    "nickname": "Bobcats",
+    "short_display_name": "Texas St"
+  },
+  "Texas Tech University": {
+    "abbreviation": "TTU",
+    "aliases": [],
+    "display_name": "Texas Tech Red Raiders",
+    "id": "2641",
+    "location": "Texas Tech",
+    "nickname": "Red Raiders",
+    "short_display_name": "Texas Tech"
+  },
+  "The Citadel": {
+    "abbreviation": "CIT",
+    "aliases": [],
+    "display_name": "The Citadel Bulldogs",
+    "id": "2643",
+    "location": "The Citadel",
+    "nickname": "Bulldogs",
+    "short_display_name": "The Citadel"
+  },
+  "Towson University": {
+    "abbreviation": "TOW",
+    "aliases": [],
+    "display_name": "Towson Tigers",
+    "id": "119",
+    "location": "Towson",
+    "nickname": "Tigers",
+    "short_display_name": "Towson"
+  },
+  "Troy University": {
+    "abbreviation": "TROY",
+    "aliases": [],
+    "display_name": "Troy Trojans",
+    "id": "2653",
+    "location": "Troy",
+    "nickname": "Trojans",
+    "short_display_name": "Troy"
+  },
+  "Tulane University": {
+    "abbreviation": "TULN",
+    "aliases": [],
+    "display_name": "Tulane Green Wave",
+    "id": "2655",
+    "location": "Tulane",
+    "nickname": "Green Wave",
+    "short_display_name": "Tulane"
+  },
+  "United States Air Force Academy": {
+    "abbreviation": "AF",
+    "aliases": [],
+    "display_name": "Air Force Falcons",
+    "id": "2005",
+    "location": "Air Force",
+    "nickname": "Falcons",
+    "short_display_name": "Air Force"
+  },
+  "United States Military Academy": {
+    "abbreviation": "ARMY",
+    "aliases": [],
+    "display_name": "Army Black Knights",
+    "id": "349",
+    "location": "Army",
+    "nickname": "Black Knights",
+    "short_display_name": "Army"
+  },
+  "United States Naval Academy": {
+    "abbreviation": "NAVY",
+    "aliases": [],
+    "display_name": "Navy Midshipmen",
+    "id": "2426",
+    "location": "Navy",
+    "nickname": "Midshipmen",
+    "short_display_name": "Navy"
+  },
+  "University at Albany": {
+    "abbreviation": "UALB",
+    "aliases": [],
+    "display_name": "UAlbany Great Danes",
+    "id": "399",
+    "location": "UAlbany",
+    "nickname": "Great Danes",
+    "short_display_name": "UAlbany"
+  },
+  "University at Buffalo": {
+    "abbreviation": "BUF",
+    "aliases": [],
+    "display_name": "Buffalo Bulls",
+    "id": "2084",
+    "location": "Buffalo",
+    "nickname": "Bulls",
+    "short_display_name": "Buffalo"
+  },
+  "University of Akron": {
+    "abbreviation": "AKR",
+    "aliases": [],
+    "display_name": "Akron Zips",
+    "id": "2006",
+    "location": "Akron",
+    "nickname": "Zips",
+    "short_display_name": "Akron"
+  },
+  "University of Alabama": {
+    "abbreviation": "ALA",
+    "aliases": [],
+    "display_name": "Alabama Crimson Tide",
+    "id": "333",
+    "location": "Alabama",
+    "nickname": "Crimson Tide",
+    "short_display_name": "Alabama"
+  },
+  "University of Alabama at Birmingham": {
+    "abbreviation": "UAB",
+    "aliases": [],
+    "display_name": "UAB Blazers",
+    "id": "5",
+    "location": "UAB",
+    "nickname": "Blazers",
+    "short_display_name": "UAB"
+  },
+  "University of Arizona": {
+    "abbreviation": "ARIZ",
+    "aliases": [],
+    "display_name": "Arizona Wildcats",
+    "id": "12",
+    "location": "Arizona",
+    "nickname": "Wildcats",
+    "short_display_name": "Arizona"
+  },
+  "University of Arkansas": {
+    "abbreviation": "ARK",
+    "aliases": [],
+    "display_name": "Arkansas Razorbacks",
+    "id": "8",
+    "location": "Arkansas",
+    "nickname": "Razorbacks",
+    "short_display_name": "Arkansas"
+  },
+  "University of Arkansas at Little Rock": {
+    "abbreviation": "LR",
+    "aliases": [],
+    "display_name": "Little Rock Trojans",
+    "id": "2031",
+    "location": "Little Rock",
+    "nickname": "Trojans",
+    "short_display_name": "Little Rock"
+  },
+  "University of Arkansas at Pine Bluff": {
+    "abbreviation": "UAPB",
+    "aliases": [],
+    "display_name": "Arkansas-Pine Bluff Golden Lions",
+    "id": "2029",
+    "location": "Arkansas-Pine Bluff",
+    "nickname": "Golden Lions",
+    "short_display_name": "AR-Pine Bluff"
+  },
+  "University of California, Berkeley": {
+    "abbreviation": "CAL",
+    "aliases": [],
+    "display_name": "California Golden Bears",
+    "id": "25",
+    "location": "California",
+    "nickname": "Golden Bears",
+    "short_display_name": "California"
+  },
+  "University of California, Davis": {
+    "abbreviation": "UCD",
+    "aliases": [],
+    "display_name": "UC Davis Aggies",
+    "id": "302",
+    "location": "UC Davis",
+    "nickname": "Aggies",
+    "short_display_name": "UC Davis"
+  },
+  "University of California, Irvine": {
+    "abbreviation": "UCI",
+    "aliases": [],
+    "display_name": "UC Irvine Anteaters",
+    "id": "300",
+    "location": "UC Irvine",
+    "nickname": "Anteaters",
+    "short_display_name": "UC Irvine"
+  },
+  "University of California, Los Angeles": {
+    "abbreviation": "UCLA",
+    "aliases": [],
+    "display_name": "UCLA Bruins",
+    "id": "26",
+    "location": "UCLA",
+    "nickname": "Bruins",
+    "short_display_name": "UCLA"
+  },
+  "University of California, Riverside": {
+    "abbreviation": "UCR",
+    "aliases": [],
+    "display_name": "UC Riverside Highlanders",
+    "id": "27",
+    "location": "UC Riverside",
+    "nickname": "Highlanders",
+    "short_display_name": "UC Riverside"
+  },
+  "University of California, San Diego": {
+    "abbreviation": "UCSD",
+    "aliases": [],
+    "display_name": "UC San Diego Tritons",
+    "id": "28",
+    "location": "UC San Diego",
+    "nickname": "Tritons",
+    "short_display_name": "UC San Diego"
+  },
+  "University of California, Santa Barbara": {
+    "abbreviation": "UCSB",
+    "aliases": [],
+    "display_name": "UC Santa Barbara Gauchos",
+    "id": "2540",
+    "location": "UC Santa Barbara",
+    "nickname": "Gauchos",
+    "short_display_name": "Santa Barbara"
+  },
+  "University of Central Arkansas": {
+    "abbreviation": "CARK",
+    "aliases": [],
+    "display_name": "Central Arkansas Bears",
+    "id": "2110",
+    "location": "Central Arkansas",
+    "nickname": "Bears",
+    "short_display_name": "C Arkansas"
+  },
+  "University of Central Florida": {
+    "abbreviation": "UCF",
+    "aliases": [],
+    "display_name": "UCF Knights",
+    "id": "2116",
+    "location": "UCF",
+    "nickname": "Knights",
+    "short_display_name": "UCF"
+  },
+  "University of Cincinnati": {
+    "abbreviation": "CIN",
+    "aliases": [],
+    "display_name": "Cincinnati Bearcats",
+    "id": "2132",
+    "location": "Cincinnati",
+    "nickname": "Bearcats",
+    "short_display_name": "Cincinnati"
+  },
+  "University of Colorado Boulder": {
+    "abbreviation": "COLO",
+    "aliases": [],
+    "display_name": "Colorado Buffaloes",
+    "id": "38",
+    "location": "Colorado",
+    "nickname": "Buffaloes",
+    "short_display_name": "Colorado"
+  },
+  "University of Connecticut": {
+    "abbreviation": "CONN",
+    "aliases": [
+      "Connecticut",
+      "Connecticut Huskies"
+    ],
+    "display_name": "UConn Huskies",
+    "id": "41",
+    "location": "UConn",
+    "nickname": "Huskies",
+    "short_display_name": "UConn"
+  },
+  "University of Dayton": {
+    "abbreviation": "DAY",
+    "aliases": [],
+    "display_name": "Dayton Flyers",
+    "id": "2168",
+    "location": "Dayton",
+    "nickname": "Flyers",
+    "short_display_name": "Dayton"
+  },
+  "University of Delaware": {
+    "abbreviation": "DEL",
+    "aliases": [],
+    "display_name": "Delaware Blue Hens",
+    "id": "48",
+    "location": "Delaware",
+    "nickname": "Blue Hens",
+    "short_display_name": "Delaware"
+  },
+  "University of Denver": {
+    "abbreviation": "DEN",
+    "aliases": [],
+    "display_name": "Denver Pioneers",
+    "id": "2172",
+    "location": "Denver",
+    "nickname": "Pioneers",
+    "short_display_name": "Denver"
+  },
+  "University of Detroit Mercy": {
+    "abbreviation": "DETM",
+    "aliases": [],
+    "display_name": "Detroit Mercy Titans",
+    "id": "2174",
+    "location": "Detroit Mercy",
+    "nickname": "Titans",
+    "short_display_name": "Detroit Mercy"
+  },
+  "University of Evansville": {
+    "abbreviation": "EVAN",
+    "aliases": [],
+    "display_name": "Evansville Purple Aces",
+    "id": "339",
+    "location": "Evansville",
+    "nickname": "Purple Aces",
+    "short_display_name": "Evansville"
+  },
+  "University of Florida": {
+    "abbreviation": "FLA",
+    "aliases": [],
+    "display_name": "Florida Gators",
+    "id": "57",
+    "location": "Florida",
+    "nickname": "Gators",
+    "short_display_name": "Florida"
+  },
+  "University of Georgia": {
+    "abbreviation": "UGA",
+    "aliases": [],
+    "display_name": "Georgia Bulldogs",
+    "id": "61",
+    "location": "Georgia",
+    "nickname": "Bulldogs",
+    "short_display_name": "Georgia"
+  },
+  "University of Hawai'i at Manoa": {
+    "abbreviation": "HAW",
+    "aliases": [
+      "Hawaii"
+    ],
+    "display_name": "Hawai'i Rainbow Warriors",
+    "id": "62",
+    "location": "Hawai'i",
+    "nickname": "Rainbow Warriors",
+    "short_display_name": "Hawai'i"
+  },
+  "University of Houston": {
+    "abbreviation": "HOU",
+    "aliases": [],
+    "display_name": "Houston Cougars",
+    "id": "248",
+    "location": "Houston",
+    "nickname": "Cougars",
+    "short_display_name": "Houston"
+  },
+  "University of Idaho": {
+    "abbreviation": "IDHO",
+    "aliases": [],
+    "display_name": "Idaho Vandals",
+    "id": "70",
+    "location": "Idaho",
+    "nickname": "Vandals",
+    "short_display_name": "Idaho"
+  },
+  "University of Illinois Chicago": {
+    "abbreviation": "UIC",
+    "aliases": [],
+    "display_name": "UIC Flames",
+    "id": "82",
+    "location": "UIC",
+    "nickname": "Flames",
+    "short_display_name": "UIC"
+  },
+  "University of Illinois Urbana-Champaign": {
+    "abbreviation": "ILL",
+    "aliases": [],
+    "display_name": "Illinois Fighting Illini",
+    "id": "356",
+    "location": "Illinois",
+    "nickname": "Fighting Illini",
+    "short_display_name": "Illinois"
+  },
+  "University of Iowa": {
+    "abbreviation": "IOWA",
+    "aliases": [],
+    "display_name": "Iowa Hawkeyes",
+    "id": "2294",
+    "location": "Iowa",
+    "nickname": "Hawkeyes",
+    "short_display_name": "Iowa"
+  },
+  "University of Kansas": {
+    "abbreviation": "KU",
+    "aliases": [],
+    "display_name": "Kansas Jayhawks",
+    "id": "2305",
+    "location": "Kansas",
+    "nickname": "Jayhawks",
+    "short_display_name": "Kansas"
+  },
+  "University of Kentucky": {
+    "abbreviation": "UK",
+    "aliases": [],
+    "display_name": "Kentucky Wildcats",
+    "id": "96",
+    "location": "Kentucky",
+    "nickname": "Wildcats",
+    "short_display_name": "Kentucky"
+  },
+  "University of Louisiana Monroe": {
+    "abbreviation": "ULM",
+    "aliases": [],
+    "display_name": "UL Monroe Warhawks",
+    "id": "2433",
+    "location": "UL Monroe",
+    "nickname": "Warhawks",
+    "short_display_name": "UL Monroe"
+  },
+  "University of Louisiana at Lafayette": {
+    "abbreviation": "UL",
+    "aliases": [],
+    "display_name": "Louisiana Ragin' Cajuns",
+    "id": "309",
+    "location": "Louisiana",
+    "nickname": "Ragin' Cajuns",
+    "short_display_name": "Louisiana"
+  },
+  "University of Louisville": {
+    "abbreviation": "LOU",
+    "aliases": [],
+    "display_name": "Louisville Cardinals",
+    "id": "97",
+    "location": "Louisville",
+    "nickname": "Cardinals",
+    "short_display_name": "Louisville"
+  },
+  "University of Maine": {
+    "abbreviation": "ME",
+    "aliases": [],
+    "display_name": "Maine Black Bears",
+    "id": "311",
+    "location": "Maine",
+    "nickname": "Black Bears",
+    "short_display_name": "Maine"
+  },
+  "University of Maryland Eastern Shore": {
+    "abbreviation": "UMES",
+    "aliases": [],
+    "display_name": "Maryland Eastern Shore Hawks",
+    "id": "2379",
+    "location": "Maryland Eastern Shore",
+    "nickname": "Hawks",
+    "short_display_name": "MD Eastern"
+  },
+  "University of Maryland, Baltimore County": {
+    "abbreviation": "UMBC",
+    "aliases": [],
+    "display_name": "UMBC Retrievers",
+    "id": "2378",
+    "location": "UMBC",
+    "nickname": "Retrievers",
+    "short_display_name": "UMBC"
+  },
+  "University of Maryland, College Park": {
+    "abbreviation": "MD",
+    "aliases": [],
+    "display_name": "Maryland Terrapins",
+    "id": "120",
+    "location": "Maryland",
+    "nickname": "Terrapins",
+    "short_display_name": "Maryland"
+  },
+  "University of Massachusetts Amherst": {
+    "abbreviation": "MASS",
+    "aliases": [],
+    "display_name": "Massachusetts Minutemen",
+    "id": "113",
+    "location": "Massachusetts",
+    "nickname": "Minutemen",
+    "short_display_name": "UMass"
+  },
+  "University of Massachusetts Lowell": {
+    "abbreviation": "UML",
+    "aliases": [],
+    "display_name": "UMass Lowell River Hawks",
+    "id": "2349",
+    "location": "UMass Lowell",
+    "nickname": "River Hawks",
+    "short_display_name": "UMass Lowell"
+  },
+  "University of Memphis": {
+    "abbreviation": "MEM",
+    "aliases": [],
+    "display_name": "Memphis Tigers",
+    "id": "235",
+    "location": "Memphis",
+    "nickname": "Tigers",
+    "short_display_name": "Memphis"
+  },
+  "University of Miami": {
+    "abbreviation": "MIA",
+    "aliases": [
+      "Miami (FL)"
+    ],
+    "display_name": "Miami Hurricanes",
+    "id": "2390",
+    "location": "Miami",
+    "nickname": "Hurricanes",
+    "short_display_name": "Miami"
+  },
+  "University of Michigan": {
+    "abbreviation": "MICH",
+    "aliases": [],
+    "display_name": "Michigan Wolverines",
+    "id": "130",
+    "location": "Michigan",
+    "nickname": "Wolverines",
+    "short_display_name": "Michigan"
+  },
+  "University of Minnesota Twin Cities": {
+    "abbreviation": "MINN",
+    "aliases": [],
+    "display_name": "Minnesota Golden Gophers",
+    "id": "135",
+    "location": "Minnesota",
+    "nickname": "Golden Gophers",
+    "short_display_name": "Minnesota"
+  },
+  "University of Mississippi": {
+    "abbreviation": "MISS",
+    "aliases": [
+      "Mississippi"
+    ],
+    "display_name": "Ole Miss Rebels",
+    "id": "145",
+    "location": "Ole Miss",
+    "nickname": "Rebels",
+    "short_display_name": "Ole Miss"
+  },
+  "University of Missouri": {
+    "abbreviation": "MIZ",
+    "aliases": [],
+    "display_name": "Missouri Tigers",
+    "id": "142",
+    "location": "Missouri",
+    "nickname": "Tigers",
+    "short_display_name": "Missouri"
+  },
+  "University of Missouri-Kansas City": {
+    "abbreviation": "KC",
+    "aliases": [
+      "UMKC"
+    ],
+    "display_name": "Kansas City Roos",
+    "id": "140",
+    "location": "Kansas City",
+    "nickname": "Roos",
+    "short_display_name": "Kansas City"
+  },
+  "University of Montana": {
+    "abbreviation": "MONT",
+    "aliases": [],
+    "display_name": "Montana Grizzlies",
+    "id": "149",
+    "location": "Montana",
+    "nickname": "Grizzlies",
+    "short_display_name": "Montana"
+  },
+  "University of Nebraska Omaha": {
+    "abbreviation": "OMA",
+    "aliases": [],
+    "display_name": "Omaha Mavericks",
+    "id": "2437",
+    "location": "Omaha",
+    "nickname": "Mavericks",
+    "short_display_name": "Omaha"
+  },
+  "University of Nebraska-Lincoln": {
+    "abbreviation": "NEB",
+    "aliases": [],
+    "display_name": "Nebraska Cornhuskers",
+    "id": "158",
+    "location": "Nebraska",
+    "nickname": "Cornhuskers",
+    "short_display_name": "Nebraska"
+  },
+  "University of Nevada, Las Vegas": {
+    "abbreviation": "UNLV",
+    "aliases": [],
+    "display_name": "UNLV Rebels",
+    "id": "2439",
+    "location": "UNLV",
+    "nickname": "Rebels",
+    "short_display_name": "UNLV"
+  },
+  "University of Nevada, Reno": {
+    "abbreviation": "NEV",
+    "aliases": [],
+    "display_name": "Nevada Wolf Pack",
+    "id": "2440",
+    "location": "Nevada",
+    "nickname": "Wolf Pack",
+    "short_display_name": "Nevada"
+  },
+  "University of New Hampshire": {
+    "abbreviation": "UNH",
+    "aliases": [],
+    "display_name": "New Hampshire Wildcats",
+    "id": "160",
+    "location": "New Hampshire",
+    "nickname": "Wildcats",
+    "short_display_name": "New Hampshire"
+  },
+  "University of New Haven": {
+    "abbreviation": "NHVN",
+    "aliases": [],
+    "display_name": "New Haven Chargers",
+    "id": "2441",
+    "location": "New Haven",
+    "nickname": "Chargers",
+    "short_display_name": "New Haven"
+  },
+  "University of New Mexico": {
+    "abbreviation": "UNM",
+    "aliases": [],
+    "display_name": "New Mexico Lobos",
+    "id": "167",
+    "location": "New Mexico",
+    "nickname": "Lobos",
+    "short_display_name": "New Mexico"
+  },
+  "University of North Alabama": {
+    "abbreviation": "UNA",
+    "aliases": [],
+    "display_name": "North Alabama Lions",
+    "id": "2453",
+    "location": "North Alabama",
+    "nickname": "Lions",
+    "short_display_name": "North Alabama"
+  },
+  "University of North Carolina Asheville": {
+    "abbreviation": "UNCA",
+    "aliases": [],
+    "display_name": "UNC Asheville Bulldogs",
+    "id": "2427",
+    "location": "UNC Asheville",
+    "nickname": "Bulldogs",
+    "short_display_name": "UNC Asheville"
+  },
+  "University of North Carolina Greensboro": {
+    "abbreviation": "UNCG",
+    "aliases": [],
+    "display_name": "UNC Greensboro Spartans",
+    "id": "2430",
+    "location": "UNC Greensboro",
+    "nickname": "Spartans",
+    "short_display_name": "UNC Greensboro"
+  },
+  "University of North Carolina Wilmington": {
+    "abbreviation": "UNCW",
+    "aliases": [],
+    "display_name": "UNC Wilmington Seahawks",
+    "id": "350",
+    "location": "UNC Wilmington",
+    "nickname": "Seahawks",
+    "short_display_name": "UNC Wilmington"
+  },
+  "University of North Carolina at Chapel Hill": {
+    "abbreviation": "UNC",
+    "aliases": [],
+    "display_name": "North Carolina Tar Heels",
+    "id": "153",
+    "location": "North Carolina",
+    "nickname": "Tar Heels",
+    "short_display_name": "North Carolina"
+  },
+  "University of North Carolina at Charlotte": {
+    "abbreviation": "CLT",
+    "aliases": [],
+    "display_name": "Charlotte 49ers",
+    "id": "2429",
+    "location": "Charlotte",
+    "nickname": "49ers",
+    "short_display_name": "Charlotte"
+  },
+  "University of North Dakota": {
+    "abbreviation": "UND",
+    "aliases": [],
+    "display_name": "North Dakota Fighting Hawks",
+    "id": "155",
+    "location": "North Dakota",
+    "nickname": "Fighting Hawks",
+    "short_display_name": "North Dakota"
+  },
+  "University of North Florida": {
+    "abbreviation": "UNF",
+    "aliases": [],
+    "display_name": "North Florida Ospreys",
+    "id": "2454",
+    "location": "North Florida",
+    "nickname": "Ospreys",
+    "short_display_name": "North Florida"
+  },
+  "University of North Texas": {
+    "abbreviation": "UNT",
+    "aliases": [],
+    "display_name": "North Texas Mean Green",
+    "id": "249",
+    "location": "North Texas",
+    "nickname": "Mean Green",
+    "short_display_name": "North Texas"
+  },
+  "University of Northern Colorado": {
+    "abbreviation": "UNCO",
+    "aliases": [],
+    "display_name": "Northern Colorado Bears",
+    "id": "2458",
+    "location": "Northern Colorado",
+    "nickname": "Bears",
+    "short_display_name": "N Colorado"
+  },
+  "University of Northern Iowa": {
+    "abbreviation": "UNI",
+    "aliases": [],
+    "display_name": "Northern Iowa Panthers",
+    "id": "2460",
+    "location": "Northern Iowa",
+    "nickname": "Panthers",
+    "short_display_name": "Northern Iowa"
+  },
+  "University of Notre Dame": {
+    "abbreviation": "ND",
+    "aliases": [],
+    "display_name": "Notre Dame Fighting Irish",
+    "id": "87",
+    "location": "Notre Dame",
+    "nickname": "Fighting Irish",
+    "short_display_name": "Notre Dame"
+  },
+  "University of Oklahoma": {
+    "abbreviation": "OU",
+    "aliases": [],
+    "display_name": "Oklahoma Sooners",
+    "id": "201",
+    "location": "Oklahoma",
+    "nickname": "Sooners",
+    "short_display_name": "Oklahoma"
+  },
+  "University of Oregon": {
+    "abbreviation": "ORE",
+    "aliases": [],
+    "display_name": "Oregon Ducks",
+    "id": "2483",
+    "location": "Oregon",
+    "nickname": "Ducks",
+    "short_display_name": "Oregon"
+  },
+  "University of Pennsylvania": {
+    "abbreviation": "PENN",
+    "aliases": [],
+    "display_name": "Pennsylvania Quakers",
+    "id": "219",
+    "location": "Pennsylvania",
+    "nickname": "Quakers",
+    "short_display_name": "Penn"
+  },
+  "University of Pittsburgh": {
+    "abbreviation": "PITT",
+    "aliases": [],
+    "display_name": "Pittsburgh Panthers",
+    "id": "221",
+    "location": "Pittsburgh",
+    "nickname": "Panthers",
+    "short_display_name": "Pitt"
+  },
+  "University of Portland": {
+    "abbreviation": "PORT",
+    "aliases": [],
+    "display_name": "Portland Pilots",
+    "id": "2501",
+    "location": "Portland",
+    "nickname": "Pilots",
+    "short_display_name": "Portland"
+  },
+  "University of Rhode Island": {
+    "abbreviation": "URI",
+    "aliases": [],
+    "display_name": "Rhode Island Rams",
+    "id": "227",
+    "location": "Rhode Island",
+    "nickname": "Rams",
+    "short_display_name": "Rhode Island"
+  },
+  "University of Richmond": {
+    "abbreviation": "RICH",
+    "aliases": [],
+    "display_name": "Richmond Spiders",
+    "id": "257",
+    "location": "Richmond",
+    "nickname": "Spiders",
+    "short_display_name": "Richmond"
+  },
+  "University of San Diego": {
+    "abbreviation": "USD",
+    "aliases": [],
+    "display_name": "San Diego Toreros",
+    "id": "301",
+    "location": "San Diego",
+    "nickname": "Toreros",
+    "short_display_name": "San Diego"
+  },
+  "University of San Francisco": {
+    "abbreviation": "SF",
+    "aliases": [],
+    "display_name": "San Francisco Dons",
+    "id": "2539",
+    "location": "San Francisco",
+    "nickname": "Dons",
+    "short_display_name": "San Francisco"
+  },
+  "University of South Alabama": {
+    "abbreviation": "USA",
+    "aliases": [],
+    "display_name": "South Alabama Jaguars",
+    "id": "6",
+    "location": "South Alabama",
+    "nickname": "Jaguars",
+    "short_display_name": "South Alabama"
+  },
+  "University of South Carolina": {
+    "abbreviation": "SC",
+    "aliases": [],
+    "display_name": "South Carolina Gamecocks",
+    "id": "2579",
+    "location": "South Carolina",
+    "nickname": "Gamecocks",
+    "short_display_name": "South Carolina"
+  },
+  "University of South Carolina Upstate": {
+    "abbreviation": "UPST",
+    "aliases": [
+      "USC Upstate"
+    ],
+    "display_name": "South Carolina Upstate Spartans",
+    "id": "2908",
+    "location": "South Carolina Upstate",
+    "nickname": "Spartans",
+    "short_display_name": "SC Upstate"
+  },
+  "University of South Dakota": {
+    "abbreviation": "SDAK",
+    "aliases": [],
+    "display_name": "South Dakota Coyotes",
+    "id": "233",
+    "location": "South Dakota",
+    "nickname": "Coyotes",
+    "short_display_name": "South Dakota"
+  },
+  "University of South Florida": {
+    "abbreviation": "USF",
+    "aliases": [],
+    "display_name": "South Florida Bulls",
+    "id": "58",
+    "location": "South Florida",
+    "nickname": "Bulls",
+    "short_display_name": "South Florida"
+  },
+  "University of Southern California": {
+    "abbreviation": "USC",
+    "aliases": [],
+    "display_name": "USC Trojans",
+    "id": "30",
+    "location": "USC",
+    "nickname": "Trojans",
+    "short_display_name": "USC"
+  },
+  "University of Southern Indiana": {
+    "abbreviation": "USI",
+    "aliases": [],
+    "display_name": "Southern Indiana Screaming Eagles",
+    "id": "88",
+    "location": "Southern Indiana",
+    "nickname": "Screaming Eagles",
+    "short_display_name": "S Indiana"
+  },
+  "University of Southern Mississippi": {
+    "abbreviation": "USM",
+    "aliases": [],
+    "display_name": "Southern Miss Golden Eagles",
+    "id": "2572",
+    "location": "Southern Miss",
+    "nickname": "Golden Eagles",
+    "short_display_name": "Southern Miss"
+  },
+  "University of St. Thomas": {
+    "abbreviation": "STMN",
+    "aliases": [
+      "Saint Thomas",
+      "St. Thomas-Minnesota"
+    ],
+    "display_name": "St. Thomas Tommies",
+    "id": "2900",
+    "location": "St. Thomas",
+    "nickname": "Tommies",
+    "short_display_name": "St Thomas"
+  },
+  "University of Tennessee at Chattanooga": {
+    "abbreviation": "UTC",
+    "aliases": [],
+    "display_name": "Chattanooga Mocs",
+    "id": "236",
+    "location": "Chattanooga",
+    "nickname": "Mocs",
+    "short_display_name": "Chattanooga"
+  },
+  "University of Tennessee at Martin": {
+    "abbreviation": "UTM",
+    "aliases": [],
+    "display_name": "UT Martin Skyhawks",
+    "id": "2630",
+    "location": "UT Martin",
+    "nickname": "Skyhawks",
+    "short_display_name": "UT Martin"
+  },
+  "University of Tennessee, Knoxville": {
+    "abbreviation": "TENN",
+    "aliases": [],
+    "display_name": "Tennessee Volunteers",
+    "id": "2633",
+    "location": "Tennessee",
+    "nickname": "Volunteers",
+    "short_display_name": "Tennessee"
+  },
+  "University of Texas Rio Grande Valley": {
+    "abbreviation": "RGV",
+    "aliases": [
+      "UTRGV"
+    ],
+    "display_name": "UT Rio Grande Valley Vaqueros",
+    "id": "292",
+    "location": "UT Rio Grande Valley",
+    "nickname": "Vaqueros",
+    "short_display_name": "UT Rio Grande"
+  },
+  "University of Texas at Arlington": {
+    "abbreviation": "UTA",
+    "aliases": [],
+    "display_name": "UT Arlington Mavericks",
+    "id": "250",
+    "location": "UT Arlington",
+    "nickname": "Mavericks",
+    "short_display_name": "UT Arlington"
+  },
+  "University of Texas at Austin": {
+    "abbreviation": "TEX",
+    "aliases": [],
+    "display_name": "Texas Longhorns",
+    "id": "251",
+    "location": "Texas",
+    "nickname": "Longhorns",
+    "short_display_name": "Texas"
+  },
+  "University of Texas at El Paso": {
+    "abbreviation": "UTEP",
+    "aliases": [],
+    "display_name": "UTEP Miners",
+    "id": "2638",
+    "location": "UTEP",
+    "nickname": "Miners",
+    "short_display_name": "UTEP"
+  },
+  "University of Texas at San Antonio": {
+    "abbreviation": "UTSA",
+    "aliases": [],
+    "display_name": "UTSA Roadrunners",
+    "id": "2636",
+    "location": "UTSA",
+    "nickname": "Roadrunners",
+    "short_display_name": "UTSA"
+  },
+  "University of Toledo": {
+    "abbreviation": "TOL",
+    "aliases": [],
+    "display_name": "Toledo Rockets",
+    "id": "2649",
+    "location": "Toledo",
+    "nickname": "Rockets",
+    "short_display_name": "Toledo"
+  },
+  "University of Tulsa": {
+    "abbreviation": "TLSA",
+    "aliases": [],
+    "display_name": "Tulsa Golden Hurricane",
+    "id": "202",
+    "location": "Tulsa",
+    "nickname": "Golden Hurricane",
+    "short_display_name": "Tulsa"
+  },
+  "University of Utah": {
+    "abbreviation": "UTAH",
+    "aliases": [],
+    "display_name": "Utah Utes",
+    "id": "254",
+    "location": "Utah",
+    "nickname": "Utes",
+    "short_display_name": "Utah"
+  },
+  "University of Vermont": {
+    "abbreviation": "UVM",
+    "aliases": [],
+    "display_name": "Vermont Catamounts",
+    "id": "261",
+    "location": "Vermont",
+    "nickname": "Catamounts",
+    "short_display_name": "Vermont"
+  },
+  "University of Virginia": {
+    "abbreviation": "UVA",
+    "aliases": [],
+    "display_name": "Virginia Cavaliers",
+    "id": "258",
+    "location": "Virginia",
+    "nickname": "Cavaliers",
+    "short_display_name": "Virginia"
+  },
+  "University of Washington": {
+    "abbreviation": "WASH",
+    "aliases": [],
+    "display_name": "Washington Huskies",
+    "id": "264",
+    "location": "Washington",
+    "nickname": "Huskies",
+    "short_display_name": "Washington"
+  },
+  "University of West Florida": {
+    "abbreviation": "UWF",
+    "aliases": [],
+    "display_name": "West Florida Argonauts",
+    "id": "2697",
+    "location": "West Florida",
+    "nickname": "Argonauts",
+    "short_display_name": "West Florida"
+  },
+  "University of West Georgia": {
+    "abbreviation": "WGA",
+    "aliases": [],
+    "display_name": "West Georgia Wolves",
+    "id": "2698",
+    "location": "West Georgia",
+    "nickname": "Wolves",
+    "short_display_name": "West Georgia"
+  },
+  "University of Wisconsin-Green Bay": {
+    "abbreviation": "GB",
+    "aliases": [],
+    "display_name": "Green Bay Phoenix",
+    "id": "2739",
+    "location": "Green Bay",
+    "nickname": "Phoenix",
+    "short_display_name": "Green Bay"
+  },
+  "University of Wisconsin-Madison": {
+    "abbreviation": "WIS",
+    "aliases": [],
+    "display_name": "Wisconsin Badgers",
+    "id": "275",
+    "location": "Wisconsin",
+    "nickname": "Badgers",
+    "short_display_name": "Wisconsin"
+  },
+  "University of Wisconsin-Milwaukee": {
+    "abbreviation": "MILW",
+    "aliases": [],
+    "display_name": "Milwaukee Panthers",
+    "id": "270",
+    "location": "Milwaukee",
+    "nickname": "Panthers",
+    "short_display_name": "Milwaukee"
+  },
+  "University of Wyoming": {
+    "abbreviation": "WYO",
+    "aliases": [],
+    "display_name": "Wyoming Cowboys",
+    "id": "2751",
+    "location": "Wyoming",
+    "nickname": "Cowboys",
+    "short_display_name": "Wyoming"
+  },
+  "University of the Incarnate Word": {
+    "abbreviation": "UIW",
+    "aliases": [],
+    "display_name": "Incarnate Word Cardinals",
+    "id": "2916",
+    "location": "Incarnate Word",
+    "nickname": "Cardinals",
+    "short_display_name": "Incarnate Word"
+  },
+  "University of the Pacific": {
+    "abbreviation": "PAC",
+    "aliases": [],
+    "display_name": "Pacific Tigers",
+    "id": "279",
+    "location": "Pacific",
+    "nickname": "Tigers",
+    "short_display_name": "Pacific"
+  },
+  "Utah State University": {
+    "abbreviation": "USU",
+    "aliases": [],
+    "display_name": "Utah State Aggies",
+    "id": "328",
+    "location": "Utah State",
+    "nickname": "Aggies",
+    "short_display_name": "Utah State"
+  },
+  "Utah Tech University": {
+    "abbreviation": "UTU",
+    "aliases": [],
+    "display_name": "Utah Tech Trailblazers",
+    "id": "3101",
+    "location": "Utah Tech",
+    "nickname": "Trailblazers",
+    "short_display_name": "Utah Tech"
+  },
+  "Utah Valley University": {
+    "abbreviation": "UVU",
+    "aliases": [],
+    "display_name": "Utah Valley Wolverines",
+    "id": "3084",
+    "location": "Utah Valley",
+    "nickname": "Wolverines",
+    "short_display_name": "Utah Valley"
+  },
+  "Valparaiso University": {
+    "abbreviation": "VAL",
+    "aliases": [],
+    "display_name": "Valparaiso Beacons",
+    "id": "2674",
+    "location": "Valparaiso",
+    "nickname": "Beacons",
+    "short_display_name": "Valparaiso"
+  },
+  "Vanderbilt University": {
+    "abbreviation": "VAN",
+    "aliases": [],
+    "display_name": "Vanderbilt Commodores",
+    "id": "238",
+    "location": "Vanderbilt",
+    "nickname": "Commodores",
+    "short_display_name": "Vanderbilt"
+  },
+  "Villanova University": {
+    "abbreviation": "VILL",
+    "aliases": [],
+    "display_name": "Villanova Wildcats",
+    "id": "222",
+    "location": "Villanova",
+    "nickname": "Wildcats",
+    "short_display_name": "Villanova"
+  },
+  "Virginia Commonwealth University": {
+    "abbreviation": "VCU",
+    "aliases": [],
+    "display_name": "VCU Rams",
+    "id": "2670",
+    "location": "VCU",
+    "nickname": "Rams",
+    "short_display_name": "VCU"
+  },
+  "Virginia Military Institute": {
+    "abbreviation": "VMI",
+    "aliases": [],
+    "display_name": "VMI Keydets",
+    "id": "2678",
+    "location": "VMI",
+    "nickname": "Keydets",
+    "short_display_name": "VMI"
+  },
+  "Virginia Polytechnic Institute and State University": {
+    "abbreviation": "VT",
+    "aliases": [],
+    "display_name": "Virginia Tech Hokies",
+    "id": "259",
+    "location": "Virginia Tech",
+    "nickname": "Hokies",
+    "short_display_name": "Virginia Tech"
+  },
+  "Wagner College": {
+    "abbreviation": "WAG",
+    "aliases": [],
+    "display_name": "Wagner Seahawks",
+    "id": "2681",
+    "location": "Wagner",
+    "nickname": "Seahawks",
+    "short_display_name": "Wagner"
+  },
+  "Wake Forest University": {
+    "abbreviation": "WAKE",
+    "aliases": [],
+    "display_name": "Wake Forest Demon Deacons",
+    "id": "154",
+    "location": "Wake Forest",
+    "nickname": "Demon Deacons",
+    "short_display_name": "Wake Forest"
+  },
+  "Washington State University": {
+    "abbreviation": "WSU",
+    "aliases": [],
+    "display_name": "Washington State Cougars",
+    "id": "265",
+    "location": "Washington State",
+    "nickname": "Cougars",
+    "short_display_name": "Washington St"
+  },
+  "Weber State University": {
+    "abbreviation": "WEB",
+    "aliases": [],
+    "display_name": "Weber State Wildcats",
+    "id": "2692",
+    "location": "Weber State",
+    "nickname": "Wildcats",
+    "short_display_name": "Weber St"
+  },
+  "West Virginia University": {
+    "abbreviation": "WVU",
+    "aliases": [],
+    "display_name": "West Virginia Mountaineers",
+    "id": "277",
+    "location": "West Virginia",
+    "nickname": "Mountaineers",
+    "short_display_name": "West Virginia"
+  },
+  "Western Carolina University": {
+    "abbreviation": "WCU",
+    "aliases": [],
+    "display_name": "Western Carolina Catamounts",
+    "id": "2717",
+    "location": "Western Carolina",
+    "nickname": "Catamounts",
+    "short_display_name": "W Carolina"
+  },
+  "Western Illinois University": {
+    "abbreviation": "WIU",
+    "aliases": [],
+    "display_name": "Western Illinois Leathernecks",
+    "id": "2710",
+    "location": "Western Illinois",
+    "nickname": "Leathernecks",
+    "short_display_name": "W Illinois"
+  },
+  "Western Kentucky University": {
+    "abbreviation": "WKU",
+    "aliases": [],
+    "display_name": "Western Kentucky Hilltoppers",
+    "id": "98",
+    "location": "Western Kentucky",
+    "nickname": "Hilltoppers",
+    "short_display_name": "Western KY"
+  },
+  "Western Michigan University": {
+    "abbreviation": "WMU",
+    "aliases": [],
+    "display_name": "Western Michigan Broncos",
+    "id": "2711",
+    "location": "Western Michigan",
+    "nickname": "Broncos",
+    "short_display_name": "W Michigan"
+  },
+  "Wichita State University": {
+    "abbreviation": "WICH",
+    "aliases": [],
+    "display_name": "Wichita State Shockers",
+    "id": "2724",
+    "location": "Wichita State",
+    "nickname": "Shockers",
+    "short_display_name": "Wichita St"
+  },
+  "William & Mary": {
+    "abbreviation": "W&M",
+    "aliases": [],
+    "display_name": "William & Mary Tribe",
+    "id": "2729",
+    "location": "William & Mary",
+    "nickname": "Tribe",
+    "short_display_name": "William & Mary"
+  },
+  "Winthrop University": {
+    "abbreviation": "WIN",
+    "aliases": [],
+    "display_name": "Winthrop Eagles",
+    "id": "2737",
+    "location": "Winthrop",
+    "nickname": "Eagles",
+    "short_display_name": "Winthrop"
+  },
+  "Wofford College": {
+    "abbreviation": "WOF",
+    "aliases": [],
+    "display_name": "Wofford Terriers",
+    "id": "2747",
+    "location": "Wofford",
+    "nickname": "Terriers",
+    "short_display_name": "Wofford"
+  },
+  "Wright State University": {
+    "abbreviation": "WRST",
+    "aliases": [],
+    "display_name": "Wright State Raiders",
+    "id": "2750",
+    "location": "Wright State",
+    "nickname": "Raiders",
+    "short_display_name": "Wright St"
+  },
+  "Xavier University": {
+    "abbreviation": "XAV",
+    "aliases": [],
+    "display_name": "Xavier Musketeers",
+    "id": "2752",
+    "location": "Xavier",
+    "nickname": "Musketeers",
+    "short_display_name": "Xavier"
+  },
+  "Yale University": {
+    "abbreviation": "YALE",
+    "aliases": [],
+    "display_name": "Yale Bulldogs",
+    "id": "43",
+    "location": "Yale",
+    "nickname": "Bulldogs",
+    "short_display_name": "Yale"
+  },
+  "Youngstown State University": {
+    "abbreviation": "YSU",
+    "aliases": [],
+    "display_name": "Youngstown State Penguins",
+    "id": "2754",
+    "location": "Youngstown State",
+    "nickname": "Penguins",
+    "short_display_name": "Youngstown St"
+  }
+}

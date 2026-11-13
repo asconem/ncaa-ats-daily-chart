@@ -1,6 +1,7 @@
 import requests
 from bs4 import BeautifulSoup
 from typing import Dict, Any
+from urllib.parse import urlparse
 
 TEAMRANKINGS_ATS_URL = "https://www.teamrankings.com/ncb/trends/ats_trends/"
 
@@ -31,7 +32,12 @@ def fetch_teamrankings_ats() -> Dict[str, Dict[str, Any]]:
     resp = requests.get(TEAMRANKINGS_ATS_URL, headers=headers, timeout=15)
     resp.raise_for_status()
 
-    soup = BeautifulSoup(resp.text, "lxml")
+    return parse_teamrankings_ats(resp.text)
+
+
+def parse_teamrankings_ats(html: str) -> Dict[str, Dict[str, Any]]:
+    """Parse the live ATS table, retaining exact source names and link slugs."""
+    soup = BeautifulSoup(html, "lxml")
     table = soup.find("table", class_="tr-table") or soup.find("table")
     if not table:
         raise RuntimeError("Could not locate the ATS trends table on TeamRankings.")
@@ -49,6 +55,10 @@ def fetch_teamrankings_ats() -> Dict[str, Dict[str, Any]]:
         team_name = (team_link.get_text(strip=True) if team_link else cols[0].get_text(strip=True)).strip()
         if not team_name:
             continue
+        if team_name in ats_data:
+            raise ValueError(f"Duplicate TeamRankings team: {team_name}")
+        href = team_link.get("href", "") if team_link else ""
+        url_slug = urlparse(href).path.rstrip("/").rsplit("/", 1)[-1] or None
 
         # Column 1: ATS Record (e.g. "10-8-0")
         ats_record = cols[1].get_text(strip=True)
@@ -79,6 +89,7 @@ def fetch_teamrankings_ats() -> Dict[str, Dict[str, Any]]:
 
         ats_data[team_name] = {
             "team_name": team_name,
+            "url_slug": url_slug,
             "ats_record": ats_record,
             "cover_pct": cover_pct,
             "cover_pct_str": f"{cover_pct:.1f}%",
@@ -86,4 +97,6 @@ def fetch_teamrankings_ats() -> Dict[str, Dict[str, Any]]:
             "ats_plus_minus_str": ats_pm_str,
         }
 
+    if not ats_data:
+        raise RuntimeError("TeamRankings ATS table contains no team rows.")
     return ats_data

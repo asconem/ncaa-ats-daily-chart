@@ -1,7 +1,8 @@
 import json
 import os
-import difflib
 from typing import List, Dict, Any, Optional
+
+from src.team_mapper import get_default_mapper
 
 CONFIG_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), "config", "team_mappings.json")
 
@@ -19,39 +20,13 @@ def match_team_in_ats(
     ats_data: Dict[str, Dict[str, Any]],
     mappings: Dict[str, str],
 ) -> Optional[Dict[str, Any]]:
+    """Compatibility wrapper; resolution now uses only the canonical registry.
+
+    The legacy mappings argument remains accepted for existing callers.
     """
-    Matches an ESPN team name to its corresponding TeamRankings entry:
-    1. Direct match on short name
-    2. Explicit dictionary mapping in config/team_mappings.json
-    3. Normalization (State -> St.)
-    4. Fuzzy match fallback using difflib
-    """
-    if not ats_data:
-        return None
-
-    # 1. Direct match
-    if espn_short_name in ats_data:
-        return ats_data[espn_short_name]
-
-    # 2. Config mapping check
-    for candidate in (espn_short_name, espn_full_name):
-        if candidate in mappings and mappings[candidate] in ats_data:
-            return ats_data[mappings[candidate]]
-
-    # 3. Simple State -> St / St. normalization
-    if espn_short_name.endswith(" State"):
-        for suffix in (" St", " St."):
-            st_variant = espn_short_name[:-6] + suffix
-            if st_variant in ats_data:
-                return ats_data[st_variant]
-
-    # 4. Fuzzy match fallback (high cutoff to avoid matching non-D1 teams)
-    choices = list(ats_data.keys())
-    matches = difflib.get_close_matches(espn_short_name, choices, n=1, cutoff=0.86)
-    if matches:
-        return ats_data[matches[0]]
-
-    return None
+    return get_default_mapper().get_ats_stats_for_espn_game_team(
+        {"location": espn_short_name, "displayName": espn_full_name}, ats_data
+    )
 
 
 def format_spread(abbrev: str, spread_val: Optional[float], fallback_raw: str = "") -> str:
@@ -77,15 +52,21 @@ def build_daily_chart_rows(
     - Avg Conf = |A Cover % - H Cover %|
     - ATS +/- = The ATS +/- value from TeamRankings for the team displayed in the Market column.
     """
-    mappings = load_team_mappings()
+    mapper = get_default_mapper()
     rows = []
 
     for game in espn_games:
         away_name = game["away_name"]
         home_name = game["home_name"]
 
-        away_ats = match_team_in_ats(away_name, game["away_full_name"], ats_data, mappings)
-        home_ats = match_team_in_ats(home_name, game["home_full_name"], ats_data, mappings)
+        away_side = {"id": game.get("away_id"), "location": away_name,
+                     "displayName": game["away_full_name"], "abbreviation": game["away_abbrev"]}
+        home_side = {"id": game.get("home_id"), "location": home_name,
+                     "displayName": game["home_full_name"], "abbreviation": game["home_abbrev"]}
+        away_team = mapper.resolve_espn_team(away_side)
+        home_team = mapper.resolve_espn_team(home_side)
+        away_ats = mapper.get_ats_stats_for_espn_game_team(away_side, ats_data)
+        home_ats = mapper.get_ats_stats_for_espn_game_team(home_side, ats_data)
 
         a_cov = away_ats["cover_pct"] if away_ats else 0.0
         h_cov = home_ats["cover_pct"] if home_ats else 0.0
@@ -124,8 +105,8 @@ def build_daily_chart_rows(
         ats_pm_str = selected_ats["ats_plus_minus_str"] if selected_ats else "0.0"
 
         rows.append({
-            "Away": away_name,
-            "Home": home_name,
+            "Away": away_team.display_name if away_team else away_name,
+            "Home": home_team.display_name if home_team else home_name,
             "Market": market_str,
             "A Cover %": a_cov_str,
             "H Cover %": h_cov_str,
@@ -137,6 +118,8 @@ def build_daily_chart_rows(
             "_h_cov_num": h_cov,
             "_avg_conf_num": avg_conf,
             "_ats_pm_num": ats_pm_val,
+            "_away_canonical": away_team.canonical_name if away_team else None,
+            "_home_canonical": home_team.canonical_name if home_team else None,
             "_away_matched": away_ats["team_name"] if away_ats else None,
             "_home_matched": home_ats["team_name"] if home_ats else None,
         })

@@ -128,6 +128,8 @@ def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
 
         games.append({
             "event_id": event.get("id"),
+            "away_id": away_team.get("id"),
+            "home_id": home_team.get("id"),
             "away_name": away_name,
             "away_full_name": away_team.get("displayName", away_name),
             "away_abbrev": away_abbrev,
