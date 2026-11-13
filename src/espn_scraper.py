@@ -125,9 +125,24 @@ def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
                 pass
 
         odds_info = parse_spread_from_odds(comp.get("odds", []), away_abbrev, home_abbrev)
+        status_type = (comp.get("status") or {}).get("type") or {}
+        state = status_type.get("state", "")
+        is_final = bool(status_type.get("completed") or state == "post")
+
+        def score(competitor):
+            value = competitor.get("score")
+            if (is_final or state == "in") and re.fullmatch(r"[0-9]+", str(value)):
+                return int(value)
+            return None
 
         games.append({
             "event_id": event.get("id"),
+            "status_name": status_type.get("name", ""),
+            "status_state": state,
+            "status_detail": status_type.get("detail", ""),
+            "is_final": is_final,
+            "away_score": score(away_comp),
+            "home_score": score(home_comp),
             "away_id": away_team.get("id"),
             "home_id": home_team.get("id"),
             "away_name": away_name,

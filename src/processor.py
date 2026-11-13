@@ -38,6 +38,32 @@ def format_spread(abbrev: str, spread_val: Optional[float], fallback_raw: str = 
     return f"{abbrev} {sign}{spread_val:.1f}"
 
 
+def grade_market_pick(market_side: str, market_spread: Optional[float],
+                      away_score: Optional[int], home_score: Optional[int],
+                      is_final: bool) -> Dict[str, Any]:
+    if market_spread is None:
+        return {"_ats_result": "NO_LINE", "_ats_margin": None}
+    if not is_final or away_score is None or home_score is None:
+        return {"_ats_result": "PENDING", "_ats_margin": None}
+    picked, opponent = (away_score, home_score) if market_side == "away" else (home_score, away_score)
+    margin = round(picked - opponent + float(market_spread), 1)
+    return {"_ats_result": "WIN" if margin > 0 else "LOSS" if margin < 0 else "PUSH",
+            "_ats_margin": margin}
+
+
+def update_row_scores(row: Dict[str, Any], game: Dict[str, Any]) -> None:
+    """Apply one scoreboard observation and grade the row's selected market."""
+    row.update({"_away_score": game.get("away_score"), "_home_score": game.get("home_score"),
+                "_is_final": bool(game.get("is_final")),
+                "_status_detail": game.get("status_detail") or ""})
+    row["_score_display"] = (
+        f'{row["_away_score"]}-{row["_home_score"]}'
+        if row["_is_final"] and row["_away_score"] is not None and row["_home_score"] is not None else ""
+    )
+    row.update(grade_market_pick(row["_market_side"], row["_market_spread"],
+                                row["_away_score"], row["_home_score"], row["_is_final"]))
+
+
 def build_daily_chart_rows(
     espn_games: List[Dict[str, Any]],
     ats_data: Dict[str, Dict[str, Any]],
@@ -113,6 +139,14 @@ def build_daily_chart_rows(
             "Avg Conf": avg_conf_str,
             "ATS +/-": ats_pm_str,
             "Time": game["time"],
+            "_event_id": game.get("event_id"),
+            "_market_side": target_side,
+            "_market_team": ((away_team.display_name if away_team else away_name) if target_side == "away"
+                             else (home_team.display_name if home_team else home_name)),
+            "_market_abbrev": game[f"{target_side}_abbrev"],
+            "_market_spread": game.get(f"{target_side}_spread"),
+            "_away_spread": game.get("away_spread"),
+            "_home_spread": game.get("home_spread"),
             # Numeric fields for sorting/filtering in the Web UI
             "_a_cov_num": a_cov,
             "_h_cov_num": h_cov,
@@ -123,5 +157,6 @@ def build_daily_chart_rows(
             "_away_matched": away_ats["team_name"] if away_ats else None,
             "_home_matched": home_ats["team_name"] if home_ats else None,
         })
+        update_row_scores(rows[-1], game)
 
     return rows

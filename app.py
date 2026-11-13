@@ -9,9 +9,28 @@ from src.espn_scraper import fetch_espn_games
 from src.teamrankings_scraper import fetch_teamrankings_ats
 from src.processor import build_daily_chart_rows
 from src.exporters import generate_excel_bytes, generate_pdf_bytes
+from src.archive import ArchiveStore, compute_day_summary, today_eastern, validate_date
 
 app = FastAPI(title="NCAA D1 Men's Basketball Daily ATS Chart")
 templates = Jinja2Templates(directory="templates")
+archive_store = ArchiveStore()
+
+
+def selected_date(value):
+    try:
+        return validate_date(value or today_eastern())
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+
+
+def merged_chart(date):
+    games = fetch_espn_games(date)
+    ats_data = fetch_teamrankings_ats()
+    return archive_store.merge_and_save_day(date, build_daily_chart_rows(games, ats_data))
+
+
+def chart_response(date, rows):
+    return {"date": date, "count": len(rows), "summary": compute_day_summary(rows), "rows": rows}
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -23,23 +42,43 @@ async def index(request: Request, date: Optional[str] = None):
 
 @app.get("/api/chart")
 async def get_chart_data(date: Optional[str] = Query(default=None, description="YYYY-MM-DD")):
+    date = selected_date(date)
     try:
-        espn_games = fetch_espn_games(date)
-        ats_data = fetch_teamrankings_ats()
-        rows = build_daily_chart_rows(espn_games, ats_data)
-        return {"date": date, "count": len(rows), "rows": rows}
+        return chart_response(date, merged_chart(date))
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+@app.post("/api/sync-scores")
+async def sync_scores(date: Optional[str] = Query(default=None)):
+    date = selected_date(date)
+    try:
+        archived = archive_store.load_day(date)
+        games = fetch_espn_games(date)
+        ats = {} if archived is not None else fetch_teamrankings_ats()
+        rows = archive_store.merge_and_save_day(
+            date, build_daily_chart_rows(games, ats), scores_only=archived is not None)
+        return chart_response(date, rows)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc))
+
+
+@app.get("/api/archive")
+async def get_archive():
+    try:
+        analysis = archive_store.compute_archive_analysis()
+        return {"dates": analysis["history"], "analysis": analysis}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
 
 
 @app.get("/api/export/excel")
 async def export_excel(date: Optional[str] = Query(default=None)):
+    filename = f"daily_chart_{date or 'today'}.xlsx"
+    date = selected_date(date)
     try:
-        espn_games = fetch_espn_games(date)
-        ats_data = fetch_teamrankings_ats()
-        rows = build_daily_chart_rows(espn_games, ats_data)
+        rows = merged_chart(date)
         xlsx_bytes = generate_excel_bytes(rows)
-        filename = f"daily_chart_{date or 'today'}.xlsx"
         return Response(
             content=xlsx_bytes,
             media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
@@ -51,12 +90,11 @@ async def export_excel(date: Optional[str] = Query(default=None)):
 
 @app.get("/api/export/pdf")
 async def export_pdf(date: Optional[str] = Query(default=None)):
+    filename = f"daily_chart_{date or 'today'}.pdf"
+    date = selected_date(date)
     try:
-        espn_games = fetch_espn_games(date)
-        ats_data = fetch_teamrankings_ats()
-        rows = build_daily_chart_rows(espn_games, ats_data)
+        rows = merged_chart(date)
         pdf_bytes = generate_pdf_bytes(rows)
-        filename = f"daily_chart_{date or 'today'}.pdf"
         return Response(
             content=pdf_bytes,
             media_type="application/pdf",

@@ -117,9 +117,18 @@
     table.daily-chart th:hover {
       background-color: #f3f4f6;
     }
-    table.daily-chart tr:hover td {
-      background-color: #f9fafb;
-    }
+    table.daily-chart tbody tr { background: #fff; }
+    table.daily-chart tr.ats-WIN { background: #dcfce7; }
+    table.daily-chart tr.ats-PUSH { background: #fef9c3; }
+    table.daily-chart tr.ats-LOSS { background: #fee2e2; }
+    table.daily-chart tr:hover td { box-shadow: inset 0 0 0 9999px #00000006; }
+    .record-bar, details { padding: 12px; margin-bottom: 12px; background: #f8fafc; border-radius: 4px; }
+    summary { cursor: pointer; font-weight: 600; }
+    .analysis-grid { display: flex; flex-wrap: wrap; gap: 24px; }
+    .analysis-grid table { border-collapse: collapse; font-size: 13px; }
+    .analysis-grid th, .analysis-grid td { padding: 6px; text-align: left; border-bottom: 1px solid #ddd; }
+    #requestStatus { min-height: 1.5em; margin-bottom: 8px; }
+    button:disabled { opacity: .6; cursor: wait; }
     .unmatched-badge {
       display: inline-block;
       margin-left: 4px;
@@ -141,7 +150,8 @@
       <div class="controls">
         <label for="datePicker">Slate Date:</label>
         <input type="date" id="datePicker" value="{{ selected_date }}" />
-        <button class="btn btn-primary" onclick="loadChart()">Refresh Slate</button>
+        <button id="refreshButton" class="btn btn-primary" onclick="loadChart()">Refresh Slate</button>
+        <button id="syncButton" class="btn btn-outline" onclick="loadChart(true)">Sync Scores</button>
         <input type="text" id="searchInput" placeholder="Filter teams..." oninput="filterRows()" />
         <a id="excelDownloadLink" class="btn btn-outline" href="/api/export/excel?date={{ selected_date }}">Download .XLSX</a>
         <a id="pdfDownloadLink" class="btn btn-outline" href="/api/export/pdf?date={{ selected_date }}">Download .PDF</a>
@@ -153,6 +163,13 @@
       <div>Sources: ESPN Group 50 Scoreboard + TeamRankings All-Games ATS Trends</div>
     </div>
 
+    <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
+    <details id="archivePanel">
+      <summary>Archive &amp; Edge Analysis</summary>
+      <p>Results use saved Market picks. Win rates exclude pushes; sample records do not establish a betting edge.</p>
+      <div id="archiveContent">Open to load archived results.</div>
+    </details>
+    <div id="requestStatus" role="status" aria-live="polite"></div>
     <div class="table-wrapper">
       <table class="daily-chart" id="chartTable">
         <thead>
@@ -178,25 +195,79 @@
     let currentRows = [];
     let sortDirection = {};
 
-    async function loadChart() {
+    let requestVersion = 0;
+    let loadedDate = null;
+    let activeSort = null;
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+    const recordText = s => `${s.wins}-${s.losses}-${s.pushes} (${s.win_pct == null ? "—" : s.win_pct + "%"})`;
+
+    async function loadChart(sync = false) {
       const dateVal = document.getElementById("datePicker").value;
-      document.getElementById("excelDownloadLink").href = `/api/export/excel?date=${dateVal}`;
-      document.getElementById("pdfDownloadLink").href = `/api/export/pdf?date=${dateVal}`;
-
+      const version = ++requestVersion;
+      const status = document.getElementById("requestStatus");
       const tbody = document.getElementById("chartBody");
-      tbody.innerHTML = `<tr><td colspan="8" class="status-msg">Fetching ESPN Group 50 lines & TeamRankings ATS trends...</td></tr>`;
-
-      try {
-        const res = await fetch(`/api/chart?date=${dateVal}`);
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.detail || "Failed to load data");
-        }
-        currentRows = data.rows || [];
-        renderTable(currentRows);
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="8" class="status-msg" style="color:#dc2626;">Error: ${err.message}</td></tr>`;
+      if (loadedDate !== dateVal) {
+        currentRows = [];
+        tbody.innerHTML = '<tr><td colspan="8" class="status-msg">Loading selected slate...</td></tr>';
+        document.getElementById("rowCount").textContent = "0";
+        document.getElementById("dailyRecord").textContent = "Market ATS Record: —";
       }
+      status.textContent = sync ? "Syncing scores…" : "Fetching slate & ATS trends…";
+      for (const id of ["refreshButton", "syncButton"]) document.getElementById(id).disabled = true;
+      try {
+        const res = await fetch(`/api/${sync ? "sync-scores" : "chart"}?date=${encodeURIComponent(dateVal)}`,
+                                {method: sync ? "POST" : "GET"});
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to load data");
+        if (version !== requestVersion) return;
+        currentRows = data.rows || [];
+        loadedDate = data.date;
+        for (const [id, format] of [["excelDownloadLink", "excel"], ["pdfDownloadLink", "pdf"]]) {
+          document.getElementById(id).href = `/api/export/${format}?date=${encodeURIComponent(data.date)}`;
+        }
+        const summary = data.summary;
+        document.getElementById("dailyRecord").textContent =
+          `Market ATS Record: ${recordText(summary)} | Graded: ${summary.graded_games}/${summary.total_games} | Pending: ${summary.pending} | No line: ${summary.no_line}`;
+        filterRows();
+        status.textContent = sync ? "Scores synced." : "Slate archived.";
+        if (document.getElementById("archivePanel").open) loadArchive();
+      } catch (err) {
+        if (version !== requestVersion) return;
+        status.textContent = `Error: ${err.message}`;
+        if (loadedDate !== dateVal) tbody.innerHTML = '<tr><td colspan="8" class="status-msg">Unable to load this slate.</td></tr>';
+      } finally {
+        if (version === requestVersion) {
+          for (const id of ["refreshButton", "syncButton"]) document.getElementById(id).disabled = false;
+        }
+      }
+    }
+
+    async function loadArchive() {
+      const content = document.getElementById("archiveContent");
+      try {
+        const res = await fetch("/api/archive");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to load archive");
+        const a = data.analysis;
+        const sections = [["Avg Conf", a.avg_conf], ["Market Role", a.market_role], ["ATS +/- Direction", a.ats_direction]];
+        content.innerHTML = `<p>${a.days_archived} archived days | Overall: ${recordText(a)} | Graded: ${a.total_graded}</p>
+          <div class="analysis-grid">${sections.map(([title, buckets]) => `<table><caption>${title}</caption>
+            <thead><tr><th>Group</th><th>W-L-P (Win %)</th><th>Graded</th></tr></thead><tbody>
+            ${Object.entries(buckets).map(([label, stats]) => `<tr><td>${escapeHtml(label)}</td><td>${recordText(stats)}</td><td>${stats.graded_games}</td></tr>`).join("")}
+            </tbody></table>`).join("")}</div><p>Archived dates:</p>`;
+        for (const day of data.dates) {
+          const button = document.createElement("button");
+          button.className = "btn btn-outline";
+          button.textContent = `${day.date}: ${recordText(day)}`;
+          button.addEventListener("click", () => {
+            document.getElementById("datePicker").value = day.date;
+            loadChart(true);
+          });
+          content.appendChild(button);
+        }
+      } catch (err) { content.textContent = `Error: ${err.message}`; }
     }
 
     function renderTable(rows) {
@@ -204,7 +275,7 @@
       document.getElementById("rowCount").textContent = rows.length;
 
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="status-msg">No NCAA D1 games found for this date.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="status-msg">No matchups to display for this date or filter.</td></tr>`;
         return;
       }
 
@@ -212,15 +283,15 @@
         const awayWarn = !r._away_matched ? `<span class="unmatched-badge" title="No TeamRankings match found — add to config/team_mappings.json">!</span>` : "";
         const homeWarn = !r._home_matched ? `<span class="unmatched-badge" title="No TeamRankings match found — add to config/team_mappings.json">!</span>` : "";
         return `
-          <tr>
-            <td>${r["Away"]}${awayWarn}</td>
-            <td>${r["Home"]}${homeWarn}</td>
-            <td>${r["Market"]}</td>
-            <td>${r["A Cover %"]}</td>
-            <td>${r["H Cover %"]}</td>
-            <td>${r["Avg Conf"]}</td>
-            <td>${r["ATS +/-"]}</td>
-            <td>${r["Time"]}</td>
+          <tr class="${["WIN", "PUSH", "LOSS"].includes(r._ats_result) ? "ats-" + r._ats_result : ""}">
+            <td>${escapeHtml(r["Away"])}${awayWarn}</td>
+            <td>${escapeHtml(r["Home"])}${homeWarn}</td>
+            <td>${escapeHtml(r["Market"])}</td>
+            <td>${escapeHtml(r["A Cover %"])}</td>
+            <td>${escapeHtml(r["H Cover %"])}</td>
+            <td>${escapeHtml(r["Avg Conf"])}</td>
+            <td>${escapeHtml(r["ATS +/-"])}</td>
+            <td>${escapeHtml(r["Time"])}${r._is_final ? ` (${escapeHtml(r._status_detail || "Final")} ${escapeHtml(r._score_display)})` : ""}</td>
           </tr>
         `;
       }).join("");
@@ -228,15 +299,18 @@
 
     function filterRows() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      if (!q) {
-        renderTable(currentRows);
-        return;
-      }
       const filtered = currentRows.filter(r =>
         r["Away"].toLowerCase().includes(q) ||
         r["Home"].toLowerCase().includes(q) ||
         r["Market"].toLowerCase().includes(q)
       );
+      if (activeSort) {
+        const {key, asc, isNumeric} = activeSort;
+        filtered.sort((a, b) => {
+          const difference = isNumeric ? a[key] - b[key] : String(a[key]).localeCompare(String(b[key]));
+          return asc ? difference : -difference;
+        });
+      }
       renderTable(filtered);
     }
 
@@ -246,18 +320,15 @@
       sortDirection[colIdx] = !sortDirection[colIdx];
       const asc = sortDirection[colIdx];
 
-      const sorted = [...currentRows].sort((a, b) => {
-        const valA = a[key];
-        const valB = b[key];
-        if (isNumeric) {
-          return asc ? valA - valB : valB - valA;
-        }
-        return asc ? String(valA).localeCompare(String(valB)) : String(valB).localeCompare(String(valA));
-      });
-      renderTable(sorted);
+      activeSort = {key, asc, isNumeric};
+      filterRows();
     }
 
-    window.addEventListener("DOMContentLoaded", loadChart);
+    document.getElementById("datePicker").addEventListener("change", () => loadChart());
+    document.getElementById("archivePanel").addEventListener("toggle", event => {
+      if (event.target.open) loadArchive();
+    });
+    window.addEventListener("DOMContentLoaded", () => loadChart());
   </script>
 </body>
 </html>

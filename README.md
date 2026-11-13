@@ -123,3 +123,95 @@ This verifies source joins and chart-row generation; no deployment or browser UI
 test was performed. The changes are local and uncommitted. Existing environment
 warnings about requests dependency versions and BeautifulSoup's lxml parser are
 unrelated to this change and did not prevent these checks.
+
+## Score sync, grading, and daily archives
+
+Open a slate **before tip-off** to capture its spreads and TeamRankings inputs.
+Chart loads, Refresh Slate, and exports automatically save that date; **Sync
+Scores** updates scores on demand. There is no timer, background polling,
+per-game request, or automatic capture on days when nobody opens the app.
+
+The first snapshot with a numeric Market spread is locked for each game,
+including the selected team, both spreads, Cover %, Avg Conf, ATS +/-, and their
+numeric sorting values. Subsequent refreshes cannot change that recorded pick,
+even if another line is available. A same-day/future pregame row without a line
+can acquire one through Refresh Slate. Historical rows retain their saved inputs
+regardless of line availability; Sync Scores retains existing snapshots as well.
+Games absent from a later scoreboard response remain in the archive.
+
+Grading uses the **team shown in Market**, never necessarily the favorite:
+`ATS margin = picked score - opponent score + saved spread`, rounded to one
+decimal. Positive is **WIN / green** (`DCFCE7`), zero is **PUSH / yellow**
+(`FEF9C3`), and negative is **LOSS / red** (`FEE2E2`). `PK` has spread zero.
+Missing lines are `NO_LINE`; non-final games or missing scores are `PENDING`.
+Both remain uncolored. All eight columns are unchanged in the UI, Excel, and PDF.
+The UI's Time cell includes final status and the away-home score. Excel/PDF keep
+the existing Time text and layout and apply the same graded row fills.
+
+The daily record and collapsible **Archive & Edge Analysis** panel show W-L-P,
+win percentage excluding pushes, sample counts, and clickable archived dates.
+Empty or push-only samples have `win_pct: null` (displayed as `—`). Breakdowns
+include Avg Conf `[0,15)`, `[15,30)`, `[30,50)`, `[50,+∞)`, Market favorite /
+underdog / pick'em, and positive versus negative/zero ATS +/-. These are descriptive
+records of captured picks, not proof of profitability; no odds prices or ROI are
+calculated. Missing numeric metadata is excluded from the corresponding bucket.
+
+### API
+
+All date parameters use `YYYY-MM-DD` and default to today in `America/New_York`.
+Invalid API dates return 422 before any upstream call.
+
+| Method | Endpoint | Behavior |
+| --- | --- | --- |
+| GET | `/api/chart?date=YYYY-MM-DD` | One ESPN scoreboard fetch plus TeamRankings; merge/save snapshot. |
+| POST | `/api/sync-scores?date=YYYY-MM-DD` | Exactly one ESPN scoreboard request for an archived date; no TeamRankings request. Fetch TeamRankings once only if no archive exists. |
+| GET | `/api/archive` | Read local archives only; return `dates` daily summaries and cumulative `analysis`. |
+| GET | `/api/export/excel?date=YYYY-MM-DD` | Fetch/merge/save and export preserved chart with grading colors. |
+| GET | `/api/export/pdf?date=YYYY-MM-DD` | Same snapshot preservation and coloring as Excel. |
+
+Chart/sync responses contain `{date, count, summary, rows}`. Internal `_`-prefixed
+row fields include event identity, selected Market team/side/spread, scores,
+status, final score display, ATS margin, and ATS result. Archive analysis contains
+`days_archived`, `total_graded`, `wins`, `losses`, `pushes`, `win_pct`, `avg_conf`,
+`market_role`, `ats_direction`, and newest-first `history`.
+
+### Archive storage and limits
+
+`data/archive/YYYY-MM-DD.json` contains `date`, UTC `created_at` / `updated_at`,
+`metadata`, `rows`, and `summary`. JSON files are intentionally **not ignored by
+Git**; commit saved days explicitly to retain them in the repository. Writes use
+atomic replacement and merges are serialized within the application process.
+Tests use temporary directories and never populate the real archive.
+
+On a read-only repository, writes automatically fall back to
+`/tmp/ncaa-ats-daily-chart/archive`. Reads combine bundled repository history with
+that writable overlay, preferring the overlay for the same date. **This fallback
+is ephemeral and instance-local**: it is not durable or shared serverless storage,
+and the app does not commit or push files automatically. For an ongoing history,
+run with persistent writable storage and retain/commit the JSON files; durable
+multi-instance hosting requires an external store, outside this file-based change.
+
+A date first opened after ESPN removed its odds cannot recover a missing pregame
+spread or historical TeamRankings values. Such rows remain ungraded without a
+saved line. New games discovered during an already-archived score-only sync have
+no newly fetched TeamRankings data; open Refresh Slate pregame to capture the full
+slate before scoring it.
+
+### Verification — score sync and archive implementation
+
+Implemented against baseline `f417557` in the local working tree; not deployed.
+The existing 33-test baseline passed before changes. Added offline tests cover
+home/away favorite/underdog/PK grading, missing scores, removed ESPN odds,
+changed ATS inputs, historical preservation, bucket boundaries, fallback storage,
+HTTP routing, upstream call counts, and Excel/PDF fills. Run:
+
+```bash
+python -m unittest discover -v
+```
+
+A local fixture browser flow verified pregame → manual sync → final results:
+one win, one push, one loss, one pending row, and one no-line row. The existing
+table remained visible during sync and refresh; final scores, 1-1-1 / 50% record,
+archive breakdowns, date reopening, filtering, and sorting agreed with the fixture.
+No browser console errors were observed. This checks the UI/API/archive flow with
+controlled data, not live final-score availability or production persistence.

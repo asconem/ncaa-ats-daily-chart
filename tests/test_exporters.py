@@ -100,5 +100,34 @@ class ExporterTests(unittest.TestCase):
         self.assertTrue(empty_pdf.startswith(b"%PDF-"))
 
 
+class GradedExporterTests(unittest.TestCase):
+    def test_excel_colors_cover_all_eight_cells_and_ungraded_remains_unfilled(self):
+        rows = [{**SAMPLE_ROWS[0], "_ats_result": result} for result in ("WIN", "PUSH", "LOSS", "PENDING", "NO_LINE")]
+        sheet = openpyxl.load_workbook(io.BytesIO(generate_excel_bytes(rows))).active
+        self.assertEqual(sheet.max_column, 8)
+        for i, color in enumerate(("DCFCE7", "FEF9C3", "FEE2E2", None, None), 2):
+            for cell in sheet[i]:
+                if color:
+                    self.assertEqual(cell.fill.fgColor.rgb[-6:], color)
+                else:
+                    self.assertIsNone(cell.fill.fill_type)
+
+    def test_pdf_row_background_commands(self):
+        from unittest.mock import patch
+        from reportlab.platypus import Table
+        from reportlab.lib.colors import HexColor
+        rows = [{**SAMPLE_ROWS[0], "_ats_result": result} for result in ("WIN", "PUSH", "LOSS", "PENDING", "NO_LINE")]
+        tables = []
+        def capture(*args, **kwargs):
+            table = Table(*args, **kwargs)
+            tables.append(table)
+            return table
+        with patch("src.exporters.Table", side_effect=capture):
+            generate_pdf_bytes(rows)
+        self.assertEqual(tables[0]._bkgrndcmds, [
+            ("BACKGROUND", (0, i), (-1, i), HexColor(color))
+            for i, color in enumerate(("#DCFCE7", "#FEF9C3", "#FEE2E2"), 1)])
+
+
 if __name__ == "__main__":
     unittest.main()

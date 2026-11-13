@@ -144,5 +144,30 @@ class EspnScraperTests(unittest.TestCase):
                 fetch_espn_games("2026-11-13")
 
 
+class ScoreParsingTests(unittest.TestCase):
+    def test_status_and_scores_require_live_or_final_state(self):
+        for state, completed, raw_away, raw_home, expected in [
+            ("pre", False, "0", None, (None, None, False)),
+            ("in", False, "0", "12", (0, 12, False)),
+            ("post", False, "71", "86", (71, 86, True)),
+            ("in", True, 71, 86, (71, 86, True)),
+            ("post", True, "bad", "86.5", (None, None, True)),
+        ]:
+            payload = {"events": [{"id": "x", "competitions": [{
+                "status": {"type": {"name": "STATUS_FINAL", "state": state, "completed": completed, "detail": "Final/OT"}},
+                "odds": None,
+                "competitors": [{"homeAway": "away", "score": raw_away, "team": {}},
+                                {"homeAway": "home", "score": raw_home, "team": {}}],
+            }]}]}
+            response = Mock()
+            response.json.return_value = payload
+            with self.subTest(state=state, completed=completed), patch("src.espn_scraper.requests.get", return_value=response) as get:
+                row = fetch_espn_games("2026-11-13")[0]
+                get.assert_called_once()
+                self.assertEqual((row["away_score"], row["home_score"], row["is_final"]), expected)
+                self.assertEqual(row["status_detail"], "Final/OT")
+                self.assertIsNone(row["away_spread"])
+
+
 if __name__ == "__main__":
     unittest.main()

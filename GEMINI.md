@@ -92,3 +92,47 @@ source .venv/bin/activate
 # Deploy to Vercel production
 vercel deploy --prod --yes
 ```
+
+## Score Sync & Archive Contract
+
+- `src/archive.py` owns `ArchiveStore`, atomic JSON persistence, daily summaries,
+  and cumulative analysis. The shared `archive_store` is initialized in `app.py`.
+- `GET /api/chart` and both exports fetch ESPN + TeamRankings, merge archived rows,
+  and save automatically. `POST /api/sync-scores` fetches ESPN exactly once and
+  only fetches TeamRankings when the date has no archive. `GET /api/archive` reads
+  local history and returns `{dates, analysis}` without network calls.
+- Resolve omitted API dates in `America/New_York`; validate YYYY-MM-DD before
+  fetching or constructing file paths.
+- Parse competition status (`name`, `state`, `detail`, `completed`); scores are
+  integers only during live/final play. Scheduled zero placeholders are not scores.
+- `processor.grade_market_pick` is pure: no spread → NO_LINE; incomplete game or
+  missing score → PENDING; otherwise picked minus opposing score plus picked
+  spread, rounded to one decimal, determines WIN (>0), PUSH (=0), LOSS (<0).
+- Preserve the eight visible columns. Row metadata includes `_event_id`,
+  `_market_side`, `_market_team`, `_market_abbrev`, `_market_spread`, both spreads,
+  both scores, `_is_final`, `_status_detail`, `_score_display`, `_ats_margin`, and
+  `_ats_result`. `update_row_scores` is shared by construction and archive merging.
+- Match by event ID, with Away/Home fallback when an ID is absent. Never conflate
+  distinct known IDs. Lock the first valid market snapshot (including ATS inputs
+  and numeric fields); historical and score-only merges preserve existing inputs
+  even without a line. Refresh Slate can acquire a previously missing pregame line.
+  Scores/status always update for observed games, and grading uses the saved pick.
+  Preserve archived games absent from the current response.
+- `data/archive/YYYY-MM-DD.json` stores date, timestamps, metadata, rows, summary.
+  Keep JSON trackable in Git. Permission/read-only errors fall back to
+  `/tmp/ncaa-ats-daily-chart/archive`; read both paths, overlay preferred. This is
+  temporary instance-local storage, not durable multi-instance persistence.
+- No timers, background polling, or per-game API calls. Pregame capture requires
+  a user-triggered chart/export/sync request before odds disappear. Never present
+  newly fetched historical stats as recovered pregame data.
+- UI adds Sync Scores, final scores in Time, daily W-L-P bar, and collapsible
+  analysis with archive-date buttons. Keep existing rows visible during same-date
+  requests, retain filter/sort, and discard stale date-request responses.
+- Excel/PDF keep the existing layout and fonts; all eight data cells use WIN
+  `DCFCE7`, PUSH `FEF9C3`, LOSS `FEE2E2`. Ungraded rows stay white.
+- Summary win percentage excludes pushes and is null without wins/losses.
+  Analysis buckets: Avg Conf [0,15), [15,30), [30,50), [50,+∞); Market negative,
+  positive, zero spreads; ATS +/- positive versus <=0. Only graded rows count.
+- Tests must isolate archive directories. New coverage lives in `test_archive.py`
+  and the existing processor/scraper/app/exporter suites. See README's verification
+  record for the tested local flow and deployment limitations.

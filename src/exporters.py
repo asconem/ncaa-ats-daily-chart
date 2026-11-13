@@ -7,6 +7,7 @@ from reportlab.lib.pagesizes import letter
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle
 
 COLUMNS = ["Away", "Home", "Market", "A Cover %", "H Cover %", "Avg Conf", "ATS +/-", "Time"]
+RESULT_COLORS = {"WIN": "DCFCE7", "PUSH": "FEF9C3", "LOSS": "FEE2E2"}
 
 COLUMN_WIDTHS = {
     "A": 25.0,
@@ -58,6 +59,9 @@ def generate_excel_bytes(rows: List[Dict[str, Any]]) -> bytes:
             cell.font = data_font
             cell.alignment = center_align
             cell.border = thin_border
+            color = RESULT_COLORS.get(row_data.get("_ats_result"))
+            if color:
+                cell.fill = PatternFill(fill_type="solid", fgColor=color)
 
     buffer = io.BytesIO()
     wb.save(buffer)
@@ -102,6 +106,10 @@ def generate_pdf_bytes(rows: List[Dict[str, Any]]) -> bytes:
         )
     )
 
+    pdf_table.setStyle(TableStyle([
+        ("BACKGROUND", (0, i), (-1, i), colors.HexColor("#" + RESULT_COLORS[row["_ats_result"]]))
+        for i, row in enumerate(rows, start=1) if row.get("_ats_result") in RESULT_COLORS
+    ]))
     doc.build([pdf_table])
     buffer.seek(0)
     return buffer.getvalue()

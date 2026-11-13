@@ -1,6 +1,8 @@
 import asyncio
 import io
 import unittest
+import tempfile
+import json
 from unittest.mock import patch
 import openpyxl
 from fastapi import HTTPException
@@ -54,6 +56,14 @@ def make_request(path="/"):
 
 
 class FastApiAppTests(unittest.TestCase):
+    def setUp(self):
+        from src.archive import ArchiveStore
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        patcher = patch.object(app, "archive_store", ArchiveStore(temporary.name))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_index_renders_template_with_explicit_and_default_date(self):
         req = make_request("/")
         resp = asyncio.run(app.index(req, date="2026-11-13"))
@@ -113,6 +123,80 @@ class FastApiAppTests(unittest.TestCase):
             with self.assertRaises(HTTPException) as ctx:
                 asyncio.run(app.export_pdf(date="2026-11-13"))
             self.assertEqual(ctx.exception.status_code, 500)
+
+
+async def request_json(path, method="GET", query=""):
+    """Exercise FastAPI routing/validation without an optional HTTP test client."""
+    messages = []
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+    async def send(message):
+        messages.append(message)
+    scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1",
+             "method": method, "scheme": "http", "path": path, "raw_path": path.encode(),
+             "query_string": query.encode(), "root_path": "", "headers": [],
+             "server": ("test", 80), "client": ("test", 123)}
+    await app.app(scope, receive, send)
+    status = next(m["status"] for m in messages if m["type"] == "http.response.start")
+    body = b"".join(m.get("body", b"") for m in messages if m["type"] == "http.response.body")
+    return status, json.loads(body)
+
+
+class ArchiveEndpointTests(unittest.TestCase):
+    setUp = FastApiAppTests.setUp
+
+    def test_sync_existing_archive_one_scoreboard_request_no_tr_and_exports_lock(self):
+        from src.processor import build_daily_chart_rows
+        date = "2020-01-02"
+        original = build_daily_chart_rows(SAMPLE_GAMES, SAMPLE_ATS)
+        app.archive_store.save_day(date, original)
+        completed = [{**SAMPLE_GAMES[0], "away_spread": None, "home_spread": None,
+                      "raw_odds_details": "", "is_final": True, "away_score": 71,
+                      "home_score": 74, "status_detail": "Final"}]
+        with patch("app.fetch_espn_games", return_value=completed) as espn, patch("app.fetch_teamrankings_ats") as tr:
+            status, result = asyncio.run(request_json("/api/sync-scores", "POST", "date=" + date))
+        self.assertEqual(status, 200)
+        espn.assert_called_once_with(date)
+        tr.assert_not_called()
+        self.assertEqual(result["summary"]["wins"], 1)
+        self.assertEqual(result["rows"][0]["Market"], "CONN +3.5")
+        self.assertEqual(result["rows"][0]["_score_display"], "71-74")
+        status, archive = asyncio.run(request_json("/api/archive"))
+        self.assertEqual(status, 200)
+        self.assertEqual(archive["dates"][0]["date"], date)
+        self.assertEqual(archive["analysis"]["wins"], 1)
+        with patch("app.fetch_espn_games", return_value=completed), patch("app.fetch_teamrankings_ats", return_value={}):
+            excel = asyncio.run(app.export_excel(date=date))
+            pdf = asyncio.run(app.export_pdf(date=date))
+        sheet = openpyxl.load_workbook(io.BytesIO(excel.body)).active
+        self.assertEqual(sheet.cell(2, 3).value, "CONN +3.5")
+        self.assertEqual(sheet.cell(2, 4).value, "66.7%")
+        self.assertEqual(sheet.cell(2, 1).fill.fgColor.rgb[-6:], "DCFCE7")
+        self.assertTrue(pdf.body.startswith(b"%PDF"))
+
+    def test_new_archive_fetches_tr_once_and_default_date_is_eastern(self):
+        with patch("app.today_eastern", return_value="2026-11-13"), patch("app.fetch_espn_games", return_value=SAMPLE_GAMES) as espn, patch("app.fetch_teamrankings_ats", return_value=SAMPLE_ATS) as tr:
+            status, payload = asyncio.run(request_json("/api/sync-scores", "POST"))
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["date"], "2026-11-13")
+        espn.assert_called_once_with("2026-11-13")
+        tr.assert_called_once()
+        self.assertEqual(payload["summary"]["pending"], 1)
+        with patch("app.today_eastern", return_value="2026-11-13"), patch("app.fetch_espn_games", return_value=SAMPLE_GAMES), patch("app.fetch_teamrankings_ats", return_value=SAMPLE_ATS):
+            status, payload = asyncio.run(request_json("/api/chart"))
+        self.assertEqual(payload["date"], "2026-11-13")
+
+    def test_invalid_dates_fail_before_network_and_sync_errors_preserve_archive(self):
+        for route, method in (("/api/chart", "GET"), ("/api/sync-scores", "POST"), ("/api/export/excel", "GET"), ("/api/export/pdf", "GET")):
+            with patch("app.fetch_espn_games") as espn:
+                status, _ = asyncio.run(request_json(route, method, "date=2026-02-30"))
+                self.assertEqual(status, 422)
+                espn.assert_not_called()
+        with patch("app.fetch_espn_games", side_effect=RuntimeError("timeout")):
+            status, payload = asyncio.run(request_json("/api/sync-scores", "POST", "date=2026-11-13"))
+        self.assertEqual(status, 500)
+        self.assertEqual(payload["detail"], "timeout")
+        self.assertIsNone(app.archive_store.load_day("2026-11-13"))
 
 
 if __name__ == "__main__":

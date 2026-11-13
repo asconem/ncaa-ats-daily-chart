@@ -90,5 +90,25 @@ class ProcessorTests(unittest.TestCase):
         self.assertIsNone(row["_home_canonical"])
 
 
+class GradingTests(unittest.TestCase):
+    def test_both_sides_favorite_underdog_and_pick_em_results(self):
+        from src.processor import grade_market_pick
+        # These are margins from the selected team's perspective, independent of home/away.
+        for side in ("away", "home"):
+            for spread, picked, opponent, result, margin in [
+                (-3, 80, 75, "WIN", 2), (-3, 77, 75, "LOSS", -1), (-3, 78, 75, "PUSH", 0),
+                (3, 73, 75, "WIN", 1), (3, 71, 75, "LOSS", -1), (3, 72, 75, "PUSH", 0),
+                (0, 80, 75, "WIN", 5), (0, 75, 80, "LOSS", -5), (0, 75, 75, "PUSH", 0),
+            ]:
+                away, home = (picked, opponent) if side == "away" else (opponent, picked)
+                with self.subTest(side=side, spread=spread, result=result):
+                    self.assertEqual(grade_market_pick(side, spread, away, home, True),
+                                     {"_ats_result": result, "_ats_margin": margin})
+                    self.assertEqual(grade_market_pick(side, spread, away, home, False)["_ats_result"], "PENDING")
+                    self.assertEqual(grade_market_pick(side, None, away, home, True)["_ats_result"], "NO_LINE")
+        for away, home in ((None, 70), (70, None), (None, None)):
+            self.assertEqual(grade_market_pick("home", 0, away, home, True)["_ats_result"], "PENDING")
+
+
 if __name__ == "__main__":
     unittest.main()
