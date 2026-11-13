@@ -115,3 +115,28 @@ class ArchiveTests(unittest.TestCase):
         for value in ("../test", "2026-02-30", "20261113"):
             with self.assertRaises(ValueError):
                 self.store.load_day(value)
+
+    def test_github_persistence_pushes_changes_and_skips_unchanged(self):
+        gh_store = ArchiveStore(self.temp.name, github_token="ghp_test", github_repo="owner/repo")
+        row = sample()
+        with patch("src.archive.requests.get") as mock_get, patch("src.archive.requests.put") as mock_put:
+            mock_get.return_value.status_code = 404
+            mock_put.return_value.ok = True
+            mock_put.return_value.status_code = 201
+            mock_put.return_value.json.return_value = {"content": {"sha": "sha123"}}
+
+            # First save pushes to GitHub with [skip ci]
+            gh_store.save_day(self.date, [row])
+            self.assertEqual(mock_put.call_count, 1)
+            put_body = mock_put.call_args.kwargs["json"]
+            self.assertIn("[skip ci]", put_body["message"])
+
+            # Saving identical rows/summary does not make a redundant PUT
+            gh_store.save_day(self.date, [row])
+            self.assertEqual(mock_put.call_count, 1)
+
+            # Updating with final score triggers a new PUT with the previous sha
+            scored = sample(away_score=80, home_score=75, is_final=True, status_detail="Final")
+            gh_store.merge_and_save_day(self.date, [scored])
+            self.assertEqual(mock_put.call_count, 2)
+            self.assertEqual(mock_put.call_args.kwargs["json"].get("sha"), "sha123")

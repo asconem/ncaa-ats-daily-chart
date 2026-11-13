@@ -1,5 +1,7 @@
-"""On-demand daily snapshots. No network calls or background work."""
+"""On-demand daily snapshots with optional GitHub repository persistence."""
+import base64
 import errno
+import hashlib
 import json
 import os
 import re
@@ -9,16 +11,25 @@ from pathlib import Path
 from threading import RLock
 from zoneinfo import ZoneInfo
 
+import requests
+
 from src.processor import update_row_scores
 
 DEFAULT_DIRECTORY = Path(__file__).resolve().parent.parent / "data" / "archive"
 FALLBACK_DIRECTORY = Path("/tmp/ncaa-ats-daily-chart/archive")
+DEFAULT_GITHUB_REPO = "asconem/ncaa-ats-daily-chart"
+GITHUB_API_BASE = "https://api.github.com"
 SNAPSHOT_FIELDS = (
     "Market", "_market_side", "_market_team", "_market_abbrev", "_market_spread",
     "_away_spread", "_home_spread", "A Cover %", "H Cover %", "Avg Conf", "ATS +/-",
     "_a_cov_num", "_h_cov_num", "_avg_conf_num", "_ats_pm_num",
     "_away_matched", "_home_matched",
 )
+
+
+def _git_blob_sha(raw_bytes: bytes) -> str:
+    header = f"blob {len(raw_bytes)}\0".encode("utf-8")
+    return hashlib.sha1(header + raw_bytes).hexdigest()
 
 
 def validate_date(value):
@@ -43,18 +54,121 @@ def compute_day_summary(rows):
 
 
 class ArchiveStore:
-    def __init__(self, directory=None, fallback_directory=None):
+    def __init__(self, directory=None, fallback_directory=None, *, github_token=None, github_repo=None):
         self.directory = Path(directory) if directory is not None else DEFAULT_DIRECTORY
         self.fallback_directory = (Path(fallback_directory) if fallback_directory is not None
                                    else FALLBACK_DIRECTORY if directory is None else None)
+        if github_token is not None:
+            self.github_token = github_token or None
+        elif directory is None:
+            self.github_token = os.environ.get("GITHUB_TOKEN") or None
+        else:
+            self.github_token = None
+        self.github_repo = github_repo or os.environ.get("GITHUB_REPO") or DEFAULT_GITHUB_REPO
+        self._github_shas = {}
         self._lock = RLock()
 
-    def load_day(self, date_str):
+    def _github_headers(self):
+        return {
+            "Authorization": f"Bearer {self.github_token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+
+    def _local_raw_bytes(self, filename):
+        for directory in (self.fallback_directory, self.directory):
+            if directory is not None and (directory / filename).exists():
+                return (directory / filename).read_bytes()
+        return None
+
+    def _cache_local(self, filename, payload):
+        directory = self.directory
+        if self.fallback_directory and (self.fallback_directory / filename).exists():
+            directory = self.fallback_directory
+        try:
+            self._write(directory, filename, payload)
+        except OSError as exc:
+            if exc.errno not in (errno.EROFS, errno.EACCES, errno.EPERM) or self.fallback_directory is None:
+                raise
+            self._write(self.fallback_directory, filename, payload)
+
+    def _fetch_github_day(self, filename):
+        if not self.github_token:
+            return None
+        url = f"{GITHUB_API_BASE}/repos/{self.github_repo}/contents/data/archive/{filename}"
+        try:
+            resp = requests.get(url, headers=self._github_headers(), timeout=10)
+            if resp.status_code == 404:
+                return None
+            resp.raise_for_status()
+            data = resp.json()
+            sha = data.get("sha")
+            if sha:
+                self._github_shas[filename] = sha
+            local_bytes = self._local_raw_bytes(filename)
+            if local_bytes is not None and sha and _git_blob_sha(local_bytes) == sha:
+                return json.loads(local_bytes.decode("utf-8"))
+            raw = base64.b64decode(data.get("content", ""))
+            payload = json.loads(raw.decode("utf-8"))
+            try:
+                self._cache_local(filename, payload)
+            except OSError:
+                pass
+            return payload
+        except Exception:
+            return None
+
+    def _push_github_day(self, date_str, filename, payload):
+        if not self.github_token:
+            return
+        url = f"{GITHUB_API_BASE}/repos/{self.github_repo}/contents/data/archive/{filename}"
+        raw_bytes = (json.dumps(payload, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
+        new_sha = _git_blob_sha(raw_bytes)
+        current_sha = self._github_shas.get(filename)
+        if not current_sha:
+            try:
+                get_resp = requests.get(url, headers=self._github_headers(), timeout=10)
+                if get_resp.status_code == 200:
+                    current_sha = get_resp.json().get("sha")
+                    if current_sha:
+                        self._github_shas[filename] = current_sha
+            except Exception:
+                pass
+        if current_sha == new_sha:
+            return
+        summary = payload.get("summary", {})
+        record = f"{summary.get('wins', 0)}-{summary.get('losses', 0)}-{summary.get('pushes', 0)}"
+        body = {
+            "message": f"chore(archive): sync {date_str} ({record}) [skip ci]",
+            "content": base64.b64encode(raw_bytes).decode("ascii"),
+        }
+        if current_sha:
+            body["sha"] = current_sha
+        try:
+            put_resp = requests.put(url, headers=self._github_headers(), json=body, timeout=10)
+            if put_resp.status_code == 409:
+                get_resp = requests.get(url, headers=self._github_headers(), timeout=10)
+                if get_resp.status_code == 200:
+                    body["sha"] = get_resp.json().get("sha")
+                    put_resp = requests.put(url, headers=self._github_headers(), json=body, timeout=10)
+            if put_resp.ok:
+                committed_sha = (put_resp.json().get("content") or {}).get("sha") or new_sha
+                self._github_shas[filename] = committed_sha
+        except Exception:
+            pass
+
+    def load_day(self, date_str, *, _skip_github=False):
         filename = validate_date(date_str) + ".json"
+        if self.github_token and not _skip_github:
+            remote = self._fetch_github_day(filename)
+            if remote is not None:
+                return remote
         # A writable overlay takes precedence over bundled, read-only archives.
         for directory in (self.fallback_directory, self.directory):
             if directory is not None and (directory / filename).exists():
-                return json.loads((directory / filename).read_text(encoding="utf-8"))
+                raw = (directory / filename).read_bytes()
+                self._github_shas.setdefault(filename, _git_blob_sha(raw))
+                return json.loads(raw.decode("utf-8"))
         return None
 
     @staticmethod
@@ -75,20 +189,17 @@ class ArchiveStore:
     def save_day(self, date_str, rows, metadata=None):
         filename = validate_date(date_str) + ".json"
         with self._lock:
-            old = self.load_day(date_str) or {}
+            old = self.load_day(date_str, _skip_github=True) or {}
+            summary = compute_day_summary(rows)
+            resolved_meta = old.get("metadata", {}) if metadata is None else metadata
+            if old and old.get("rows") == rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
+                return old
             now = datetime.now(timezone.utc).isoformat()
             payload = {"date": date_str, "created_at": old.get("created_at", now),
-                       "updated_at": now, "metadata": old.get("metadata", {}) if metadata is None else metadata,
-                       "rows": rows, "summary": compute_day_summary(rows)}
-            directory = self.directory
-            if self.fallback_directory and (self.fallback_directory / filename).exists():
-                directory = self.fallback_directory
-            try:
-                self._write(directory, filename, payload)
-            except OSError as exc:
-                if exc.errno not in (errno.EROFS, errno.EACCES, errno.EPERM) or self.fallback_directory is None:
-                    raise
-                self._write(self.fallback_directory, filename, payload)
+                       "updated_at": now, "metadata": resolved_meta,
+                       "rows": rows, "summary": summary}
+            self._cache_local(filename, payload)
+            self._push_github_day(date_str, filename, payload)
             return payload
 
     def merge_and_save_day(self, date_str, fresh_rows, *, scores_only=False):
@@ -123,14 +234,37 @@ class ArchiveStore:
 
     compute_day_summary = staticmethod(compute_day_summary)
 
+    def _sync_github_index(self):
+        if not self.github_token:
+            return set()
+        url = f"{GITHUB_API_BASE}/repos/{self.github_repo}/contents/data/archive"
+        remote_dates = set()
+        try:
+            resp = requests.get(url, headers=self._github_headers(), timeout=10)
+            if not resp.ok or not isinstance(resp.json(), list):
+                return remote_dates
+            for entry in resp.json():
+                name = entry.get("name", "")
+                if re.fullmatch(r"\d{4}-\d{2}-\d{2}\.json", name):
+                    remote_dates.add(name[:-5])
+                    sha = entry.get("sha")
+                    local_bytes = self._local_raw_bytes(name)
+                    if local_bytes is not None and sha and _git_blob_sha(local_bytes) == sha:
+                        self._github_shas[name] = sha
+                    else:
+                        self._fetch_github_day(name)
+        except Exception:
+            pass
+        return remote_dates
+
     def compute_archive_analysis(self):
-        dates = set()
+        dates = set(self._sync_github_index())
         for directory in (self.directory, self.fallback_directory):
             if directory is not None:
                 dates.update(path.stem for path in directory.glob("????-??-??.json"))
         rows, history = [], []
         for day in sorted(dates, reverse=True):
-            day_rows = self.load_day(day)["rows"]
+            day_rows = self.load_day(day, _skip_github=True)["rows"]
             summary = compute_day_summary(day_rows)
             rows.extend(day_rows)
             history.append({"date": day, **summary})
