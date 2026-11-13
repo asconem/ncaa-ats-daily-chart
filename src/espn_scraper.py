@@ -1,0 +1,146 @@
+import requests
+import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from typing import List, Dict, Any, Optional
+
+ESPN_SCOREBOARD_API = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
+
+
+def parse_spread_from_odds(odds_list: List[Dict[str, Any]], away_abbrev: str, home_abbrev: str) -> Dict[str, Any]:
+    """
+    Extracts the favorite abbreviation and numerical spread from ESPN's odds array.
+    Returns:
+        {
+            "raw_details": str (e.g. "UNH -3.5" or "EVEN" or ""),
+            "home_spread": Optional[float],
+            "away_spread": Optional[float]
+        }
+    """
+    if not odds_list:
+        return {"raw_details": "", "home_spread": None, "away_spread": None}
+
+    odds = odds_list[0] or {}
+    details = (odds.get("details") or "").strip()
+    spread_val = odds.get("spread")
+
+    # Handle PK / EVEN lines
+    if details.upper() in ("EVEN", "PK", "PICK"):
+        return {"raw_details": "PK", "home_spread": 0.0, "away_spread": 0.0}
+
+    # Try parsing details like "UNH -3.5" or "MEM +7.5"
+    match = re.match(r"^([A-Za-z0-9&-]+)\s*([+-]?\d+(?:\.\d+)?)$", details)
+    if match:
+        team_abbr = match.group(1).upper()
+        line_num = float(match.group(2))
+        if team_abbr == home_abbrev.upper():
+            return {
+                "raw_details": details,
+                "home_spread": line_num,
+                "away_spread": -line_num if line_num != 0 else 0.0,
+            }
+        elif team_abbr == away_abbrev.upper():
+            return {
+                "raw_details": details,
+                "away_spread": line_num,
+                "home_spread": -line_num if line_num != 0 else 0.0,
+            }
+
+    # Check homeTeamOdds / awayTeamOdds fallback if present
+    home_odds = odds.get("homeTeamOdds") or {}
+    away_odds = odds.get("awayTeamOdds") or {}
+    if "spreadOdds" in home_odds or "favorite" in home_odds:
+        if spread_val is not None:
+            try:
+                s_float = abs(float(spread_val))
+                if home_odds.get("favorite"):
+                    return {"raw_details": details, "home_spread": -s_float, "away_spread": s_float}
+                elif away_odds.get("favorite"):
+                    return {"raw_details": details, "away_spread": -s_float, "home_spread": s_float}
+            except (ValueError, TypeError):
+                pass
+
+    return {"raw_details": details, "home_spread": None, "away_spread": None}
+
+
+def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
+    """
+    Fetches NCAA Division I Men's Basketball games (group=50) from ESPN for a given YYYYMMDD date.
+    Converts game times to US/Eastern formatted like '7:00 PM'.
+    """
+    if not date_str:
+        date_str = datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+    else:
+        date_str = date_str.replace("-", "")
+
+    params = {
+        "groups": "50",
+        "limit": "300",
+        "dates": date_str,
+    }
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    }
+
+    resp = requests.get(ESPN_SCOREBOARD_API, params=params, headers=headers, timeout=15)
+    resp.raise_for_status()
+    data = resp.json()
+
+    events = data.get("events", [])
+    games = []
+
+    for event in events:
+        competitions = event.get("competitions", [])
+        if not competitions:
+            continue
+        comp = competitions[0]
+        competitors = comp.get("competitors", [])
+        if len(competitors) < 2:
+            continue
+
+        away_comp = next((c for c in competitors if c.get("homeAway") == "away"), competitors[0])
+        home_comp = next((c for c in competitors if c.get("homeAway") == "home"), competitors[1])
+
+        away_team = away_comp.get("team", {})
+        home_team = home_comp.get("team", {})
+
+        # shortDisplayName or location matches the clean names in daily_chart(1).xlsx (e.g., "Northern Iowa", "UIC")
+        away_name = away_team.get("location") or away_team.get("shortDisplayName") or away_team.get("displayName", "Unknown")
+        home_name = home_team.get("location") or home_team.get("shortDisplayName") or home_team.get("displayName", "Unknown")
+
+        away_abbrev = away_team.get("abbreviation", "")
+        home_abbrev = home_team.get("abbreviation", "")
+
+        # Parse start time in Eastern Time
+        raw_date = comp.get("date") or event.get("date")
+        dt_sort = datetime.max.replace(tzinfo=ZoneInfo("America/New_York"))
+        time_display = "TBD"
+        if raw_date:
+            try:
+                dt_utc = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
+                dt_et = dt_utc.astimezone(ZoneInfo("America/New_York"))
+                dt_sort = dt_et
+                time_display = dt_et.strftime("%I:%M %p").lstrip("0")
+            except Exception:
+                pass
+
+        odds_info = parse_spread_from_odds(comp.get("odds", []), away_abbrev, home_abbrev)
+
+        games.append({
+            "event_id": event.get("id"),
+            "away_name": away_name,
+            "away_full_name": away_team.get("displayName", away_name),
+            "away_abbrev": away_abbrev,
+            "home_name": home_name,
+            "home_full_name": home_team.get("displayName", home_name),
+            "home_abbrev": home_abbrev,
+            "away_spread": odds_info["away_spread"],
+            "home_spread": odds_info["home_spread"],
+            "raw_odds_details": odds_info["raw_details"],
+            "time": time_display,
+            "sort_timestamp": dt_sort.timestamp(),
+        })
+
+    # Sort chronologically by game time
+    games.sort(key=lambda g: g["sort_timestamp"])
+    return games

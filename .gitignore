@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE & Antigravity / VS Code
+.vscode/
+.idea/
+
+# Generated outputs & caches
+output/
+*.xlsx
+*.pdf
+.DS_Store
