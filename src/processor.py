@@ -38,15 +38,16 @@ def match_team_in_ats(
         if candidate in mappings and mappings[candidate] in ats_data:
             return ats_data[mappings[candidate]]
 
-    # 3. Simple State -> St. normalization
+    # 3. Simple State -> St / St. normalization
     if espn_short_name.endswith(" State"):
-        st_variant = espn_short_name[:-6] + " St."
-        if st_variant in ats_data:
-            return ats_data[st_variant]
+        for suffix in (" St", " St."):
+            st_variant = espn_short_name[:-6] + suffix
+            if st_variant in ats_data:
+                return ats_data[st_variant]
 
-    # 4. Fuzzy match fallback
+    # 4. Fuzzy match fallback (high cutoff to avoid matching non-D1 teams)
     choices = list(ats_data.keys())
-    matches = difflib.get_close_matches(espn_short_name, choices, n=1, cutoff=0.82)
+    matches = difflib.get_close_matches(espn_short_name, choices, n=1, cutoff=0.86)
     if matches:
         return ats_data[matches[0]]
 
@@ -96,8 +97,13 @@ def build_daily_chart_rows(
         avg_conf_str = f"{avg_conf:.1f}"
 
         # Determine which team goes into the Market column (team with higher Cover %)
-        # On an exact tie in Cover %, default to the favorite (or Home if no spread)
-        if a_cov > h_cov:
+        # If only one team has ATS data (e.g. D1 vs non-D1), pick the D1 team.
+        # On an exact tie in Cover %, default to the favorite (or Home if no spread).
+        if away_ats and not home_ats:
+            target_side = "away"
+        elif home_ats and not away_ats:
+            target_side = "home"
+        elif a_cov > h_cov:
             target_side = "away"
         elif h_cov > a_cov:
             target_side = "home"
