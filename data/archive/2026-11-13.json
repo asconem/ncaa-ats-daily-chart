@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:09:40.336831+00:00",
+  "updated_at": "2026-11-14T00:10:12.537554+00:00",
   "metadata": {},
   "rows": [
     {
@@ -156,10 +156,10 @@
       "_home_canonical": "Rutgers University-New Brunswick",
       "_away_matched": "Bryant",
       "_home_matched": "Rutgers",
-      "_away_score": 36,
+      "_away_score": 38,
       "_home_score": 35,
       "_is_final": false,
-      "_status_detail": "17:34 - 2nd Half",
+      "_status_detail": "17:02 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -191,7 +191,7 @@
       "_away_score": 54,
       "_home_score": 42,
       "_is_final": false,
-      "_status_detail": "16:14 - 2nd Half",
+      "_status_detail": "16:02 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -223,7 +223,7 @@
       "_away_score": 25,
       "_home_score": 29,
       "_is_final": false,
-      "_status_detail": "4:47 - 1st Half",
+      "_status_detail": "4:31 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -319,7 +319,7 @@
       "_away_score": 2,
       "_home_score": 14,
       "_is_final": false,
-      "_status_detail": "16:03 - 1st Half",
+      "_status_detail": "15:40 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -415,7 +415,7 @@
       "_away_score": 9,
       "_home_score": 8,
       "_is_final": false,
-      "_status_detail": "15:43 - 1st Half",
+      "_status_detail": "15:19 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -543,7 +543,7 @@
       "_away_score": 7,
       "_home_score": 9,
       "_is_final": false,
-      "_status_detail": "15:00 - 1st Half",
+      "_status_detail": "14:27 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -607,7 +607,7 @@
       "_away_score": 6,
       "_home_score": 10,
       "_is_final": false,
-      "_status_detail": "15:24 - 1st Half",
+      "_status_detail": "15:23 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -700,10 +700,10 @@
       "_home_canonical": "Hofstra University",
       "_away_matched": "Iona",
       "_home_matched": "Hofstra",
-      "_away_score": null,
-      "_home_score": null,
+      "_away_score": 0,
+      "_home_score": 0,
       "_is_final": false,
-      "_status_detail": "Fri, November 13th at 7:00 PM EST",
+      "_status_detail": "19:58 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -732,10 +732,10 @@
       "_home_canonical": "Elon University",
       "_away_matched": "Chattanooga",
       "_home_matched": "Elon",
-      "_away_score": 10,
+      "_away_score": 12,
       "_home_score": 6,
       "_is_final": false,
-      "_status_detail": "15:40 - 1st Half",
+      "_status_detail": "15:30 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -767,7 +767,7 @@
       "_away_score": 2,
       "_home_score": 12,
       "_is_final": false,
-      "_status_detail": "16:40 - 1st Half",
+      "_status_detail": "16:21 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -831,7 +831,7 @@
       "_away_score": 5,
       "_home_score": 9,
       "_is_final": false,
-      "_status_detail": "17:26 - 1st Half",
+      "_status_detail": "17:10 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -861,9 +861,9 @@
       "_away_matched": "Harvard",
       "_home_matched": "G Washington",
       "_away_score": 14,
-      "_home_score": 8,
+      "_home_score": 10,
       "_is_final": false,
-      "_status_detail": "15:17 - 1st Half",
+      "_status_detail": "14:41 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -893,9 +893,9 @@
       "_away_matched": "LIU",
       "_home_matched": "Fordham",
       "_away_score": 4,
-      "_home_score": 4,
+      "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "16:54 - 1st Half",
+      "_status_detail": "16:36 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
