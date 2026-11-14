@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:07:44.620615+00:00",
+  "updated_at": "2026-11-14T00:07:58.718395+00:00",
   "metadata": {},
   "rows": [
     {
@@ -125,7 +125,7 @@
       "_away_matched": "Texas A&M-CC",
       "_home_matched": "Florida St",
       "_away_score": 49,
-      "_home_score": 76,
+      "_home_score": 77,
       "_is_final": false,
       "_status_detail": "4:35 - 2nd Half",
       "_score_display": "",
@@ -191,7 +191,7 @@
       "_away_score": 51,
       "_home_score": 39,
       "_is_final": false,
-      "_status_detail": "17:19 - 2nd Half",
+      "_status_detail": "17:06 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -255,7 +255,7 @@
       "_away_score": 7,
       "_home_score": 9,
       "_is_final": false,
-      "_status_detail": "16:33 - 1st Half",
+      "_status_detail": "16:20 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -287,7 +287,7 @@
       "_away_score": 10,
       "_home_score": 8,
       "_is_final": false,
-      "_status_detail": "16:25 - 1st Half",
+      "_status_detail": "15:56 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -319,7 +319,7 @@
       "_away_score": 0,
       "_home_score": 11,
       "_is_final": false,
-      "_status_detail": "16:56 - 1st Half",
+      "_status_detail": "16:29 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -351,7 +351,7 @@
       "_away_score": 5,
       "_home_score": 0,
       "_is_final": false,
-      "_status_detail": "17:55 - 1st Half",
+      "_status_detail": "17:39 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -383,7 +383,7 @@
       "_away_score": 6,
       "_home_score": 11,
       "_is_final": false,
-      "_status_detail": "15:39 - 1st Half",
+      "_status_detail": "15:17 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -479,7 +479,7 @@
       "_away_score": 3,
       "_home_score": 7,
       "_is_final": false,
-      "_status_detail": "17:03 - 1st Half",
+      "_status_detail": "16:43 - 1st Half",
       "_score_display": "",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
@@ -511,7 +511,7 @@
       "_away_score": 3,
       "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "17:36 - 1st Half",
+      "_status_detail": "17:24 - 1st Half",
       "_score_display": "",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
@@ -575,7 +575,7 @@
       "_away_score": 6,
       "_home_score": 9,
       "_is_final": false,
-      "_status_detail": "16:08 - 1st Half",
+      "_status_detail": "16:07 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -605,9 +605,9 @@
       "_away_matched": "Marist",
       "_home_matched": "Lehigh",
       "_away_score": 4,
-      "_home_score": 5,
+      "_home_score": 8,
       "_is_final": false,
-      "_status_detail": "17:35 - 1st Half",
+      "_status_detail": "17:22 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -639,7 +639,7 @@
       "_away_score": 8,
       "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "16:01 - 1st Half",
+      "_status_detail": "15:50 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -671,7 +671,7 @@
       "_away_score": 5,
       "_home_score": 0,
       "_is_final": false,
-      "_status_detail": "17:56 - 1st Half",
+      "_status_detail": "17:34 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -732,10 +732,10 @@
       "_home_canonical": "Elon University",
       "_away_matched": "Chattanooga",
       "_home_matched": "Elon",
-      "_away_score": 5,
-      "_home_score": 0,
+      "_away_score": 7,
+      "_home_score": 3,
       "_is_final": false,
-      "_status_detail": "16:58 - 1st Half",
+      "_status_detail": "16:50 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -765,9 +765,9 @@
       "_away_matched": "Yale",
       "_home_matched": "Northeastern",
       "_away_score": 2,
-      "_home_score": 4,
+      "_home_score": 7,
       "_is_final": false,
-      "_status_detail": "18:44 - 1st Half",
+      "_status_detail": "18:01 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -796,10 +796,10 @@
       "_home_canonical": "Virginia Polytechnic Institute and State University",
       "_away_matched": "Mt St Mary's",
       "_home_matched": "Virginia Tech",
-      "_away_score": 7,
+      "_away_score": 9,
       "_home_score": 11,
       "_is_final": false,
-      "_status_detail": "16:10 - 1st Half",
+      "_status_detail": "15:48 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -829,9 +829,9 @@
       "_away_matched": "Troy",
       "_home_matched": "NC State",
       "_away_score": 2,
-      "_home_score": 3,
+      "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "19:06 - 1st Half",
+      "_status_detail": "18:42 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -924,10 +924,10 @@
       "_home_canonical": "University of North Carolina at Chapel Hill",
       "_away_matched": "Georgia",
       "_home_matched": "North Carolina",
-      "_away_score": 4,
+      "_away_score": 6,
       "_home_score": 7,
       "_is_final": false,
-      "_status_detail": "16:50 - 1st Half",
+      "_status_detail": "16:36 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
