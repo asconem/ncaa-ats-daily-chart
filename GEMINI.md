@@ -146,3 +146,9 @@ vercel deploy --prod --yes
 - Tests must isolate archive directories. New coverage lives in `test_archive.py`
   and the existing processor/scraper/app/exporter suites. See README's verification
   record for the tested local flow and deployment limitations.
+
+---
+
+## Codex Prompt Authoring & Formatting Rule (User Direction — 2026-11-14)
+- Always wrap every Codex implementation prompt in a single, unbroken ```` ```markdown ```` code fence so color/syntax preview is enabled and the entire prompt is copyable with one click; never use ```` ```text ```` or plain unhighlighted code blocks, and **never place nested triple-backtick fences (` ``` `) inside the prompt** (use inline single backticks or indented lines for commands/snippets inside the prompt so the outer ```` ```markdown ```` block never splits).
+- Whenever a rule or policy update applies to Antigravity (`GEMINI.md`), update `GEMINI.md` directly without waiting to be asked.
