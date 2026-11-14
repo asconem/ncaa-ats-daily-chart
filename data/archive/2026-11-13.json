@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T02:19:07.793086+00:00",
+  "updated_at": "2026-11-14T02:23:41.661145+00:00",
   "metadata": {},
   "rows": [
     {
@@ -284,13 +284,13 @@
       "_home_canonical": "Michigan State University",
       "_away_matched": "N Iowa",
       "_home_matched": "Michigan St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 72,
+      "_home_score": 106,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "72-106",
+      "_ats_result": "WIN",
+      "_ats_margin": 6.5
     },
     {
       "Away": "Tennessee State",
@@ -316,13 +316,13 @@
       "_home_canonical": "University of Tennessee, Knoxville",
       "_away_matched": "Tennessee St",
       "_home_matched": "Tennessee",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 78,
+      "_home_score": 83,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "78-83",
+      "_ats_result": "LOSS",
+      "_ats_margin": -22.5
     },
     {
       "Away": "Prairie View A&M",
@@ -892,13 +892,13 @@
       "_home_canonical": "Liberty University",
       "_away_matched": "NC Central",
       "_home_matched": "Liberty",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 66,
+      "_home_score": 74,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "66-74",
+      "_ats_result": "WIN",
+      "_ats_margin": 8.5
     },
     {
       "Away": "Southeast Missouri State",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 22,
-    "wins": 12,
-    "losses": 10,
+    "graded_games": 25,
+    "wins": 14,
+    "losses": 11,
     "pushes": 0,
-    "pending": 33,
+    "pending": 30,
     "no_line": 0,
-    "win_pct": 54.5
+    "win_pct": 56.0
   }
 }
