@@ -66,23 +66,37 @@ def verify(live=False, date=None):
         }
         date = date or datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
         games = fetch_espn_games(date)
-        rows = build_daily_chart_rows(games, ats)
-        require(len(rows) == len(games), "Lost games in chart")
+        d1_games = []
+        excluded_games = []
         unknown = []
+        for game in games:
+            unresolved = []
+            for side in ("away", "home"):
+                team = mapper.resolve_espn_team({
+                    "id": game.get(f"{side}_id"), "location": game[f"{side}_name"],
+                    "displayName": game[f"{side}_full_name"], "abbreviation": game[f"{side}_abbrev"],
+                })
+                if team is None:
+                    unresolved.append({"id": game.get(f"{side}_id"), "name": game[f"{side}_name"]})
+            if unresolved:
+                excluded_games.append(game)
+                unknown.extend(unresolved)
+            else:
+                d1_games.append(game)
+        rows = build_daily_chart_rows(games, ats)
+        require(len(rows) == len(d1_games), "Chart must contain exactly the D1-vs-D1 games")
+        require(all(row.get("_away_canonical") and row.get("_home_canonical") for row in rows),
+                "Unresolved opponent in chart")
         matched_sides = 0
-        for game, row in zip(games, rows):
+        for game, row in zip(d1_games, rows):
             for side, column in (("away", "A Cover %"), ("home", "H Cover %")):
                 team = mapper.resolve_espn_team({"id": game[f"{side}_id"], "location": game[f"{side}_name"]})
-                if team is None:
-                    require(row[f"_{side}_canonical"] is None and row[column] == "N/A",
-                            f"Unknown opponent received ATS data: {game[f'{side}_name']}")
-                    unknown.append({"id": game[f"{side}_id"], "name": game[f"{side}_name"]})
-                else:
-                    require(row[f"_{side}_canonical"] == team.canonical_name, "Incorrect canonical metadata")
-                    require(row[f"_{side}_matched"] == team.teamrankings["name"], "Incorrect ATS join")
-                    require(row[column] == f"{ats[team.teamrankings['name']]['cover_pct']:.1f}%", "Incorrect cover %")
-                    matched_sides += 1
+                require(row[f"_{side}_canonical"] == team.canonical_name, "Incorrect canonical metadata")
+                require(row[f"_{side}_matched"] == team.teamrankings["name"], "Incorrect ATS join")
+                require(row[column] == f"{ats[team.teamrankings['name']]['cover_pct']:.1f}%", "Incorrect cover %")
+                matched_sides += 1
         report["scoreboard"] = {"date": date, "games": len(games), "rows": len(rows),
+                                "d1_games": len(d1_games), "excluded_non_d1_games": len(excluded_games),
                                 "matched_d1_sides": matched_sides, "unregistered_opponents": unknown}
     return report
 

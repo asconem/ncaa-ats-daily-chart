@@ -145,6 +145,39 @@ async def request_json(path, method="GET", query=""):
 class ArchiveEndpointTests(unittest.TestCase):
     setUp = FastApiAppTests.setUp
 
+    def test_chart_sync_and_exports_exclude_fresh_and_archived_non_d1_games(self):
+        from src.processor import build_daily_chart_rows
+        from pathlib import Path
+        from src.exporters import generate_pdf_bytes
+        date = "2020-01-02"
+        good = build_daily_chart_rows(SAMPLE_GAMES, SAMPLE_ATS)[0]
+        legacy = {**good, "Away": "Viterbo", "_away_canonical": None, "_event_id": "non-d1"}
+        games = [SAMPLE_GAMES[0], {**SAMPLE_GAMES[0], "away_id": "99999999", "away_name": "Viterbo"}]
+        path = Path(app.archive_store.directory) / f"{date}.json"
+        path.write_text(json.dumps({"date": date, "rows": [legacy, good], "summary": {"total_games": 2}}))
+        with patch("app.fetch_espn_games", return_value=games), patch("app.fetch_teamrankings_ats", return_value=SAMPLE_ATS):
+            status, chart = asyncio.run(request_json("/api/chart", query="date=" + date))
+            self.assertEqual(status, 200)
+            self.assertEqual(chart["rows"], [good])
+            self.assertEqual(chart["summary"]["total_games"], 1)
+            excel = asyncio.run(app.export_excel(date=date))
+            with patch("app.generate_pdf_bytes", wraps=generate_pdf_bytes) as pdf_builder:
+                pdf = asyncio.run(app.export_pdf(date=date))
+                self.assertEqual(pdf_builder.call_args.args[0], [good])
+            self.assertTrue(pdf.body.startswith(b"%PDF"))
+            sheet = openpyxl.load_workbook(io.BytesIO(excel.body)).active
+            self.assertEqual(sheet.max_row, 2)
+            self.assertEqual(sheet.cell(2, 1).value, "UConn")
+        completed = [{**g, "is_final": True, "away_score": 71, "home_score": 74} for g in games]
+        with patch("app.fetch_espn_games", return_value=completed), patch("app.fetch_teamrankings_ats") as tr:
+            status, synced = asyncio.run(request_json("/api/sync-scores", "POST", "date=" + date))
+            tr.assert_not_called()
+        self.assertEqual(status, 200)
+        self.assertEqual(synced["count"], 1)
+        self.assertEqual(synced["summary"]["wins"], 1)
+        self.assertEqual(synced["rows"][0]["A Cover %"], good["A Cover %"])
+        self.assertEqual(len(json.loads(path.read_text())["rows"]), 1)
+
     def test_sync_existing_archive_one_scoreboard_request_no_tr_and_exports_lock(self):
         from src.processor import build_daily_chart_rows
         date = "2020-01-02"

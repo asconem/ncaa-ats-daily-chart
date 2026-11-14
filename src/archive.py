@@ -42,6 +42,12 @@ def _normalize_row_for_archive(row):
     return normalized
 
 
+def _is_d1_row(row):
+    """Reject explicitly unresolved sides; allow legacy rows without identity keys."""
+    return all(key not in row or bool(row[key])
+               for key in ("_away_canonical", "_home_canonical"))
+
+
 def validate_date(value):
     if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         raise ValueError("Date must use YYYY-MM-DD")
@@ -172,6 +178,14 @@ class ArchiveStore:
             pass
 
     def load_day(self, date_str, *, _skip_github=False):
+        payload = self._load_day(date_str, _skip_github=_skip_github)
+        if payload is None:
+            return None
+        rows = [row for row in payload["rows"] if _is_d1_row(row)]
+        return {**payload, "rows": rows, "summary": compute_day_summary(rows)}
+
+    def _load_day(self, date_str, *, _skip_github=False):
+        """Read the original payload so save comparisons can detect legacy rows."""
         filename = validate_date(date_str) + ".json"
         if self.github_token and not _skip_github:
             remote = self._fetch_github_day(filename)
@@ -206,13 +220,15 @@ class ArchiveStore:
 
     def save_day(self, date_str, rows, metadata=None, *, _existing=None):
         filename = validate_date(date_str) + ".json"
-        normalized_rows = [_normalize_row_for_archive(r) for r in rows]
+        normalized_rows = [_normalize_row_for_archive(r) for r in rows if _is_d1_row(r)]
         with self._lock:
-            old = (_existing if _existing is not None else self.load_day(date_str, _skip_github=True)) or {}
+            stored = self._load_day(date_str, _skip_github=True)
+            old = (_existing if _existing is not None else stored) or {}
+            has_legacy_rows = stored and any(not _is_d1_row(r) for r in stored.get("rows", []))
             old_rows = [_normalize_row_for_archive(r) for r in old.get("rows", [])] if old else []
             summary = compute_day_summary(normalized_rows)
             resolved_meta = old.get("metadata", {}) if metadata is None else metadata
-            if old and old_rows == normalized_rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
+            if old and not has_legacy_rows and old_rows == normalized_rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
                 return old
             now = datetime.now(timezone.utc).isoformat()
             payload = {"date": date_str, "created_at": old.get("created_at", now),
@@ -226,12 +242,14 @@ class ArchiveStore:
     def merge_and_save_day(self, date_str, fresh_rows, *, scores_only=False, archived=None):
         with self._lock:
             if archived is None:
-                archived = self.load_day(date_str)
-            old_rows = archived["rows"] if archived else []
+                archived = self._load_day(date_str)
+            old_rows = [r for r in archived["rows"] if _is_d1_row(r)] if archived else []
             merged = [_normalize_row_for_archive(row) for row in old_rows]
             by_id = {str(r["_event_id"]): i for i, r in enumerate(old_rows) if r.get("_event_id")}
             by_names = {(r["Away"], r["Home"]): i for i, r in enumerate(old_rows)}
             for fresh in fresh_rows:
+                if not _is_d1_row(fresh):
+                    continue
                 index = by_id.get(str(fresh.get("_event_id")))
                 if index is None:
                     candidate = by_names.get((fresh["Away"], fresh["Home"]))

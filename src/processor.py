@@ -91,6 +91,8 @@ def build_daily_chart_rows(
                      "displayName": game["home_full_name"], "abbreviation": game["home_abbrev"]}
         away_team = mapper.resolve_espn_team(away_side)
         home_team = mapper.resolve_espn_team(home_side)
+        if away_team is None or home_team is None:
+            continue
         away_ats = mapper.get_ats_stats_for_espn_game_team(away_side, ats_data)
         home_ats = mapper.get_ats_stats_for_espn_game_team(home_side, ats_data)
 
@@ -104,7 +106,7 @@ def build_daily_chart_rows(
         avg_conf_str = f"{avg_conf:.1f}"
 
         # Determine which team goes into the Market column (team with higher Cover %)
-        # If only one team has ATS data (e.g. D1 vs non-D1), pick the D1 team.
+        # If only one D1 team has ATS data, pick that team (even at 0.0%).
         # On an exact tie in Cover %, default to the favorite (or Home if no spread).
         if away_ats and not home_ats:
             target_side = "away"

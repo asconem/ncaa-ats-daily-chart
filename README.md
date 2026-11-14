@@ -9,6 +9,7 @@ A local web application and Excel/PDF generator that builds the NCAA Division I 
 * **`Market` Column**: Automatically displays the point spread from the perspective of the team with the **higher Cover %** (e.g., if the away underdog has a higher cover rate than the home favorite, `Market` flips to show `AWAY +X.X`).
 * **`Avg Conf`**: Absolute difference between the two cover percentages: `|A Cover % - H Cover %|`.
 * **`ATS +/-`**: The `ATS +/-` margin from TeamRankings belonging to the team shown in the `Market` column.
+* **Non-D1 Opponents**: Matchups involving any non-D1 opponent (NAIA, D2, D3, NCCAA, etc.) are excluded from the web chart, Excel/PDF exports, and daily archives. Both teams must resolve through the offline 365-team canonical registry; missing ATS stats alone never exclude a D1 game.
 * **Formatting**: `.xlsx` output mirrors `daily_chart(1).xlsx` (Calibri 11pt, centered cells, thin 4-sided black borders, exact column widths).
 
 ## Quickstart (Local Machine / VS Code)
@@ -98,31 +99,43 @@ unknown teams or unavailable stats.
 The processor adds `_away_canonical` and `_home_canonical` to each row while
 retaining `_away_matched` and `_home_matched`. The eight visible columns, market
 selection, confidence calculation, numeric sorting fields, and missing-data
-conventions remain intact. An unmatched opponent's Cover % is `N/A`; a known
-school retains canonical metadata even if its ATS stats are missing.
+conventions remain intact. A D1 school with missing ATS stats displays `N/A` and
+retains canonical metadata. D1-vs-D1 rows are still built with empty ATS data for
+score-only sync. If only one team has ATS stats, it is selected even at 0.0% Cover %.
 
 ### Verification record — November 13, 2026
 
-Baseline: `fee8aadd22a70f32a737812aca1fc331f12efbb1`, which already aligned
-the 365 live source names but still used a fuzzy fallback in the processor.
-The five requested non-D1 examples already returned no match before this work;
-the change makes membership explicit and removes the possibility of a fuzzy
-fallback assigning a nearby name.
+The canonical registry landed in `99f8401`; score sync and archive support landed
+in `a3cfcf1`. Before this repair (baseline `f66ef7c`), unresolved scoreboard
+opponents still produced chart rows and legacy archive rows survived merges.
+The focused repair filters on canonical resolution in the processor and strips
+explicitly null/empty canonical sides on archive load, merge, and save. Archive
+summaries and cumulative analysis use the filtered rows. Minimal legacy/test
+rows that omit canonical keys remain supported.
 
-The local working-tree implementation passed 13 regression tests, a live sync,
-and a second live `--check` with no changed outputs. The saved
-`config/team_mapper_audit.json` records 365/365 matches per source, zero unmatched
-teams/collisions, and 61 games producing 61 rows. All 116 D1 game sides joined to
-their exact ATS listings. Viterbo, Kentucky State, Champion Christian, Mary
-Baldwin, College of Biblical Studies, and Corban remained unmatched with `N/A`
-Cover %. A separate same-input comparison against the baseline processor showed
-all 61 rows identical, including existing numeric/lookup metadata, apart from the
-two new canonical fields. Every legacy mapping key/value was preserved.
+The November 13 archive now contains 55 D1-vs-D1 games after removing Viterbo,
+Kentucky State, Champion Christian, Mary Baldwin, College of Biblical Studies,
+and Corban matchups. Its preserved results are 2 graded, 1 win, 1 loss, 53 pending,
+and 0 without a line. West Florida remains included: it is in the canonical
+registry and [joined Division I/ASUN for fall 2026](https://asunsports.org/news/2026/4/1/general-university-of-west-florida-to-join-the-atlantic-sun-conference-united-athletic-conference.aspx).
+This resolves the original task's conflicting request to remove West Florida
+while retaining 55 games; the user confirmed registry-based filtering and the
+1–1 record.
 
-This verifies source joins and chart-row generation; no deployment or browser UI
-test was performed. The changes are local and uncommitted. Existing environment
-warnings about requests dependency versions and BeautifulSoup's lxml parser are
-unrelated to this change and did not prevent these checks.
+Regression coverage checks non-D1 away/home/both sides, D1 games with empty or
+partially missing ATS stats, 0.0% market selection, legacy archive cleanup across
+local/remote/memory reads, daily and cumulative summaries, chart and score-sync
+endpoints, Excel contents, and rows passed to the PDF generator. Existing snapshot
+locking and in-progress tick suppression remain covered. This repair is local and
+uncommitted; no deployment or browser check is claimed.
+
+Validation passed: `.venv/bin/python -m unittest discover -s tests -v` (58 tests),
+`.venv/bin/python scripts/verify_team_mappers.py`, and the live audit for
+`2026-11-13`. The regenerated `config/team_mapper_audit.json` records 365/365
+matches per source, 61 scoreboard games, 55 retained rows, 6 excluded games, and
+110 matched D1 sides. The 55 retained archive rows preserve their original inputs
+and results. Existing requests dependency and BeautifulSoup parser warnings did
+not prevent verification.
 
 ## Score sync, grading, and daily archives
 
@@ -137,7 +150,9 @@ numeric sorting values. Subsequent refreshes cannot change that recorded pick,
 even if another line is available. A same-day/future pregame row without a line
 can acquire one through Refresh Slate. Historical rows retain their saved inputs
 regardless of line availability; Sync Scores retains existing snapshots as well.
-Games absent from a later scoreboard response remain in the archive.
+D1 games absent from a later scoreboard response remain in the archive.
+Legacy rows with an explicitly null/empty canonical side are excluded on read
+and removed on the next save; they do not count in daily or cumulative summaries.
 
 Grading uses the **team shown in Market**, never necessarily the favorite:
 `ATS margin = picked score - opponent score + saved spread`, rounded to one

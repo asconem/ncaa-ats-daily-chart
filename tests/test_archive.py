@@ -73,6 +73,49 @@ class ArchiveTests(unittest.TestCase):
         self.store.save_day(self.date, [sample()])
         self.assertEqual(len(self.store.merge_and_save_day(self.date, [sample(event_id="two")])), 2)
 
+    def test_non_d1_rows_removed_from_load_merge_save_and_analysis(self):
+        good = sample(away_score=60, home_score=80, is_final=True)
+        bad = []
+        for side in ("away", "home"):
+            for value in (None, ""):
+                bad.append({**sample(event_id=f"{side}-{value}", away_score=90,
+                                     home_score=70, is_final=True), f"_{side}_canonical": value})
+        # Interleave legacy rows to check merge indexes after filtering.
+        dirty = {"date": self.date, "rows": [bad[0], good, *bad[1:]],
+                 "summary": compute_day_summary([good, *bad]), "metadata": {"source": "legacy"}}
+        path = Path(self.temp.name) / f"{self.date}.json"
+        path.write_text(json.dumps(dirty))
+        loaded = self.store.load_day(self.date)
+        self.assertEqual(loaded["rows"], [good])
+        self.assertEqual(loaded["summary"], compute_day_summary([good]))
+        analysis = self.store.compute_archive_analysis()
+        self.assertEqual((analysis["total_graded"], analysis["wins"], analysis["losses"]), (1, 0, 1))
+        self.assertEqual(analysis["history"][0]["total_games"], 1)
+        for groups in ("avg_conf", "market_role", "ats_direction"):
+            self.assertEqual(sum(bucket["graded_games"] for bucket in analysis[groups].values()), 1)
+        for archived in (None, dirty, loaded):
+            with self.subTest(archived=archived is not None):
+                path.write_text(json.dumps(dirty))
+                rows = self.store.merge_and_save_day(self.date, [*bad, good], archived=archived)
+                self.assertEqual(rows, [good])
+                self.assertEqual(json.loads(path.read_text())["rows"], [good])
+        path.write_text(json.dumps(dirty))
+        saved = self.store.save_day(self.date, [*bad, good])
+        self.assertEqual(saved["rows"], [good])
+        self.assertEqual(json.loads(path.read_text())["summary"], compute_day_summary([good]))
+        # Minimal synthetic/legacy rows without canonical keys remain supported.
+        synthetic = {"_ats_result": "PUSH"}
+        self.assertEqual(self.store.save_day(self.date, [synthetic])["rows"][0]["_ats_result"], "PUSH")
+
+    def test_non_d1_filter_applies_to_remote_and_memory_loads(self):
+        good = sample()
+        dirty = {"rows": [good, {**good, "_home_canonical": None}], "summary": {"total_games": 2}}
+        self.store.github_token = "test-token"
+        with patch.object(self.store, "_fetch_github_day", return_value=dirty):
+            self.assertEqual(self.store.load_day(self.date)["rows"], [good])
+        self.store._memory_cache[f"{self.date}.json"] = dirty
+        self.assertEqual(self.store.load_day(self.date, _skip_github=True)["summary"]["total_games"], 1)
+
     def test_summary_and_analysis_boundaries_exclude_pending_and_push_denominator(self):
         rows = []
         for conf, spread, ats, result in [(0, -3, 1, "WIN"), (14.9, 3, 0, "LOSS"),

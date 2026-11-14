@@ -129,13 +129,6 @@
     .analysis-grid th, .analysis-grid td { padding: 6px; text-align: left; border-bottom: 1px solid #ddd; }
     #requestStatus { min-height: 1.5em; margin-bottom: 8px; }
     button:disabled { opacity: .6; cursor: wait; }
-    .unmatched-badge {
-      display: inline-block;
-      margin-left: 4px;
-      color: #dc2626;
-      font-weight: bold;
-      cursor: help;
-    }
     .status-msg {
       padding: 20px;
       text-align: center;
@@ -280,12 +273,10 @@
       }
 
       tbody.innerHTML = rows.map(r => {
-        const awayWarn = !r._away_matched ? `<span class="unmatched-badge" title="No TeamRankings match found — add to config/team_mappings.json">!</span>` : "";
-        const homeWarn = !r._home_matched ? `<span class="unmatched-badge" title="No TeamRankings match found — add to config/team_mappings.json">!</span>` : "";
         return `
           <tr class="${["WIN", "PUSH", "LOSS"].includes(r._ats_result) ? "ats-" + r._ats_result : ""}">
-            <td>${escapeHtml(r["Away"])}${awayWarn}</td>
-            <td>${escapeHtml(r["Home"])}${homeWarn}</td>
+            <td>${escapeHtml(r["Away"])}</td>
+            <td>${escapeHtml(r["Home"])}</td>
             <td>${escapeHtml(r["Market"])}</td>
             <td>${escapeHtml(r["A Cover %"])}</td>
             <td>${escapeHtml(r["H Cover %"])}</td>

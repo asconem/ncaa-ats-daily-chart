@@ -70,11 +70,11 @@ class MapperTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIsNone(self.mapper.resolve_espn_team(name))
                 self.assertIsNone(match_team_in_ats(name, name, ats, load_team_mappings()))
-                row = build_daily_chart_rows([game(away_id="99999999", away_name=name, away_full_name=name)], ats)[0]
-                self.assertIsNone(row["_away_canonical"])
-                self.assertIsNone(row["_away_matched"])
-                self.assertEqual(row["A Cover %"], "N/A")
-                self.assertEqual(row["H Cover %"], "50.0%")
+                for side in ("away", "home"):
+                    with self.subTest(side=side):
+                        changes = {f"{side}_id": "99999999", f"{side}_name": name,
+                                   f"{side}_full_name": name}
+                        self.assertEqual(build_daily_chart_rows([game(**changes)], ats), [])
 
     def test_id_authority_competitor_wrapper_and_missing_data(self):
         uconn = self.mapper.resolve_espn_team("41")
@@ -140,6 +140,11 @@ class ChartRegressionTests(unittest.TestCase):
         self.assertEqual(row["_away_canonical"], "University of Connecticut")
         self.assertEqual(row["A Cover %"], "N/A")
         self.assertEqual(row["Market"], "DUKE -3.5")
+        empty_ats_row = build_daily_chart_rows([game()], {})[0]
+        self.assertEqual(empty_ats_row["_away_canonical"], "University of Connecticut")
+        self.assertEqual(empty_ats_row["_home_canonical"], "Duke University")
+        self.assertEqual(empty_ats_row["A Cover %"], "N/A")
+        self.assertEqual(empty_ats_row["H Cover %"], "N/A")
         self.assertEqual(build_daily_chart_rows([], self.ats), [])
 
 
@@ -184,6 +189,29 @@ class ScraperAndSyncTests(unittest.TestCase):
         bad_ats["Unexpected team"] = bad_ats.pop(next(iter(bad_ats)))
         with self.assertRaises(ValueError):
             build_registry(teams, bad_ats, identities)
+
+    def test_live_audit_partitions_d1_and_non_d1_games(self):
+        records = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+        teams = [{api: r["espn"][key] for api, key in (
+            ("id", "id"), ("location", "location"), ("shortDisplayName", "short_display_name"),
+            ("displayName", "display_name"), ("name", "nickname"), ("abbreviation", "abbreviation"))}
+            for r in records]
+        ats = {r["teamrankings"]["name"]: {
+            **stats(r["teamrankings"]["name"], 50, 1), "url_slug": r["teamrankings"]["url_slug"]}
+            for r in records}
+        games = [game(away_id="99999999"), game(), game(home_id="99999999"),
+                 game(away_id="99999999", home_id="99999999")]
+        with patch("scripts.verify_team_mappers.fetch_sources", return_value=(teams, ats)), patch(
+            "scripts.verify_team_mappers.fetch_espn_games", return_value=games
+        ):
+            report = verify(live=True, date="2026-11-13")["scoreboard"]
+            self.assertEqual((report["games"], report["d1_games"], report["rows"],
+                              report["excluded_non_d1_games"], report["matched_d1_sides"]), (4, 1, 1, 3, 2))
+            self.assertEqual(len(report["unregistered_opponents"]), 4)
+            for invalid in ([], [{**build_daily_chart_rows([game()], ats)[0], "_home_canonical": None}]):
+                with patch("scripts.verify_team_mappers.build_daily_chart_rows", return_value=invalid):
+                    with self.assertRaises(ValueError):
+                        verify(live=True, date="2026-11-13")
 
 
 if __name__ == "__main__":

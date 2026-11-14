@@ -18,14 +18,15 @@ Every generated chart (Web UI, `.xlsx`, and `.pdf`) has the exact 8-column struc
 
 1. **`Market` Column**:
    - Displays the point spread from the perspective of the team with the **higher `Cover %`** (e.g., if the away underdog has `66.7%` and the home favorite has `33.3%`, `Market` displays `AWAY +X.X`).
-   - If only one team has D1 ATS data (e.g., a D1 school playing a non-D1 exhibition opponent), select the D1 team with ATS data.
+   - For a D1-vs-D1 matchup with ATS data for only one team, select that team even if its Cover % is 0.0%.
    - On an exact tie in `Cover %`, default to the favorite (`spread < 0`), or `Home` if no spread is available.
 2. **`Avg Conf` Column**:
    - Absolute difference between the two cover percentages: `|A Cover % - H Cover %|` (formatted to 1 decimal place, e.g., `33.4`).
 3. **`ATS +/-` Column**:
    - The `ATS +/-` margin from TeamRankings belonging to whichever team was selected for the `Market` column (formatted with explicit `+`/`-`, e.g., `+5.2` or `-1.5`).
 4. **Non-D1 Opponents**:
-   - Non-D1 opponents (NAIA, D2, D3, NCCAA) do not appear in the 365-team D1 registry and must render `N/A` for their `Cover %` (and `0.0` for numeric fallback calculations).
+   - Matchups involving any non-D1 opponent (NAIA, D2, D3, NCCAA, etc.) are excluded from the web chart, Excel/PDF exports, and daily archives. Both teams must resolve through the offline 365-team canonical registry. Missing ATS stats do not exclude a D1 matchup, including score sync with empty ATS data.
+   - Archive load, merge, and save strip rows with an explicitly null/empty canonical side and recompute summaries; legacy synthetic rows omitting those keys remain supported.
 5. **Excel & PDF Formatting**:
    - Excel exports (`src/exporters.py`) must preserve the exact layout of `daily_chart(1).xlsx`: sheet title `Daily Chart`, `Calibri` 11pt (bold headers, regular data), centered horizontal/vertical alignment, thin black 4-sided borders on every cell, and fixed column widths `A`–`H`.
 
@@ -55,7 +56,7 @@ Every generated chart (Web UI, `.xlsx`, and `.pdf`) has the exact 8-column struc
   - `test_team_mapper.py`: Bijection integrity, collision detection, non-D1 rejection, and sync validation tests.
   - `test_espn_scraper.py`: Odds/spread parsing (`PK`, favorites, `homeTeamOdds`/`awayTeamOdds` fallbacks) and chronological scoreboard parsing.
   - `test_teamrankings_scraper.py`: HTML table parsing (4/5-column layouts, `--` placeholders, duplicate/empty table guards) and HTTP error handling.
-  - `test_processor.py`: Spread formatting and chart derivation rules (including D1 `0.0%` vs non-D1 `N/A` selection).
+  - `test_processor.py`: Spread formatting and chart derivation rules (including non-D1 exclusion and D1 `0.0%` vs missing-ATS selection).
   - `test_exporters.py`: `.xlsx` (`openpyxl` workbook structure, fonts, borders, widths) and `.pdf` (`reportlab` `%PDF-` signature) verification.
   - `test_app.py`: FastAPI endpoint tests (`/`, `/api/chart`, `/api/export/excel`, `/api/export/pdf`) and `HTTPException(500)` error handling.
 

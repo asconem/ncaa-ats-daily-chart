@@ -26,8 +26,10 @@
   "scoreboard": {
     "date": "2026-11-13",
     "games": 61,
-    "rows": 61,
-    "matched_d1_sides": 116,
+    "rows": 55,
+    "d1_games": 55,
+    "excluded_non_d1_games": 6,
+    "matched_d1_sides": 110,
     "unregistered_opponents": [
       {
         "id": "2677",
