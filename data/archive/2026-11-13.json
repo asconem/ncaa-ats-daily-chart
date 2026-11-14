@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T03:08:25.415021+00:00",
+  "updated_at": "2026-11-14T03:09:04.320799+00:00",
   "metadata": {},
   "rows": [
     {
@@ -1180,13 +1180,13 @@
       "_home_canonical": "Tarleton State University",
       "_away_matched": "Alcorn St",
       "_home_matched": "Tarleton St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 69,
+      "_home_score": 73,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "69-73",
+      "_ats_result": "LOSS",
+      "_ats_margin": -12.5
     },
     {
       "Away": "Georgia Southern",
@@ -1212,13 +1212,13 @@
       "_home_canonical": "University of Central Florida",
       "_away_matched": "Georgia So",
       "_home_matched": "UCF",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 70,
+      "_home_score": 84,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "70-84",
+      "_ats_result": "WIN",
+      "_ats_margin": 8.5
     },
     {
       "Away": "Milwaukee",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 33,
-    "wins": 18,
-    "losses": 15,
+    "graded_games": 35,
+    "wins": 19,
+    "losses": 16,
     "pushes": 0,
-    "pending": 22,
+    "pending": 20,
     "no_line": 0,
-    "win_pct": 54.5
+    "win_pct": 54.3
   }
 }
