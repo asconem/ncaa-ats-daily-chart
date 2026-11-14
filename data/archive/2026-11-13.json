@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:00:16.306507+00:00",
+  "updated_at": "2026-11-14T00:00:54.457816+00:00",
   "metadata": {},
   "rows": [
     {
@@ -95,7 +95,7 @@
       "_away_score": 52,
       "_home_score": 94,
       "_is_final": false,
-      "_status_detail": "0:00 - 2nd Half",
+      "_status_detail": "End of 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -127,7 +127,7 @@
       "_away_score": 47,
       "_home_score": 71,
       "_is_final": false,
-      "_status_detail": "7:24 - 2nd Half",
+      "_status_detail": "7:00 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
