@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
 
 const base = 'http://127.0.0.1:8765';
 const output = 'output/mobile-verification';
-const ids = ['datePicker', 'refreshButton', 'syncButton', 'searchInput',
+const ids = ['datePicker', 'syncButton', 'searchInput',
   'excelDownloadLink', 'pdfDownloadLink', 'archiveButton'];
 const viewports = [[360, 800], [375, 667], [390, 844], [768, 1024], [1280, 800]];
 
@@ -50,10 +50,10 @@ function checkLayout(g, width, height) {
     for (const id of ['datePicker', 'searchInput']) assert.equal(byId[id].fontSize, '16px');
     assert.ok(g.label.right <= byId.datePicker.left);
     assert.ok(g.label.top >= byId.datePicker.top && g.label.bottom <= byId.datePicker.bottom);
-    for (const id of ['searchInput', 'archiveButton']) {
+    for (const id of ['syncButton', 'searchInput', 'archiveButton']) {
       assert.ok(Math.abs(byId[id].width - g.toolbar.width) < 1, `${id} full width`);
     }
-    for (const [a, b] of [['refreshButton', 'syncButton'], ['excelDownloadLink', 'pdfDownloadLink']]) {
+    for (const [a, b] of [['excelDownloadLink', 'pdfDownloadLink']]) {
       assert.equal(byId[a].top, byId[b].top);
       assert.ok(Math.abs(byId[a].width - byId[b].width) < 1, 'equal columns');
     }
@@ -74,15 +74,18 @@ async function verify(page, width, height) {
   checkLayout(initial, width, height);
   await page.screenshot({ path: `${output}/${width}x${height}-slate.png`, fullPage: true });
 
-  // Ordinary refresh/sync retain the current table throughout the pending request.
-  for (const id of ['refreshButton', 'syncButton']) {
-    await activate(`#${id}`);
-    assert.equal(await page.locator(`#${id}`).isDisabled(), true);
-    assert.equal(await page.locator('#chartBody tr').count(), 2);
-    assert.ok(await page.locator('#chartBody').isVisible());
-    await page.waitForFunction(() => !document.querySelector('#refreshButton').disabled);
-    assert.equal(await page.locator('#rowCount').textContent(), '2');
-  }
+  // Ordinary sync retains the current table throughout the pending request.
+  assert.equal(await page.locator('#refreshButton').count(), 0);
+  const syncResponse = page.waitForResponse(r => r.url().endsWith('/api/sync-scores?date=2026-11-13') &&
+    r.request().method() === 'POST');
+  await activate('#syncButton');
+  assert.equal(await page.locator('#syncButton').isDisabled(), true);
+  assert.equal(await page.locator('#chartBody tr').count(), 2);
+  assert.ok(await page.locator('#chartBody').isVisible());
+  assert.equal((await syncResponse).status(), 200);
+  await page.waitForFunction(() => !document.querySelector('#syncButton').disabled);
+  assert.equal(await page.locator('#requestStatus').textContent(), 'Scores synced.');
+  assert.equal(await page.locator('#rowCount').textContent(), '2');
 
   await activate('#searchInput');
   await page.keyboard.type('uconn');
@@ -193,7 +196,7 @@ async function verify(page, width, height) {
       page.on('requestfailed', request => errors.push(`${request.url()}: ${request.failure().errorText}`));
       results.push(await verify(page, width, height));
       assert.deepEqual(errors, [], 'browser errors');
-      console.log(`PASS ${width}x${height}: layout, refresh/sync, filter/sort, scroll, archive selection/dismissal`);
+      console.log(`PASS ${width}x${height}: layout, sync, filter/sort, scroll, archive selection/dismissal`);
       await context.close();
     }
     await fs.writeFile(`${output}/results.json`, JSON.stringify(results, null, 2));

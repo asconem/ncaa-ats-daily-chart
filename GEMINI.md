@@ -100,7 +100,10 @@ vercel deploy --prod --yes
   and cumulative analysis. The shared `archive_store` is initialized in `app.py`.
 - `GET /api/chart` and both exports fetch ESPN + TeamRankings, merge archived rows,
   and save automatically. `POST /api/sync-scores` fetches ESPN exactly once and
-  only fetches TeamRankings when the date has no archive. `GET /api/archive` reads
+  fetches TeamRankings only when the date has no archive, or a current/future
+  archived slate has an unlined non-final row or a new D1 scoreboard game.
+  Otherwise it uses `scores_only=True` and skips TeamRankings. New-game detection
+  uses the same event-ID/name-fallback rules as archive merging and excludes non-D1 games. `GET /api/archive` reads
   local history and returns `{dates, analysis}` without network calls.
 - Resolve omitted API dates in `America/New_York`; validate YYYY-MM-DD before
   fetching or constructing file paths.
@@ -116,7 +119,8 @@ vercel deploy --prod --yes
 - Match by event ID, with Away/Home fallback when an ID is absent. Never conflate
   distinct known IDs. Lock the first valid market snapshot (including ATS inputs
   and numeric fields); historical and score-only merges preserve existing inputs
-  even without a line. Refresh Slate can acquire a previously missing pregame line.
+  even without a line. Sync Scores can acquire a previously missing pregame line
+  on current/future slates while keeping all existing numeric spreads locked.
   Scores/status always update for observed games, and grading uses the saved pick.
   Preserve archived games absent from the current response.
 - `data/archive/YYYY-MM-DD.json` stores date, timestamps, metadata, rows, summary.
@@ -126,7 +130,10 @@ vercel deploy --prod --yes
 - No timers, background polling, or per-game API calls. Pregame capture requires
   a user-triggered chart/export/sync request before odds disappear. Never present
   newly fetched historical stats as recovered pregame data.
-- UI adds Sync Scores, final scores in Time, daily W-L-P bar, and an Archive &
+- The sole primary toolbar action is `#syncButton` (Sync Scores), calling
+  `loadChart(true)` and disabled only while loading. On phones it, the team filter,
+  and the archive button fill a row; Excel/PDF downloads share equal columns.
+  The UI shows final scores in Time, a daily W-L-P bar, and an Archive &
   Edge Analysis modal opened from the toolbar next to Download .PDF. Close it via
   Close, Escape, or the backdrop; archive-date buttons close it and sync the
   selected slate. Keep existing rows visible during same-date

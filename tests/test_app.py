@@ -94,6 +94,8 @@ class FastApiAppTests(unittest.TestCase):
         status, body = asyncio.run(request_response("/"))
         self.assertEqual(status, 200)
         html = body.decode()
+        self.assertIn('id="syncButton" class="btn btn-primary"', html)
+        self.assertNotIn('id="refreshButton"', html)
         self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1.0"', html)
         self.assertIn("@media (max-width: 640px)", html)
         # Browser checks cover computed layout; this guards the served template contract.
@@ -164,6 +166,86 @@ async def request_json(path, method="GET", query=""):
 
 class ArchiveEndpointTests(unittest.TestCase):
     setUp = FastApiAppTests.setUp
+
+    def test_sync_captures_missing_pregame_line_then_skips_tr_and_keeps_picks(self):
+        from src.processor import build_daily_chart_rows
+        from src.archive import SNAPSHOT_FIELDS
+        for date in ("2026-11-13", "2026-11-14"):
+            with self.subTest(date=date), patch("app.today_eastern", return_value="2026-11-13"), \
+                 patch("src.archive.today_eastern", return_value="2026-11-13"):
+                unlined = {**SAMPLE_GAMES[0], "event_id": "late-line",
+                           "away_spread": None, "home_spread": None, "raw_odds_details": ""}
+                control = {**SAMPLE_GAMES[0], "event_id": "locked"}
+                original = build_daily_chart_rows([unlined, control], SAMPLE_ATS)
+                app.archive_store.save_day(date, original)
+                posted = {**SAMPLE_GAMES[0], "event_id": "late-line"}
+                moved = {**control, "away_spread": 8.5, "home_spread": -8.5}
+                with patch("app.fetch_espn_games", return_value=[posted, moved]) as espn, \
+                     patch("app.fetch_teamrankings_ats", return_value=SAMPLE_ATS) as tr:
+                    status, result = asyncio.run(request_json("/api/sync-scores", "POST", "date=" + date))
+                self.assertEqual(status, 200)
+                espn.assert_called_once_with(date)
+                tr.assert_called_once_with()
+                self.assertEqual(result["rows"][0]["_market_spread"], 3.5)
+                self.assertEqual(result["rows"][0]["Market"], "CONN +3.5")
+                self.assertEqual(result["rows"][0]["A Cover %"], "66.7%")
+                self.assertEqual(app.archive_store.load_day(date)["rows"], result["rows"])
+                for key in SNAPSHOT_FIELDS:
+                    self.assertEqual(result["rows"][1][key], original[1][key])
+                completed = [{**g, "away_spread": None, "home_spread": None,
+                              "is_final": True, "away_score": 71, "home_score": 74}
+                             for g in (posted, control)]
+                with patch("app.fetch_espn_games", return_value=completed) as espn, \
+                     patch("app.fetch_teamrankings_ats") as tr:
+                    status, synced = asyncio.run(request_json("/api/sync-scores", "POST", "date=" + date))
+                self.assertEqual(status, 200)
+                espn.assert_called_once_with(date)
+                tr.assert_not_called()
+                self.assertEqual(synced["summary"]["wins"], 2)
+                for before, after in zip(result["rows"], synced["rows"]):
+                    for key in SNAPSHOT_FIELDS:
+                        self.assertEqual(after[key], before[key])
+
+    def test_sync_new_d1_game_fetches_tr_but_non_d1_does_not(self):
+        from src.processor import build_daily_chart_rows
+        date = "2026-11-13"
+        original = {**SAMPLE_GAMES[0], "event_id": "existing"}
+        non_d1 = {**SAMPLE_GAMES[0], "event_id": "non-d1", "away_id": "99999999"}
+        new = {**SAMPLE_GAMES[0], "event_id": "new"}
+        app.archive_store.save_day(date, build_daily_chart_rows([original], SAMPLE_ATS))
+        with patch("app.today_eastern", return_value=date), patch("src.archive.today_eastern", return_value=date):
+            for games, expected_count, needs_ats in (([original, non_d1], 1, False),
+                                                      ([original, non_d1, new], 2, True),
+                                                      ([original, new], 2, False)):
+                with self.subTest(count=expected_count, needs_ats=needs_ats), \
+                     patch("app.fetch_espn_games", return_value=games) as espn, \
+                     patch("app.fetch_teamrankings_ats", return_value=SAMPLE_ATS) as tr:
+                    status, result = asyncio.run(request_json("/api/sync-scores", "POST", "date=" + date))
+                    self.assertEqual(status, 200)
+                    self.assertEqual(result["count"], expected_count)
+                    espn.assert_called_once_with(date)
+                    if needs_ats:
+                        tr.assert_called_once_with()
+                        self.assertEqual(result["rows"][1]["A Cover %"], "66.7%")
+                        self.assertEqual(result["rows"][1]["Market"], "CONN +3.5")
+                    else:
+                        tr.assert_not_called()
+
+    def test_sync_skips_tr_for_historical_or_final_unlined_archive(self):
+        from src.processor import build_daily_chart_rows
+        for date, is_final in (("2026-11-12", False), ("2026-11-13", True)):
+            with self.subTest(date=date), patch("app.today_eastern", return_value="2026-11-13"), \
+                 patch("src.archive.today_eastern", return_value="2026-11-13"):
+                game = {**SAMPLE_GAMES[0], "away_spread": None, "home_spread": None,
+                        "raw_odds_details": "", "is_final": is_final}
+                app.archive_store.save_day(date, build_daily_chart_rows([game], SAMPLE_ATS))
+                with patch("app.fetch_espn_games", return_value=[{**SAMPLE_GAMES[0], "is_final": is_final}]) as espn, \
+                     patch("app.fetch_teamrankings_ats") as tr:
+                    status, result = asyncio.run(request_json("/api/sync-scores", "POST", "date=" + date))
+                self.assertEqual(status, 200)
+                espn.assert_called_once_with(date)
+                tr.assert_not_called()
+                self.assertIsNone(result["rows"][0]["_market_spread"])
 
     def test_chart_sync_and_exports_exclude_fresh_and_archived_non_d1_games(self):
         from src.processor import build_daily_chart_rows

@@ -229,8 +229,8 @@
         flex: 1 1 100%;
       }
       #datePicker { flex: 1 1 0; min-width: 0; }
-      #searchInput, #archiveButton { flex: 1 1 100%; }
-      #refreshButton, #syncButton, #excelDownloadLink, #pdfDownloadLink {
+      #syncButton, #searchInput, #archiveButton { flex: 1 1 100%; }
+      #excelDownloadLink, #pdfDownloadLink {
         flex: 1 1 calc(50% - 4px);
       }
       .meta-bar { flex-wrap: wrap; gap: 4px 12px; }
@@ -254,8 +254,7 @@
           <label for="datePicker">Slate Date:</label>
           <input type="date" id="datePicker" value="{{ selected_date }}" />
         </div>
-        <button id="refreshButton" class="btn btn-primary" onclick="loadChart()">Refresh Slate</button>
-        <button id="syncButton" class="btn btn-outline" onclick="loadChart(true)">Sync Scores</button>
+        <button id="syncButton" class="btn btn-primary" type="button" onclick="loadChart(true)">Sync Scores</button>
         <input type="text" id="searchInput" placeholder="Filter teams..." oninput="filterRows()" />
         <a id="excelDownloadLink" class="btn btn-outline" href="/api/export/excel?date={{ selected_date }}">Download .XLSX</a>
         <a id="pdfDownloadLink" class="btn btn-outline" href="/api/export/pdf?date={{ selected_date }}">Download .PDF</a>
@@ -323,7 +322,7 @@
         document.getElementById("dailyRecord").textContent = "Market ATS Record: —";
       }
       status.textContent = sync ? "Syncing scores…" : "Fetching slate & ATS trends…";
-      for (const id of ["refreshButton", "syncButton"]) document.getElementById(id).disabled = true;
+      document.getElementById("syncButton").disabled = true;
       try {
         const res = await fetch(`/api/${sync ? "sync-scores" : "chart"}?date=${encodeURIComponent(dateVal)}`,
                                 {method: sync ? "POST" : "GET"});
@@ -347,7 +346,7 @@
         if (loadedDate !== dateVal) tbody.innerHTML = '<tr><td colspan="8" class="status-msg">Unable to load this slate.</td></tr>';
       } finally {
         if (version === requestVersion) {
-          for (const id of ["refreshButton", "syncButton"]) document.getElementById(id).disabled = false;
+          document.getElementById("syncButton").disabled = false;
         }
       }
     }

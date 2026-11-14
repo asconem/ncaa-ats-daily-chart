@@ -140,16 +140,17 @@ not prevent verification.
 ## Score sync, grading, and daily archives
 
 Open a slate **before tip-off** to capture its spreads and TeamRankings inputs.
-Chart loads, Refresh Slate, and exports automatically save that date; **Sync
-Scores** updates scores on demand. There is no timer, background polling,
+Chart loads and exports automatically save that date. The single primary **Sync
+Scores** button loads missing slates, captures newly posted pregame lines, and
+updates scores and grading on demand. There is no timer, background polling,
 per-game request, or automatic capture on days when nobody opens the app.
 
 The first snapshot with a numeric Market spread is locked for each game,
 including the selected team, both spreads, Cover %, Avg Conf, ATS +/-, and their
 numeric sorting values. Subsequent refreshes cannot change that recorded pick,
 even if another line is available. A same-day/future pregame row without a line
-can acquire one through Refresh Slate. Historical rows retain their saved inputs
-regardless of line availability; Sync Scores retains existing snapshots as well.
+can acquire one through Sync Scores. Historical rows retain their saved inputs
+regardless of line availability; already-captured spreads and ATS inputs stay locked.
 D1 games absent from a later scoreboard response remain in the archive.
 Legacy rows with an explicitly null/empty canonical side are excluded on read
 and removed on the next save; they do not count in daily or cumulative summaries.
@@ -182,7 +183,7 @@ Invalid API dates return 422 before any upstream call.
 | Method | Endpoint | Behavior |
 | --- | --- | --- |
 | GET | `/api/chart?date=YYYY-MM-DD` | One ESPN scoreboard fetch plus TeamRankings; merge/save snapshot. |
-| POST | `/api/sync-scores?date=YYYY-MM-DD` | Exactly one ESPN scoreboard request for an archived date; no TeamRankings request. Fetch TeamRankings once only if no archive exists. |
+| POST | `/api/sync-scores?date=YYYY-MM-DD` | One ESPN scoreboard fetch. Fetch TeamRankings only for a missing archive, or a current/future slate with an unlined non-final archived row or a new D1 game; otherwise merge scores only. |
 | GET | `/api/archive` | Read local archives only; return `dates` daily summaries and cumulative `analysis`. |
 | GET | `/api/export/excel?date=YYYY-MM-DD` | Fetch/merge/save and export preserved chart with grading colors. |
 | GET | `/api/export/pdf?date=YYYY-MM-DD` | Same snapshot preservation and coloring as Excel. |
@@ -211,9 +212,9 @@ multi-instance hosting requires an external store, outside this file-based chang
 
 A date first opened after ESPN removed its odds cannot recover a missing pregame
 spread or historical TeamRankings values. Such rows remain ungraded without a
-saved line. New games discovered during an already-archived score-only sync have
-no newly fetched TeamRankings data; open Refresh Slate pregame to capture the full
-slate before scoring it.
+saved line. Sync Scores captures ATS inputs for new D1 games discovered on
+current/future slates. Existing historical archives sync scores only, even if lines are missing
+or new games appear; open or sync the slate pregame to capture its inputs.
 
 ### Verification — score sync and archive implementation
 
@@ -229,8 +230,9 @@ python -m unittest discover -v
 
 A local fixture browser flow verified pregame → manual sync → final results:
 one win, one push, one loss, one pending row, and one no-line row. The existing
-table remained visible during sync and refresh; final scores, 1-1-1 / 50% record,
-archive breakdowns, date reopening, filtering, and sorting agreed with the fixture.
+table remained visible during score sync and chart loading; final scores,
+1-1-1 / 50% record, archive breakdowns, date reopening, filtering, and sorting
+agreed with the fixture.
 No browser console errors were observed. This checks the UI/API/archive flow with
 controlled data, not live final-score availability or production persistence.
 
@@ -240,12 +242,13 @@ Verified local changes against baseline `ea6c7be`; these changes are not deploye
 The baseline had 34px controls, 14px inputs, and inconsistent phone wrapping;
 the 1280px desktop toolbar already occupied one row. Phone-only styles now reclaim
 side padding, give controls 40px heights and inputs 16px text, keep the date and
-label together, pair action buttons, and stack the archive analysis tables.
+label together, pair export buttons, and stack the archive analysis tables.
+Sync Scores, the team filter, and Archive & Edge Analysis each fill a phone row.
 
 Headless Chromium passed at 360×800, 375×667, 390×844, 768×1024, and 1280×800.
 Checks cover viewport bounds, non-overlapping controls, full-width phone fields,
 two-column actions, horizontal table touch scrolling, text/numeric sorting,
-filtering, refresh/sync loading continuity, all three archive tables, archived-date
+filtering, chart/sync loading continuity, all three archive tables, archived-date
 loading, and Close/backdrop/Escape dismissal. Desktop retains one toolbar row;
 tablet retains wrapping. All 59 unit tests passed. Screenshots and measured bounds
 are written to `output/mobile-verification/` by the browser script.
@@ -275,3 +278,27 @@ The server runs the real template, API routes, chart processing, and archive log
 with fixed upstream fixtures and disposable storage. No production archive writes
 or live ESPN/TeamRankings availability are tested. Phone checks use Chromium touch
 emulation; native iOS Safari zoom and momentum scrolling remain device checks.
+
+### Unified smart Sync Scores verification — November 13, 2026
+
+Implemented locally against baseline `88593dd`; uncommitted and not deployed.
+The previous score-sync route treated every saved day as score-only, preventing
+late pregame line capture and adding new games without fresh ATS inputs. New
+regression cases reproduced both gaps before the fix. The route now chooses a
+full pregame merge only when needed, preserving ArchiveStore's snapshot rules.
+Chart loading and export behavior remain unchanged.
+
+All 62 tests passed with `.venv/bin/python -m unittest discover -s tests -v`.
+Coverage includes current/future late-line capture, persisted spreads, unchanged
+locked picks while other games gain lines, final grading, single ESPN fetches,
+skipping TeamRankings once locked, new D1 games with distinct event IDs, non-D1
+exclusion, and historical/final unlined rows.
+
+`node scripts/verify_mobile.cjs` passed all five viewports (360×800, 375×667,
+390×844, 768×1024, 1280×800), using Playwright 1.64.0 supplied via `NODE_PATH`.
+The isolated fixture server exercised the real UI/API/archive flow: single
+primary Sync Scores button, full-width phone controls, paired downloads, loading
+continuity, filter/sort, scrolling, final-score archive reopening, and modal
+dismissal. No browser errors occurred. Screenshots and measured bounds are in
+`output/mobile-verification/`. Upstreams were mocked and archives disposable;
+live data availability and production behavior were not tested.

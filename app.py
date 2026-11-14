@@ -33,6 +33,26 @@ def chart_response(date, rows):
     return {"date": date, "count": len(rows), "summary": compute_day_summary(rows), "rows": rows}
 
 
+def needs_pregame_ats(date, archived, fresh_rows):
+    if archived is None:
+        return True
+    if date < today_eastern():
+        return False
+    old_rows = archived["rows"]
+    if any(r.get("_market_spread") is None and not r.get("_is_final") for r in old_rows):
+        return True
+    # Match ArchiveStore's identity rules: known IDs take precedence over names.
+    def already_archived(fresh):
+        for old in old_rows:
+            if fresh.get("_event_id") and old.get("_event_id"):
+                if str(fresh["_event_id"]) == str(old["_event_id"]):
+                    return True
+            elif (fresh["Away"], fresh["Home"]) == (old["Away"], old["Home"]):
+                return True
+        return False
+    return any(not already_archived(row) for row in fresh_rows)
+
+
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request, date: Optional[str] = None):
     if not date:
@@ -55,9 +75,13 @@ async def sync_scores(date: Optional[str] = Query(default=None)):
     try:
         archived = archive_store.load_day(date)
         games = fetch_espn_games(date)
-        ats = {} if archived is not None else fetch_teamrankings_ats()
+        # Building with empty ATS data still resolves identities and excludes non-D1 games.
+        fresh_rows = build_daily_chart_rows(games, {})
+        needs_ats = needs_pregame_ats(date, archived, fresh_rows)
+        if needs_ats:
+            fresh_rows = build_daily_chart_rows(games, fetch_teamrankings_ats())
         rows = archive_store.merge_and_save_day(
-            date, build_daily_chart_rows(games, ats), scores_only=archived is not None, archived=archived)
+            date, fresh_rows, scores_only=not needs_ats, archived=archived)
         return chart_response(date, rows)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
