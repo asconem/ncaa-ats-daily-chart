@@ -57,7 +57,7 @@ async def sync_scores(date: Optional[str] = Query(default=None)):
         games = fetch_espn_games(date)
         ats = {} if archived is not None else fetch_teamrankings_ats()
         rows = archive_store.merge_and_save_day(
-            date, build_daily_chart_rows(games, ats), scores_only=archived is not None)
+            date, build_daily_chart_rows(games, ats), scores_only=archived is not None, archived=archived)
         return chart_response(date, rows)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))

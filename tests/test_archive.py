@@ -2,9 +2,13 @@ import errno
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+import base64
+import json
+import os
+import requests
 
-from src.archive import ArchiveStore, SNAPSHOT_FIELDS, compute_day_summary
+from src.archive import ArchiveStore, SNAPSHOT_FIELDS, compute_day_summary, _git_blob_sha
 from src.processor import build_daily_chart_rows
 from tests.test_app import SAMPLE_GAMES, SAMPLE_ATS
 
@@ -140,3 +144,90 @@ class ArchiveTests(unittest.TestCase):
             gh_store.merge_and_save_day(self.date, [scored])
             self.assertEqual(mock_put.call_count, 2)
             self.assertEqual(mock_put.call_args.kwargs["json"].get("sha"), "sha123")
+
+    def test_github_conflict_409_retries_with_fresh_sha_and_same_sha_short_circuits(self):
+        gh_store = ArchiveStore(self.temp.name, github_token="ghp_test", github_repo="owner/repo")
+        row = sample()
+        conflict_resp = Mock(ok=False, status_code=409)
+        success_resp = Mock(ok=True, status_code=200)
+        success_resp.json.return_value = {"content": {"sha": "resolved_sha"}}
+
+        get_404 = Mock(status_code=404)
+        get_fresh_sha = Mock(status_code=200)
+        get_fresh_sha.json.return_value = {"sha": "remote_sha_v2"}
+
+        with patch("src.archive.requests.get", side_effect=[get_404, get_fresh_sha]) as mock_get, patch(
+            "src.archive.requests.put", side_effect=[conflict_resp, success_resp]
+        ) as mock_put:
+            gh_store.save_day(self.date, [row])
+            self.assertEqual(mock_put.call_count, 2)
+            self.assertEqual(mock_get.call_count, 2)
+            self.assertEqual(mock_put.call_args_list[1].kwargs["json"]["sha"], "remote_sha_v2")
+            self.assertEqual(gh_store._github_shas[f"{self.date}.json"], "resolved_sha")
+
+    def test_github_remote_load_and_index_sync_even_when_disk_is_readonly(self):
+        # Local directory has 2020-01-02 already matching its git blob sha
+        local_row = sample(away_score=80, home_score=75, is_final=True, status_detail="Final")
+        self.store.save_day(self.date, [local_row])
+        local_bytes = (Path(self.temp.name) / f"{self.date}.json").read_bytes()
+        local_sha = _git_blob_sha(local_bytes)
+
+        # Remote GitHub also has a second date 2020-01-03 not present on local disk
+        remote_row = sample(away_score=60, home_score=70, is_final=True, status_detail="Final")
+        remote_payload = {
+            "date": "2020-01-03",
+            "created_at": "2020-01-03T00:00:00Z",
+            "updated_at": "2020-01-03T01:00:00Z",
+            "metadata": {},
+            "rows": [remote_row],
+            "summary": compute_day_summary([remote_row]),
+        }
+        remote_raw = (json.dumps(remote_payload, indent=2) + "\n").encode("utf-8")
+        remote_sha = _git_blob_sha(remote_raw)
+        remote_b64 = base64.b64encode(remote_raw).decode("ascii")
+
+        index_resp = Mock(ok=True, status_code=200)
+        index_resp.json.return_value = [
+            {"name": f"{self.date}.json", "sha": local_sha},
+            {"name": "2020-01-03.json", "sha": remote_sha},
+            {"name": "README.md", "sha": "ignored"},
+        ]
+        file_resp = Mock(ok=True, status_code=200)
+        file_resp.json.return_value = {"sha": remote_sha, "content": remote_b64}
+
+        gh_store = ArchiveStore(self.temp.name, fallback_directory=None, github_token="ghp_test", github_repo="owner/repo")
+
+        # Simulate read-only disk when caching remote 2020-01-03.json; _memory_cache must still serve it
+        with patch("src.archive.requests.get", side_effect=[index_resp, file_resp]) as mock_get, patch.object(
+            gh_store, "_write", side_effect=OSError(errno.EROFS, "read-only")
+        ):
+            analysis = gh_store.compute_archive_analysis()
+
+        # Only 2 GETs: 1 for directory index, 1 for 2020-01-03.json (2020-01-02.json matched local_sha!)
+        self.assertEqual(mock_get.call_count, 2)
+        self.assertEqual(analysis["days_archived"], 2)
+        self.assertEqual(analysis["total_graded"], 2)
+        self.assertEqual(analysis["wins"], 1)
+        self.assertEqual(analysis["losses"], 1)
+
+    def test_github_network_errors_degrade_gracefully_to_local_archive(self):
+        gh_store = ArchiveStore(self.temp.name, github_token="ghp_test", github_repo="owner/repo")
+        row = sample(away_score=82, home_score=70, is_final=True, status_detail="Final")
+        with patch("src.archive.requests.get", side_effect=requests.RequestException("GitHub down")), patch(
+            "src.archive.requests.put", side_effect=requests.RequestException("GitHub down")
+        ):
+            saved = gh_store.save_day(self.date, [row])
+            self.assertEqual(saved["summary"]["wins"], 1)
+            loaded = gh_store.load_day(self.date)
+            self.assertEqual(loaded["summary"]["wins"], 1)
+            analysis = gh_store.compute_archive_analysis()
+            self.assertEqual(analysis["days_archived"], 1)
+            self.assertEqual(analysis["wins"], 1)
+
+    def test_environment_variable_github_config_isolation(self):
+        with patch.dict(os.environ, {"GITHUB_TOKEN": "env_secret", "GITHUB_REPO": "custom/repo"}):
+            isolated = ArchiveStore(self.temp.name)
+            self.assertIsNone(isolated.github_token)
+            default_store = ArchiveStore()
+            self.assertEqual(default_store.github_token, "env_secret")
+            self.assertEqual(default_store.github_repo, "custom/repo")

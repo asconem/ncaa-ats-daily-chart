@@ -66,6 +66,7 @@ class ArchiveStore:
             self.github_token = None
         self.github_repo = github_repo or os.environ.get("GITHUB_REPO") or DEFAULT_GITHUB_REPO
         self._github_shas = {}
+        self._memory_cache = {}
         self._lock = RLock()
 
     def _github_headers(self):
@@ -107,9 +108,12 @@ class ArchiveStore:
                 self._github_shas[filename] = sha
             local_bytes = self._local_raw_bytes(filename)
             if local_bytes is not None and sha and _git_blob_sha(local_bytes) == sha:
-                return json.loads(local_bytes.decode("utf-8"))
+                payload = json.loads(local_bytes.decode("utf-8"))
+                self._memory_cache[filename] = payload
+                return payload
             raw = base64.b64decode(data.get("content", ""))
             payload = json.loads(raw.decode("utf-8"))
+            self._memory_cache[filename] = payload
             try:
                 self._cache_local(filename, payload)
             except OSError:
@@ -168,7 +172,11 @@ class ArchiveStore:
             if directory is not None and (directory / filename).exists():
                 raw = (directory / filename).read_bytes()
                 self._github_shas.setdefault(filename, _git_blob_sha(raw))
-                return json.loads(raw.decode("utf-8"))
+                payload = json.loads(raw.decode("utf-8"))
+                self._memory_cache[filename] = payload
+                return payload
+        if filename in self._memory_cache:
+            return self._memory_cache[filename]
         return None
 
     @staticmethod
@@ -186,10 +194,10 @@ class ArchiveStore:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)
 
-    def save_day(self, date_str, rows, metadata=None):
+    def save_day(self, date_str, rows, metadata=None, *, _existing=None):
         filename = validate_date(date_str) + ".json"
         with self._lock:
-            old = self.load_day(date_str, _skip_github=True) or {}
+            old = (_existing if _existing is not None else self.load_day(date_str, _skip_github=True)) or {}
             summary = compute_day_summary(rows)
             resolved_meta = old.get("metadata", {}) if metadata is None else metadata
             if old and old.get("rows") == rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
@@ -198,13 +206,15 @@ class ArchiveStore:
             payload = {"date": date_str, "created_at": old.get("created_at", now),
                        "updated_at": now, "metadata": resolved_meta,
                        "rows": rows, "summary": summary}
+            self._memory_cache[filename] = payload
             self._cache_local(filename, payload)
             self._push_github_day(date_str, filename, payload)
             return payload
 
-    def merge_and_save_day(self, date_str, fresh_rows, *, scores_only=False):
+    def merge_and_save_day(self, date_str, fresh_rows, *, scores_only=False, archived=None):
         with self._lock:
-            archived = self.load_day(date_str)
+            if archived is None:
+                archived = self.load_day(date_str)
             old_rows = archived["rows"] if archived else []
             merged = [dict(row) for row in old_rows]
             by_id = {str(r["_event_id"]): i for i, r in enumerate(old_rows) if r.get("_event_id")}
@@ -229,7 +239,7 @@ class ArchiveStore:
                     merged.append(row)
                 else:
                     merged[index] = row
-            self.save_day(date_str, merged)
+            self.save_day(date_str, merged, _existing=archived)
             return merged
 
     compute_day_summary = staticmethod(compute_day_summary)
@@ -264,7 +274,10 @@ class ArchiveStore:
                 dates.update(path.stem for path in directory.glob("????-??-??.json"))
         rows, history = [], []
         for day in sorted(dates, reverse=True):
-            day_rows = self.load_day(day, _skip_github=True)["rows"]
+            day_data = self.load_day(day, _skip_github=True)
+            if not day_data:
+                continue
+            day_rows = day_data["rows"]
             summary = compute_day_summary(day_rows)
             rows.extend(day_rows)
             history.append({"date": day, **summary})
