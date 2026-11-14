@@ -32,6 +32,16 @@ def _git_blob_sha(raw_bytes: bytes) -> str:
     return hashlib.sha1(header + raw_bytes).hexdigest()
 
 
+def _normalize_row_for_archive(row):
+    normalized = dict(row)
+    if not normalized.get("_is_final"):
+        normalized["_away_score"] = None
+        normalized["_home_score"] = None
+        normalized["_status_detail"] = ""
+        normalized["_score_display"] = ""
+    return normalized
+
+
 def validate_date(value):
     if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         raise ValueError("Date must use YYYY-MM-DD")
@@ -196,16 +206,18 @@ class ArchiveStore:
 
     def save_day(self, date_str, rows, metadata=None, *, _existing=None):
         filename = validate_date(date_str) + ".json"
+        normalized_rows = [_normalize_row_for_archive(r) for r in rows]
         with self._lock:
             old = (_existing if _existing is not None else self.load_day(date_str, _skip_github=True)) or {}
-            summary = compute_day_summary(rows)
+            old_rows = [_normalize_row_for_archive(r) for r in old.get("rows", [])] if old else []
+            summary = compute_day_summary(normalized_rows)
             resolved_meta = old.get("metadata", {}) if metadata is None else metadata
-            if old and old.get("rows") == rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
+            if old and old_rows == normalized_rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
                 return old
             now = datetime.now(timezone.utc).isoformat()
             payload = {"date": date_str, "created_at": old.get("created_at", now),
                        "updated_at": now, "metadata": resolved_meta,
-                       "rows": rows, "summary": summary}
+                       "rows": normalized_rows, "summary": summary}
             self._memory_cache[filename] = payload
             self._cache_local(filename, payload)
             self._push_github_day(date_str, filename, payload)
@@ -216,7 +228,7 @@ class ArchiveStore:
             if archived is None:
                 archived = self.load_day(date_str)
             old_rows = archived["rows"] if archived else []
-            merged = [dict(row) for row in old_rows]
+            merged = [_normalize_row_for_archive(row) for row in old_rows]
             by_id = {str(r["_event_id"]): i for i, r in enumerate(old_rows) if r.get("_event_id")}
             by_names = {(r["Away"], r["Home"]): i for i, r in enumerate(old_rows)}
             for fresh in fresh_rows:
@@ -235,6 +247,7 @@ class ArchiveStore:
                         row.update({key: old[key] for key in SNAPSHOT_FIELDS if key in old})
                 update_row_scores(row, {key: fresh.get("_" + key) for key in
                                        ("away_score", "home_score", "is_final", "status_detail")})
+                row = _normalize_row_for_archive(row)
                 if index is None:
                     merged.append(row)
                 else:

@@ -145,6 +145,39 @@ class ArchiveTests(unittest.TestCase):
             self.assertEqual(mock_put.call_count, 2)
             self.assertEqual(mock_put.call_args.kwargs["json"].get("sha"), "sha123")
 
+    def test_in_progress_clock_and_score_ticks_do_not_trigger_saves_or_github_commits(self):
+        gh_store = ArchiveStore(self.temp.name, github_token="ghp_test", github_repo="owner/repo")
+        pregame = sample()
+        with patch("src.archive.requests.get") as mock_get, patch("src.archive.requests.put") as mock_put:
+            mock_get.return_value.status_code = 404
+            mock_put.return_value.ok = True
+            mock_put.return_value.status_code = 201
+            mock_put.return_value.json.return_value = {"content": {"sha": "sha_pregame"}}
+
+            # 1. Initial pregame snapshot commits once
+            gh_store.save_day(self.date, [pregame])
+            self.assertEqual(mock_put.call_count, 1)
+            initial_updated_at = gh_store.load_day(self.date, _skip_github=True)["updated_at"]
+
+            # 2. Live 1st/2nd half score & clock ticks (is_final=False) must NOT trigger a save or GitHub PUT
+            in_progress_1 = sample(away_score=14, home_score=11, is_final=False, status_detail="12:34 - 1st Half")
+            in_progress_2 = sample(away_score=42, home_score=39, is_final=False, status_detail="5:10 - 2nd Half")
+            merged_live = gh_store.merge_and_save_day(self.date, [in_progress_1], archived=gh_store.load_day(self.date, _skip_github=True))
+            gh_store.merge_and_save_day(self.date, [in_progress_2], archived=gh_store.load_day(self.date, _skip_github=True))
+            self.assertEqual(mock_put.call_count, 1)
+            self.assertIsNone(merged_live[0]["_away_score"])
+            self.assertIsNone(merged_live[0]["_home_score"])
+            self.assertEqual(merged_live[0]["_status_detail"], "")
+            self.assertEqual(gh_store.load_day(self.date, _skip_github=True)["updated_at"], initial_updated_at)
+
+            # 3. Once the game actually goes Final (is_final=True), it saves and commits to GitHub
+            final_game = sample(away_score=77, home_score=74, is_final=True, status_detail="Final")
+            merged_final = gh_store.merge_and_save_day(self.date, [final_game], archived=gh_store.load_day(self.date, _skip_github=True))
+            self.assertEqual(mock_put.call_count, 2)
+            self.assertEqual(merged_final[0]["_ats_result"], "WIN")
+            self.assertEqual(merged_final[0]["_score_display"], "77-74")
+            self.assertEqual(merged_final[0]["_status_detail"], "Final")
+
     def test_github_conflict_409_retries_with_fresh_sha_and_same_sha_short_circuits(self):
         gh_store = ArchiveStore(self.temp.name, github_token="ghp_test", github_repo="owner/repo")
         row = sample()
