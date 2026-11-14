@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:00:54.457816+00:00",
+  "updated_at": "2026-11-14T00:01:34.348745+00:00",
   "metadata": {},
   "rows": [
     {
@@ -94,11 +94,11 @@
       "_home_matched": "Miami",
       "_away_score": 52,
       "_home_score": 94,
-      "_is_final": false,
-      "_status_detail": "End of 2nd Half",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "52-94",
+      "_ats_result": "LOSS",
+      "_ats_margin": -9.5
     },
     {
       "Away": "Texas A&M-Corpus Christi",
@@ -125,7 +125,7 @@
       "_away_matched": "Texas A&M-CC",
       "_home_matched": "Florida St",
       "_away_score": 47,
-      "_home_score": 71,
+      "_home_score": 73,
       "_is_final": false,
       "_status_detail": "7:00 - 2nd Half",
       "_score_display": "",
@@ -540,10 +540,10 @@
       "_home_canonical": "Purdue University",
       "_away_matched": "Ohio",
       "_home_matched": "Purdue",
-      "_away_score": null,
-      "_home_score": null,
+      "_away_score": 0,
+      "_home_score": 0,
       "_is_final": false,
-      "_status_detail": "Fri, November 13th at 7:00 PM EST",
+      "_status_detail": "19:36 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -796,10 +796,10 @@
       "_home_canonical": "Virginia Polytechnic Institute and State University",
       "_away_matched": "Mt St Mary's",
       "_home_matched": "Virginia Tech",
-      "_away_score": null,
-      "_home_score": null,
+      "_away_score": 0,
+      "_home_score": 0,
       "_is_final": false,
-      "_status_detail": "Fri, November 13th at 7:00 PM EST",
+      "_status_detail": "19:58 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -1959,12 +1959,12 @@
   ],
   "summary": {
     "total_games": 61,
-    "graded_games": 1,
+    "graded_games": 2,
     "wins": 1,
-    "losses": 0,
+    "losses": 1,
     "pushes": 0,
-    "pending": 54,
+    "pending": 53,
     "no_line": 6,
-    "win_pct": 100.0
+    "win_pct": 50.0
   }
 }
