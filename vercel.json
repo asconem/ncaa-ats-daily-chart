@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "daily-pregame-sync": {
+      "schedule": "30 11 * * *",
+      "timezone": "America/New_York",
+      "path": "/api/sync-scores",
+      "requestMethod": "POST"
+    }
+  }
+}

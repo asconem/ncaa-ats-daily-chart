@@ -263,6 +263,12 @@ class ArchiveStore:
                     row["_event_id"] = fresh.get("_event_id") or old.get("_event_id")
                     if old.get("_market_spread") is not None or date_str < today_eastern() or scores_only:
                         row.update({key: old[key] for key in SNAPSHOT_FIELDS if key in old})
+                        if (old.get("Away"), old.get("Home")) == (fresh.get("Home"), fresh.get("Away")):
+                            for a_key, h_key in (("_away_spread", "_home_spread"), ("A Cover %", "H Cover %"),
+                                                 ("_a_cov_num", "_h_cov_num"), ("_away_matched", "_home_matched")):
+                                row[a_key], row[h_key] = old.get(h_key), old.get(a_key)
+                            if old.get("_market_side") in ("away", "home"):
+                                row["_market_side"] = "home" if old["_market_side"] == "away" else "away"
                 update_row_scores(row, {key: fresh.get("_" + key) for key in
                                        ("away_score", "home_score", "is_final", "status_detail")})
                 row = _normalize_row_for_archive(row)

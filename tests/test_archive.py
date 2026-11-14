@@ -73,6 +73,37 @@ class ArchiveTests(unittest.TestCase):
         self.store.save_day(self.date, [sample()])
         self.assertEqual(len(self.store.merge_and_save_day(self.date, [sample(event_id="two")])), 2)
 
+    def test_swapped_away_home_for_same_event_id_preserves_team_alignment(self):
+        original = sample()
+        self.store.save_day(self.date, [original])
+        swapped_game = {
+            **SAMPLE_GAMES[0],
+            "event_id": "one",
+            "away_id": SAMPLE_GAMES[0]["home_id"],
+            "away_name": SAMPLE_GAMES[0]["home_name"],
+            "away_full_name": SAMPLE_GAMES[0]["home_full_name"],
+            "away_abbrev": SAMPLE_GAMES[0]["home_abbrev"],
+            "home_id": SAMPLE_GAMES[0]["away_id"],
+            "home_name": SAMPLE_GAMES[0]["away_name"],
+            "home_full_name": SAMPLE_GAMES[0]["away_full_name"],
+            "home_abbrev": SAMPLE_GAMES[0]["away_abbrev"],
+            "away_spread": None,
+            "home_spread": None,
+            "away_score": 74,
+            "home_score": 71,
+            "is_final": True,
+            "status_detail": "Final",
+        }
+        swapped_fresh = build_daily_chart_rows([swapped_game], {})[0]
+        merged = self.store.merge_and_save_day(self.date, [swapped_fresh], scores_only=True)[0]
+        self.assertEqual((merged["Away"], merged["Home"]), ("Duke", "UConn"))
+        self.assertEqual((merged["A Cover %"], merged["H Cover %"]), ("33.3%", "66.7%"))
+        self.assertEqual((merged["_away_matched"], merged["_home_matched"]), ("Duke", "UConn"))
+        self.assertEqual(merged["Market"], "CONN +3.5")
+        self.assertEqual(merged["_market_side"], "home")
+        self.assertEqual(merged["_ats_result"], "WIN")
+        self.assertEqual(merged["_ats_margin"], 0.5)
+
     def test_non_d1_rows_removed_from_load_merge_save_and_analysis(self):
         good = sample(away_score=60, home_score=80, is_final=True)
         bad = []
