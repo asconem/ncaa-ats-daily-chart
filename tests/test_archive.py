@@ -104,6 +104,16 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(merged["_ats_result"], "WIN")
         self.assertEqual(merged["_ats_margin"], 0.5)
 
+        # Also verify home -> away flip when the home side was originally selected
+        home_picked = {**original, "_market_side": "home", "_market_team": "Duke",
+                       "_market_abbrev": "DUKE", "_market_spread": -3.5, "Market": "DUKE -3.5"}
+        self.store.save_day("2020-01-03", [home_picked])
+        merged_home_to_away = self.store.merge_and_save_day("2020-01-03", [swapped_fresh], scores_only=True)[0]
+        self.assertEqual(merged_home_to_away["_market_side"], "away")
+        self.assertEqual(merged_home_to_away["Market"], "DUKE -3.5")
+        self.assertEqual(merged_home_to_away["_ats_result"], "LOSS")
+        self.assertEqual(merged_home_to_away["_ats_margin"], -0.5)
+
     def test_non_d1_rows_removed_from_load_merge_save_and_analysis(self):
         good = sample(away_score=60, home_score=80, is_final=True)
         bad = []
@@ -338,3 +348,45 @@ class ArchiveTests(unittest.TestCase):
             default_store = ArchiveStore()
             self.assertEqual(default_store.github_token, "env_secret")
             self.assertEqual(default_store.github_repo, "custom/repo")
+
+    def test_github_sha_short_circuit_and_non_list_index_response(self):
+        self.assertIsNone(self.store._fetch_github_day("2020-01-02.json"))
+        self.store._push_github_day("2020-01-02", "2020-01-02.json", {})
+
+        fallback = Path(self.temp.name) / "fallback"
+        gh_store = ArchiveStore(self.temp.name, fallback, github_token="ghp_test", github_repo="owner/repo")
+        row = sample()
+        payload = {
+            "date": self.date,
+            "created_at": "2020-01-02T00:00:00Z",
+            "updated_at": "2020-01-02T00:00:00Z",
+            "metadata": {},
+            "rows": [row],
+            "summary": compute_day_summary([row]),
+        }
+        # Pre-create file in fallback directory to exercise fallback preference in _cache_local
+        gh_store._write(fallback, f"{self.date}.json", payload)
+        gh_store._cache_local(f"{self.date}.json", payload)
+        raw_bytes = (fallback / f"{self.date}.json").read_bytes()
+        matching_sha = _git_blob_sha(raw_bytes)
+
+        # 1. _fetch_github_day returns local payload directly when sha matches local_bytes
+        get_match = Mock(ok=True, status_code=200)
+        get_match.json.return_value = {"sha": matching_sha}
+        with patch("src.archive.requests.get", return_value=get_match):
+            fetched = gh_store._fetch_github_day(f"{self.date}.json")
+        self.assertEqual(fetched, payload)
+
+        # 2. _push_github_day fetches current_sha when not cached and short-circuits when equal to new_sha
+        gh_store._github_shas.clear()
+        with patch("src.archive.requests.get", return_value=get_match) as mock_get, patch(
+            "src.archive.requests.put"
+        ) as mock_put:
+            gh_store._push_github_day(self.date, f"{self.date}.json", payload)
+            mock_get.assert_called_once()
+            mock_put.assert_not_called()
+
+        # 3. _sync_github_index returns empty set when response is non-200 or non-list
+        bad_index = Mock(ok=False, status_code=500)
+        with patch("src.archive.requests.get", return_value=bad_index):
+            self.assertEqual(gh_store._sync_github_index(), set())

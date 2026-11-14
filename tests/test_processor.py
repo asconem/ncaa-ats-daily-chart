@@ -1,6 +1,7 @@
 import unittest
 
-from src.processor import format_spread, build_daily_chart_rows
+from unittest.mock import patch
+from src.processor import format_spread, build_daily_chart_rows, load_team_mappings, match_team_in_ats
 
 
 class ProcessorTests(unittest.TestCase):
@@ -10,6 +11,15 @@ class ProcessorTests(unittest.TestCase):
         self.assertEqual(format_spread("DUKE", 0.0), "DUKE PK")
         self.assertEqual(format_spread("CONN", 4.5), "CONN +4.5")
         self.assertEqual(format_spread("DUKE", -4.5), "DUKE -4.5")
+
+    def test_legacy_mappings_loader_and_match_wrapper(self):
+        mappings = load_team_mappings()
+        self.assertIn("UConn", mappings)
+        with patch("src.processor.CONFIG_PATH", "/nonexistent/team_mappings.json"):
+            self.assertEqual(load_team_mappings(), {})
+        ats = {"UConn": {"team_name": "UConn", "cover_pct": 66.7, "ats_plus_minus": 5.2, "ats_plus_minus_str": "+5.2"}}
+        matched = match_team_in_ats("UConn", "UConn Huskies", ats, mappings)
+        self.assertEqual(matched["team_name"], "UConn")
 
     def test_non_d1_away_home_or_both_are_excluded(self):
         from tests.test_team_mapper import game, stats

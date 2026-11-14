@@ -332,6 +332,21 @@ class ArchiveEndpointTests(unittest.TestCase):
         self.assertEqual(status, 500)
         self.assertEqual(payload["detail"], "timeout")
         self.assertIsNone(app.archive_store.load_day("2026-11-13"))
+        with patch.object(app.archive_store, "compute_archive_analysis", side_effect=RuntimeError("archive boom")):
+            status, payload = asyncio.run(request_json("/api/archive", "GET"))
+        self.assertEqual(status, 500)
+        self.assertEqual(payload["detail"], "archive boom")
+
+    def test_vercel_schedule_config_targets_daily_1130_et_sync_scores(self):
+        from pathlib import Path
+        config_path = Path(__file__).resolve().parent.parent / "vercel.json"
+        self.assertTrue(config_path.exists())
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        schedule = config.get("schedules", {}).get("daily-pregame-sync", {})
+        self.assertEqual(schedule.get("schedule"), "30 11 * * *")
+        self.assertEqual(schedule.get("timezone"), "America/New_York")
+        self.assertEqual(schedule.get("path"), "/api/sync-scores")
+        self.assertEqual(schedule.get("requestMethod"), "POST")
 
 
 if __name__ == "__main__":

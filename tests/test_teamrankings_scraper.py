@@ -12,7 +12,8 @@ class TeamRankingsScraperTests(unittest.TestCase):
           <thead>
             <tr><th>Team</th><th>ATS Record</th><th>Cover %</th><th>MOV</th><th>ATS +/-</th></tr>
           </thead>
-          <tbody>
+            <tbody>
+            <tr><td>Too</td><td>Few</td></tr>
             <tr><td></td><td></td><td></td><td></td></tr>
             <tr><td>   </td><td>0-0-0</td><td>0.0%</td><td>0.0</td><td>0.0</td></tr>
             <tr>
@@ -28,11 +29,21 @@ class TeamRankingsScraperTests(unittest.TestCase):
               <td>--</td>
               <td>-11.8</td>
             </tr>
+            <tr>
+              <td>Duke</td>
+              <td>1-1-0</td>
+              <td>bad%</td>
+              <td>0.0</td>
+              <td>bad-pm</td>
+            </tr>
           </tbody>
         </table>
         """
         data = parse_teamrankings_ats(html)
-        self.assertEqual(set(data.keys()), {"Michigan St", "Kentucky"})
+        self.assertEqual(set(data.keys()), {"Michigan St", "Kentucky", "Duke"})
+        self.assertEqual(data["Duke"]["cover_pct"], 0.0)
+        self.assertEqual(data["Duke"]["ats_plus_minus"], 0.0)
+        self.assertEqual(data["Duke"]["ats_plus_minus_str"], "+0.0")
 
         msu = data["Michigan St"]
         self.assertEqual(msu["url_slug"], "michigan-st-spartans")
