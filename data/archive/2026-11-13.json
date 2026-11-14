@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T03:15:52.448492+00:00",
+  "updated_at": "2026-11-14T03:16:31.554789+00:00",
   "metadata": {},
   "rows": [
     {
@@ -1116,13 +1116,13 @@
       "_home_canonical": "North Dakota State University",
       "_away_matched": "Illinois St",
       "_home_matched": "N Dakota St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 81,
+      "_home_score": 82,
+      "_is_final": true,
+      "_status_detail": "Final/OT",
+      "_score_display": "81-82",
+      "_ats_result": "LOSS",
+      "_ats_margin": -4.5
     },
     {
       "Away": "Wright State",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 37,
+    "graded_games": 38,
     "wins": 20,
-    "losses": 17,
+    "losses": 18,
     "pushes": 0,
-    "pending": 18,
+    "pending": 17,
     "no_line": 0,
-    "win_pct": 54.1
+    "win_pct": 52.6
   }
 }
