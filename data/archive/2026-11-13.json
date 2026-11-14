@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:10:46.080448+00:00",
+  "updated_at": "2026-11-14T00:11:27.119207+00:00",
   "metadata": {},
   "rows": [
     {
@@ -189,7 +189,7 @@
       "_away_matched": "Georgetown",
       "_home_matched": "Clemson",
       "_away_score": 54,
-      "_home_score": 42,
+      "_home_score": 43,
       "_is_final": false,
       "_status_detail": "16:02 - 2nd Half",
       "_score_display": "",
@@ -220,10 +220,10 @@
       "_home_canonical": "Butler University",
       "_away_matched": "Pittsburgh",
       "_home_matched": "Butler",
-      "_away_score": 25,
-      "_home_score": 31,
+      "_away_score": 27,
+      "_home_score": 33,
       "_is_final": false,
-      "_status_detail": "4:31 - 1st Half",
+      "_status_detail": "4:14 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -287,7 +287,7 @@
       "_away_score": 10,
       "_home_score": 8,
       "_is_final": false,
-      "_status_detail": "15:44 - 1st Half",
+      "_status_detail": "15:40 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -351,7 +351,7 @@
       "_away_score": 7,
       "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "15:35 - 1st Half",
+      "_status_detail": "15:36 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -415,7 +415,7 @@
       "_away_score": 9,
       "_home_score": 11,
       "_is_final": false,
-      "_status_detail": "15:04 - 1st Half",
+      "_status_detail": "14:24 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -511,7 +511,7 @@
       "_away_score": 3,
       "_home_score": 6,
       "_is_final": false,
-      "_status_detail": "17:02 - 1st Half",
+      "_status_detail": "16:39 - 1st Half",
       "_score_display": "",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
@@ -541,9 +541,9 @@
       "_away_matched": "Ohio",
       "_home_matched": "Purdue",
       "_away_score": 7,
-      "_home_score": 9,
+      "_home_score": 11,
       "_is_final": false,
-      "_status_detail": "14:09 - 1st Half",
+      "_status_detail": "13:39 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -575,7 +575,7 @@
       "_away_score": 6,
       "_home_score": 9,
       "_is_final": false,
-      "_status_detail": "16:07 - 1st Half",
+      "_status_detail": "16:04 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -639,7 +639,7 @@
       "_away_score": 10,
       "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "15:28 - 1st Half",
+      "_status_detail": "14:58 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -703,7 +703,7 @@
       "_away_score": 0,
       "_home_score": 2,
       "_is_final": false,
-      "_status_detail": "19:29 - 1st Half",
+      "_status_detail": "18:49 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -764,10 +764,10 @@
       "_home_canonical": "Northeastern University",
       "_away_matched": "Yale",
       "_home_matched": "Northeastern",
-      "_away_score": 2,
-      "_home_score": 15,
+      "_away_score": 5,
+      "_home_score": 18,
       "_is_final": false,
-      "_status_detail": "16:10 - 1st Half",
+      "_status_detail": "15:21 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -831,7 +831,7 @@
       "_away_score": 5,
       "_home_score": 9,
       "_is_final": false,
-      "_status_detail": "16:51 - 1st Half",
+      "_status_detail": "16:25 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -893,9 +893,9 @@
       "_away_matched": "LIU",
       "_home_matched": "Fordham",
       "_away_score": 4,
-      "_home_score": 5,
+      "_home_score": 7,
       "_is_final": false,
-      "_status_detail": "16:32 - 1st Half",
+      "_status_detail": "16:14 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
