@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:08:58.923707+00:00",
+  "updated_at": "2026-11-14T00:09:00.096803+00:00",
   "metadata": {},
   "rows": [
     {
@@ -191,7 +191,7 @@
       "_away_score": 51,
       "_home_score": 42,
       "_is_final": false,
-      "_status_detail": "16:44 - 2nd Half",
+      "_status_detail": "16:36 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -316,7 +316,7 @@
       "_home_canonical": "Michigan State University",
       "_away_matched": "N Iowa",
       "_home_matched": "Michigan St",
-      "_away_score": 1,
+      "_away_score": 2,
       "_home_score": 11,
       "_is_final": false,
       "_status_detail": "16:29 - 1st Half",
@@ -349,9 +349,9 @@
       "_away_matched": "Tennessee St",
       "_home_matched": "Tennessee",
       "_away_score": 5,
-      "_home_score": 0,
+      "_home_score": 3,
       "_is_final": false,
-      "_status_detail": "17:10 - 1st Half",
+      "_status_detail": "17:06 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -479,7 +479,7 @@
       "_away_score": 3,
       "_home_score": 7,
       "_is_final": false,
-      "_status_detail": "16:09 - 1st Half",
+      "_status_detail": "16:00 - 1st Half",
       "_score_display": "",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
@@ -607,7 +607,7 @@
       "_away_score": 4,
       "_home_score": 10,
       "_is_final": false,
-      "_status_detail": "16:41 - 1st Half",
+      "_status_detail": "16:09 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -732,7 +732,7 @@
       "_home_canonical": "Elon University",
       "_away_matched": "Chattanooga",
       "_home_matched": "Elon",
-      "_away_score": 9,
+      "_away_score": 10,
       "_home_score": 3,
       "_is_final": false,
       "_status_detail": "16:09 - 1st Half",
@@ -767,7 +767,7 @@
       "_away_score": 2,
       "_home_score": 10,
       "_is_final": false,
-      "_status_detail": "17:33 - 1st Half",
+      "_status_detail": "17:02 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -829,9 +829,9 @@
       "_away_matched": "Troy",
       "_home_matched": "NC State",
       "_away_score": 2,
-      "_home_score": 5,
+      "_home_score": 7,
       "_is_final": false,
-      "_status_detail": "18:12 - 1st Half",
+      "_status_detail": "18:05 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -861,9 +861,9 @@
       "_away_matched": "Harvard",
       "_home_matched": "G Washington",
       "_away_score": 12,
-      "_home_score": 5,
+      "_home_score": 8,
       "_is_final": false,
-      "_status_detail": "15:59 - 1st Half",
+      "_status_detail": "15:52 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -925,9 +925,9 @@
       "_away_matched": "Georgia",
       "_home_matched": "North Carolina",
       "_away_score": 9,
-      "_home_score": 7,
+      "_home_score": 9,
       "_is_final": false,
-      "_status_detail": "16:06 - 1st Half",
+      "_status_detail": "15:39 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
