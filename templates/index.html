@@ -142,14 +142,40 @@
     table.daily-chart tbody tr.ats-PUSH { background: #fef9c3; color: #92400e; }
     table.daily-chart tbody tr.ats-LOSS { background: #fee2e2; color: #991b1b; }
     table.daily-chart tr:hover td { box-shadow: inset 0 0 0 9999px rgba(15, 23, 42, 0.05); }
-    .record-bar, details#archivePanel {
+    .record-bar {
       padding: 12px;
       margin-bottom: 12px;
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 4px;
     }
-    summary { cursor: pointer; font-weight: 600; }
+    dialog#archivePanel {
+      box-sizing: border-box;
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-grid);
+      border-radius: 10px;
+      padding: 20px 24px;
+      width: min(860px, calc(100% - 32px));
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+      box-shadow: 0 10px 32px rgba(41, 40, 32, 0.22);
+    }
+    dialog#archivePanel::backdrop { background: rgba(41, 40, 32, 0.45); }
+    .archive-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .archive-modal-header h2 { margin: 0; font-size: 20px; }
+    .archive-dates { display: flex; flex-wrap: wrap; gap: 8px; }
     .analysis-grid { display: flex; flex-wrap: wrap; gap: 24px; }
     .analysis-grid table {
       border-collapse: separate;
@@ -188,6 +214,7 @@
         <input type="text" id="searchInput" placeholder="Filter teams..." oninput="filterRows()" />
         <a id="excelDownloadLink" class="btn btn-outline" href="/api/export/excel?date={{ selected_date }}">Download .XLSX</a>
         <a id="pdfDownloadLink" class="btn btn-outline" href="/api/export/pdf?date={{ selected_date }}">Download .PDF</a>
+        <button id="archiveButton" class="btn btn-outline" type="button" onclick="openArchiveModal()">Archive &amp; Edge Analysis</button>
       </div>
     </div>
 
@@ -197,11 +224,14 @@
     </div>
 
     <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
-    <details id="archivePanel">
-      <summary>Archive &amp; Edge Analysis</summary>
+    <dialog id="archivePanel" aria-labelledby="archiveModalTitle">
+      <div class="archive-modal-header">
+        <h2 id="archiveModalTitle">Archive &amp; Edge Analysis</h2>
+        <button id="closeArchiveButton" class="btn btn-outline" type="button" onclick="closeArchiveModal()">Close</button>
+      </div>
       <p>Results use saved Market picks. Win rates exclude pushes; sample records do not establish a betting edge.</p>
-      <div id="archiveContent">Open to load archived results.</div>
-    </details>
+      <div id="archiveContent">Loading archived results...</div>
+    </dialog>
     <div id="requestStatus" role="status" aria-live="polite"></div>
     <div class="table-wrapper">
       <table class="daily-chart" id="chartTable">
@@ -277,6 +307,23 @@
       }
     }
 
+    function openArchiveModal() {
+      const dialog = document.getElementById("archivePanel");
+      if (!dialog.open) {
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+        document.getElementById("closeArchiveButton").focus();
+      }
+      loadArchive();
+    }
+
+    function closeArchiveModal() {
+      const dialog = document.getElementById("archivePanel");
+      if (typeof dialog.close === "function") dialog.close();
+      else dialog.removeAttribute("open");
+      document.getElementById("archiveButton").focus();
+    }
+
     async function loadArchive() {
       const content = document.getElementById("archiveContent");
       try {
@@ -290,16 +337,20 @@
             <thead><tr><th>Group</th><th>W-L-P (Win %)</th><th>Graded</th></tr></thead><tbody>
             ${Object.entries(buckets).map(([label, stats]) => `<tr><td>${escapeHtml(label)}</td><td>${recordText(stats)}</td><td>${stats.graded_games}</td></tr>`).join("")}
             </tbody></table>`).join("")}</div><p>Archived dates:</p>`;
+        const dates = document.createElement("div");
+        dates.className = "archive-dates";
         for (const day of data.dates) {
           const button = document.createElement("button");
           button.className = "btn btn-outline";
           button.textContent = `${day.date}: ${recordText(day)}`;
           button.addEventListener("click", () => {
             document.getElementById("datePicker").value = day.date;
+            closeArchiveModal();
             loadChart(true);
           });
-          content.appendChild(button);
+          dates.appendChild(button);
         }
+        content.appendChild(dates);
       } catch (err) { content.textContent = `Error: ${err.message}`; }
     }
 
@@ -356,8 +407,17 @@
     }
 
     document.getElementById("datePicker").addEventListener("change", () => loadChart());
-    document.getElementById("archivePanel").addEventListener("toggle", event => {
-      if (event.target.open) loadArchive();
+    document.getElementById("archivePanel").addEventListener("click", event => {
+      if (event.target !== event.currentTarget) return;
+      const bounds = event.currentTarget.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) closeArchiveModal();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && document.getElementById("archivePanel").open) {
+        event.preventDefault();
+        closeArchiveModal();
+      }
     });
     window.addEventListener("DOMContentLoaded", () => loadChart());
   </script>

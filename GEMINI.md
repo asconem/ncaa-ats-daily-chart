@@ -126,8 +126,10 @@ vercel deploy --prod --yes
 - No timers, background polling, or per-game API calls. Pregame capture requires
   a user-triggered chart/export/sync request before odds disappear. Never present
   newly fetched historical stats as recovered pregame data.
-- UI adds Sync Scores, final scores in Time, daily W-L-P bar, and collapsible
-  analysis with archive-date buttons. Keep existing rows visible during same-date
+- UI adds Sync Scores, final scores in Time, daily W-L-P bar, and an Archive &
+  Edge Analysis modal opened from the toolbar next to Download .PDF. Close it via
+  Close, Escape, or the backdrop; archive-date buttons close it and sync the
+  selected slate. Keep existing rows visible during same-date
   requests, retain filter/sort, and discard stale date-request responses.
 - Excel/PDF keep the existing layout and fonts; all eight data cells use WIN
   `DCFCE7`, PUSH `FEF9C3`, LOSS `FEE2E2`. Ungraded rows stay white.
