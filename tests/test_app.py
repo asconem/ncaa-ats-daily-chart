@@ -126,6 +126,35 @@ class FastApiAppTests(unittest.TestCase):
                 asyncio.run(app.export_excel(date=None))
             self.assertEqual(ctx.exception.status_code, 500)
 
+    def test_index_script_defaults_to_chronological_time_sort(self):
+        status, body = asyncio.run(request_response("/"))
+        self.assertEqual(status, 200)
+        script = body.decode().split("<script>", 1)[1].split("</script>", 1)[0]
+        for contract in ('let sortDirection = { 7: true };',
+                         'let activeSort = { key: "Time", asc: true, isNumeric: false, isTime: true };',
+                         'function parseTimeMinutes(timeStr)', 'Number.MAX_SAFE_INTEGER',
+                         'parseTimeMinutes(a["Time"])', 'parseTimeMinutes(b["Time"])',
+                         'isTime: colIdx === 7'):
+            self.assertIn(contract, script)
+
+    def test_chart_sync_and_exports_use_chronological_times(self):
+        expected = ["11:00 AM", "12:00 PM", "1:00 PM", "10:00 PM", "TBD"]
+        games = [{**SAMPLE_GAMES[0], "event_id": str(i), "time": t}
+                 for i, t in enumerate(["10:00 PM", "TBD", "1:00 PM", "11:00 AM", "12:00 PM"])]
+        with patch("app.fetch_espn_games", return_value=games), \
+             patch("app.fetch_teamrankings_ats", return_value=SAMPLE_ATS):
+            for route, method in (("/api/chart", "GET"), ("/api/sync-scores", "POST")):
+                status, payload = asyncio.run(request_json(route, method, "date=2026-11-14"))
+                self.assertEqual(status, 200)
+                self.assertEqual([r["Time"] for r in payload["rows"]], expected)
+            excel = asyncio.run(app.export_excel(date="2026-11-14"))
+            sheet = openpyxl.load_workbook(io.BytesIO(excel.body)).active
+            self.assertEqual([r[7] for r in sheet.iter_rows(min_row=2, values_only=True)], expected)
+            with patch("app.generate_pdf_bytes", wraps=app.generate_pdf_bytes) as builder:
+                pdf = asyncio.run(app.export_pdf(date="2026-11-14"))
+                self.assertEqual([r["Time"] for r in builder.call_args.args[0]], expected)
+                self.assertTrue(pdf.body.startswith(b"%PDF"))
+
     def test_export_pdf_returns_valid_pdf_and_handles_errors(self):
         with patch("app.fetch_espn_games", return_value=SAMPLE_GAMES), patch(
             "app.fetch_teamrankings_ats", return_value=SAMPLE_ATS

@@ -27,6 +27,10 @@ def games_for_date(date):
     if date == "2026-11-12":
         games = [{**games[0], "is_final": True, "away_score": 71,
                   "home_score": 74, "status_detail": "Final"}]
+    elif date == "2026-11-15":
+        games = [{**games[0], "event_id": f"time-{i}", "time": tipoff}
+                 for i, tipoff in enumerate(
+                     ["10:00 PM", "TBD", "1:00 PM", "11:00 AM", "12:00 PM", "1:00 PM"])]
     return games
 
 

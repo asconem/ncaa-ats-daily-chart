@@ -42,6 +42,15 @@ def _normalize_row_for_archive(row):
     return normalized
 
 
+def _time_sort_key(row):
+    """Order Eastern tip-off times chronologically, with unknown times last."""
+    try:
+        tipoff = datetime.strptime(row.get("Time"), "%I:%M %p")
+    except (TypeError, ValueError):
+        return (1, 99, 99)
+    return (0, tipoff.hour, tipoff.minute)
+
+
 def _is_d1_row(row):
     """Reject explicitly unresolved sides; allow legacy rows without identity keys."""
     return all(key not in row or bool(row[key])
@@ -182,6 +191,7 @@ class ArchiveStore:
         if payload is None:
             return None
         rows = [row for row in payload["rows"] if _is_d1_row(row)]
+        rows.sort(key=_time_sort_key)
         return {**payload, "rows": rows, "summary": compute_day_summary(rows)}
 
     def _load_day(self, date_str, *, _skip_github=False):
@@ -221,14 +231,17 @@ class ArchiveStore:
     def save_day(self, date_str, rows, metadata=None, *, _existing=None):
         filename = validate_date(date_str) + ".json"
         normalized_rows = [_normalize_row_for_archive(r) for r in rows if _is_d1_row(r)]
+        normalized_rows.sort(key=_time_sort_key)
         with self._lock:
             stored = self._load_day(date_str, _skip_github=True)
             old = (_existing if _existing is not None else stored) or {}
             has_legacy_rows = stored and any(not _is_d1_row(r) for r in stored.get("rows", []))
+            # load_day may have sorted the caller's copy of an older archive.
+            needs_sort = stored and stored["rows"] != sorted(stored["rows"], key=_time_sort_key)
             old_rows = [_normalize_row_for_archive(r) for r in old.get("rows", [])] if old else []
             summary = compute_day_summary(normalized_rows)
             resolved_meta = old.get("metadata", {}) if metadata is None else metadata
-            if old and not has_legacy_rows and old_rows == normalized_rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
+            if old and not has_legacy_rows and not needs_sort and old_rows == normalized_rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
                 return old
             now = datetime.now(timezone.utc).isoformat()
             payload = {"date": date_str, "created_at": old.get("created_at", now),
@@ -276,6 +289,7 @@ class ArchiveStore:
                     merged.append(row)
                 else:
                     merged[index] = row
+            merged.sort(key=_time_sort_key)
             self.save_day(date_str, merged, _existing=archived)
             return merged
 

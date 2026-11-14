@@ -181,6 +181,42 @@ async function verify(page, width, height) {
   return { viewport: `${width}x${height}`, initial, modal, result: 'PASS' };
 }
 
+async function verifyChronologicalTimes(page) {
+  await page.goto(`${base}/?date=2026-11-15`);
+  await page.waitForFunction(() => document.querySelector('#rowCount').textContent === '6');
+  const times = () => page.locator('#chartBody tr td:nth-child(8)').allTextContents();
+  const ascending = ['11:00 AM', '12:00 PM', '1:00 PM', '1:00 PM', '10:00 PM', 'TBD'];
+  assert.deepEqual(await times(), ascending, 'initial chronological order');
+  // Exercise the client independently of the API's already sorted response.
+  await page.evaluate(() => { currentRows.reverse(); filterRows(); });
+  assert.deepEqual(await times(), ascending, 'client sorts unsorted rows');
+  assert.deepEqual(await page.evaluate(() => [
+    '12:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '10:30 PM', '11:59 PM',
+    'TBD', 'bad', '13:00 PM', '1:60 PM', null, 42,
+  ].map(parseTimeMinutes)), [0, 660, 720, 780, 1350, 1439,
+    ...Array(6).fill(Number.MAX_SAFE_INTEGER)]);
+  const tiedIds = await page.evaluate(() => {
+    let rendered;
+    const original = renderTable;
+    renderTable = rows => { rendered = rows; original(rows); };
+    filterRows();
+    renderTable = original;
+    return rendered.filter(r => r.Time === '1:00 PM').map(r => r._event_id);
+  });
+  assert.deepEqual(tiedIds, ['time-5', 'time-2'], 'equal times retain source order');
+  await page.locator('#chartTable th:nth-child(8)').click();
+  assert.deepEqual(await times(), ['10:00 PM', '1:00 PM', '1:00 PM', '12:00 PM', '11:00 AM', 'TBD']);
+  await page.locator('#chartTable th:nth-child(8)').click();
+  assert.deepEqual(await times(), ascending, 'Time header restores ascending chronology');
+  await page.locator('#searchInput').fill('uconn');
+  assert.deepEqual(await times(), ascending, 'filter preserves chronology');
+  await page.locator('#searchInput').fill('');
+  await page.locator('#syncButton').click();
+  assert.deepEqual(await times(), ascending, 'sync retains rows while pending');
+  await page.waitForFunction(() => !document.querySelector('#syncButton').disabled);
+  assert.deepEqual(await times(), ascending, 'sync result remains chronological');
+}
+
 (async () => {
   await fs.mkdir(output, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -195,8 +231,9 @@ async function verify(page, width, height) {
       page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
       page.on('requestfailed', request => errors.push(`${request.url()}: ${request.failure().errorText}`));
       results.push(await verify(page, width, height));
+      await verifyChronologicalTimes(page);
       assert.deepEqual(errors, [], 'browser errors');
-      console.log(`PASS ${width}x${height}: layout, sync, filter/sort, scroll, archive selection/dismissal`);
+      console.log(`PASS ${width}x${height}: layout, sync, filter/sort, scroll, archive selection/dismissal, chronological times`);
       await context.close();
     }
     await fs.writeFile(`${output}/results.json`, JSON.stringify(results, null, 2));

@@ -8,7 +8,7 @@ import json
 import os
 import requests
 
-from src.archive import ArchiveStore, SNAPSHOT_FIELDS, compute_day_summary, _git_blob_sha
+from src.archive import ArchiveStore, SNAPSHOT_FIELDS, compute_day_summary, _git_blob_sha, _time_sort_key
 from src.processor import build_daily_chart_rows
 from tests.test_app import SAMPLE_GAMES, SAMPLE_ATS
 
@@ -23,6 +23,58 @@ class ArchiveTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.store = ArchiveStore(self.temp.name)
         self.date = "2020-01-02"
+
+    def test_time_sort_key_handles_noon_midnight_minutes_and_unknowns(self):
+        for value, expected in [("12:00 AM", (0, 0, 0)), ("11:00 AM", (0, 11, 0)),
+                                ("12:00 PM", (0, 12, 0)), ("1:00 PM", (0, 13, 0)),
+                                ("10:30 PM", (0, 22, 30)), ("11:59 PM", (0, 23, 59))]:
+            with self.subTest(value=value):
+                self.assertEqual(_time_sort_key({"Time": value}), expected)
+        for value in ("TBD", "", None, 123, "25:00 PM", "1:60 PM", "bad"):
+            self.assertEqual(_time_sort_key({"Time": value}), (1, 99, 99))
+        self.assertEqual(_time_sort_key({}), (1, 99, 99))
+
+    def test_save_and_load_sort_times_stably_without_changing_rows(self):
+        times = ["10:00 PM", "1:00 PM", "TBD", "12:00 PM", "11:00 AM", "1:00 PM"]
+        rows = [sample(event_id=str(i), time=t) for i, t in enumerate(times)]
+        expected = [rows[i] for i in (4, 3, 1, 5, 0, 2)]
+        saved = self.store.save_day(self.date, rows)
+        self.assertEqual(saved["rows"], expected)
+        self.assertEqual([r["Time"] for r in rows], times)
+        path = Path(self.temp.name) / f"{self.date}.json"
+        self.assertEqual(json.loads(path.read_text())["rows"], expected)
+        # An already sorted save is a no-op, including its timestamps.
+        self.assertEqual(self.store.save_day(self.date, rows), saved)
+        dirty = {**saved, "rows": rows}
+        path.write_text(json.dumps(dirty))
+        loaded = self.store.load_day(self.date)
+        self.assertEqual(loaded["rows"], expected)
+        # A sorted load must not hide the need to rewrite an unsorted file.
+        self.store.merge_and_save_day(self.date, [], archived=loaded)
+        self.assertEqual(json.loads(path.read_text())["rows"], expected)
+        self.store.github_token = "test-token"
+        with patch.object(self.store, "_fetch_github_day", return_value=dirty):
+            self.assertEqual(self.store.load_day(self.date)["rows"], expected)
+        path.unlink()
+        self.store._memory_cache[f"{self.date}.json"] = dirty
+        self.assertEqual(self.store.load_day(self.date, _skip_github=True)["rows"], expected)
+
+    def test_merge_reorders_updated_tipoffs_and_preserves_locked_picks(self):
+        rows = [sample(event_id=str(i), time=t) for i, t in enumerate(
+            ["11:00 AM", "12:00 PM", "1:00 PM", "10:00 PM", "TBD"])]
+        self.store.save_day(self.date, rows)
+        fresh = [sample(event_id="0", time="10:00 PM", away_spread=9.5),
+                 sample(event_id="3", time="11:00 AM", away_spread=9.5)]
+        merged = self.store.merge_and_save_day(self.date, fresh, scores_only=True)
+        self.assertEqual([r["_event_id"] for r in merged], ["3", "1", "2", "0", "4"])
+        self.assertEqual([r["Time"] for r in merged],
+                         ["11:00 AM", "12:00 PM", "1:00 PM", "10:00 PM", "TBD"])
+        for row in merged:
+            for key in SNAPSHOT_FIELDS:
+                self.assertEqual(row[key], rows[int(row["_event_id"])][key])
+        self.assertEqual(self.store.load_day(self.date)["rows"], merged)
+        path = Path(self.temp.name) / f"{self.date}.json"
+        self.assertEqual(json.loads(path.read_text())["rows"], merged)
 
     def test_removed_odds_and_changed_stats_preserve_pick_and_grade(self):
         original = sample()

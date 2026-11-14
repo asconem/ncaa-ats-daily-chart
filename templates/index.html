@@ -299,11 +299,11 @@
 
   <script>
     let currentRows = [];
-    let sortDirection = {};
+    let sortDirection = { 7: true };
 
     let requestVersion = 0;
     let loadedDate = null;
-    let activeSort = null;
+    let activeSort = { key: "Time", asc: true, isNumeric: false, isTime: true };
     const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
@@ -422,6 +422,13 @@
       }).join("");
     }
 
+    function parseTimeMinutes(timeStr) {
+      if (typeof timeStr !== "string") return Number.MAX_SAFE_INTEGER;
+      const match = timeStr.trim().match(/^(0?[1-9]|1[0-2]):([0-5]\d)\s+(AM|PM)$/i);
+      if (!match) return Number.MAX_SAFE_INTEGER;
+      return (Number(match[1]) % 12 + (match[3].toUpperCase() === "PM" ? 12 : 0)) * 60 + Number(match[2]);
+    }
+
     function filterRows() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const filtered = currentRows.filter(r =>
@@ -430,8 +437,17 @@
         r["Market"].toLowerCase().includes(q)
       );
       if (activeSort) {
-        const {key, asc, isNumeric} = activeSort;
+        const {key, asc, isNumeric, isTime} = activeSort;
         filtered.sort((a, b) => {
+          if (isTime) {
+            const aTime = parseTimeMinutes(a["Time"]);
+            const bTime = parseTimeMinutes(b["Time"]);
+            // Unknown times stay last in either direction; ties retain source order.
+            if (aTime === bTime) return 0;
+            if (aTime === Number.MAX_SAFE_INTEGER) return 1;
+            if (bTime === Number.MAX_SAFE_INTEGER) return -1;
+            return asc ? aTime - bTime : bTime - aTime;
+          }
           const difference = isNumeric ? a[key] - b[key] : String(a[key]).localeCompare(String(b[key]));
           return asc ? difference : -difference;
         });
@@ -445,7 +461,7 @@
       sortDirection[colIdx] = !sortDirection[colIdx];
       const asc = sortDirection[colIdx];
 
-      activeSort = {key, asc, isNumeric};
+      activeSort = {key, asc, isNumeric, isTime: colIdx === 7};
       filterRows();
     }
 
