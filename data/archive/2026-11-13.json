@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T02:52:34.627775+00:00",
+  "updated_at": "2026-11-14T03:08:25.415021+00:00",
   "metadata": {},
   "rows": [
     {
@@ -1020,13 +1020,13 @@
       "_home_canonical": "University of Arkansas",
       "_away_matched": "C Arkansas",
       "_home_matched": "Arkansas",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 66,
+      "_home_score": 79,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "66-79",
+      "_ats_result": "WIN",
+      "_ats_margin": 9.5
     },
     {
       "Away": "Southern Miss",
@@ -1244,13 +1244,13 @@
       "_home_canonical": "Texas Christian University",
       "_away_matched": "Milwaukee",
       "_home_matched": "TCU",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 64,
+      "_home_score": 76,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "64-76",
+      "_ats_result": "LOSS",
+      "_ats_margin": -10.5
     },
     {
       "Away": "Fairleigh Dickinson",
@@ -1276,13 +1276,13 @@
       "_home_canonical": "University of Oklahoma",
       "_away_matched": "F Dickinson",
       "_home_matched": "Oklahoma",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 58,
+      "_home_score": 74,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "58-74",
+      "_ats_result": "WIN",
+      "_ats_margin": 15.5
     },
     {
       "Away": "Lindenwood",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 30,
-    "wins": 16,
-    "losses": 14,
+    "graded_games": 33,
+    "wins": 18,
+    "losses": 15,
     "pushes": 0,
-    "pending": 25,
+    "pending": 22,
     "no_line": 0,
-    "win_pct": 53.3
+    "win_pct": 54.5
   }
 }
