@@ -90,6 +90,21 @@ class FastApiAppTests(unittest.TestCase):
             self.assertEqual(ctx.exception.status_code, 500)
             self.assertIn("Upstream timeout", ctx.exception.detail)
 
+    def test_get_index_includes_mobile_viewport_and_responsive_rules(self):
+        status, body = asyncio.run(request_response("/"))
+        self.assertEqual(status, 200)
+        html = body.decode()
+        self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1.0"', html)
+        self.assertIn("@media (max-width: 640px)", html)
+        # Browser checks cover computed layout; this guards the served template contract.
+        mobile = html.split("@media (max-width: 640px)", 1)[1].split("</style>", 1)[0]
+        for rule in ("padding: 10px", "padding: 14px 12px 20px", "font-size: 16px",
+                     "min-height: 40px", "flex: 1 1 100%", "flex: 1 1 calc(50% - 4px)",
+                     "flex-wrap: wrap", "overflow-wrap: anywhere", "100dvh - 24px",
+                     "flex-direction: column", ".analysis-grid table { width: 100%; }"):
+            with self.subTest(rule=rule):
+                self.assertIn(rule, mobile)
+
     def test_export_excel_returns_valid_xlsx_and_handles_errors(self):
         with patch("app.fetch_espn_games", return_value=SAMPLE_GAMES), patch(
             "app.fetch_teamrankings_ats", return_value=SAMPLE_ATS
@@ -125,7 +140,7 @@ class FastApiAppTests(unittest.TestCase):
             self.assertEqual(ctx.exception.status_code, 500)
 
 
-async def request_json(path, method="GET", query=""):
+async def request_response(path, method="GET", query=""):
     """Exercise FastAPI routing/validation without an optional HTTP test client."""
     messages = []
     async def receive():
@@ -139,6 +154,11 @@ async def request_json(path, method="GET", query=""):
     await app.app(scope, receive, send)
     status = next(m["status"] for m in messages if m["type"] == "http.response.start")
     body = b"".join(m.get("body", b"") for m in messages if m["type"] == "http.response.body")
+    return status, body
+
+
+async def request_json(path, method="GET", query=""):
+    status, body = await request_response(path, method, query)
     return status, json.loads(body)
 
 

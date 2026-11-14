@@ -233,3 +233,45 @@ table remained visible during sync and refresh; final scores, 1-1-1 / 50% record
 archive breakdowns, date reopening, filtering, and sorting agreed with the fixture.
 No browser console errors were observed. This checks the UI/API/archive flow with
 controlled data, not live final-score availability or production persistence.
+
+### Mobile layout verification — November 13, 2026
+
+Verified local changes against baseline `ea6c7be`; these changes are not deployed.
+The baseline had 34px controls, 14px inputs, and inconsistent phone wrapping;
+the 1280px desktop toolbar already occupied one row. Phone-only styles now reclaim
+side padding, give controls 40px heights and inputs 16px text, keep the date and
+label together, pair action buttons, and stack the archive analysis tables.
+
+Headless Chromium passed at 360×800, 375×667, 390×844, 768×1024, and 1280×800.
+Checks cover viewport bounds, non-overlapping controls, full-width phone fields,
+two-column actions, horizontal table touch scrolling, text/numeric sorting,
+filtering, refresh/sync loading continuity, all three archive tables, archived-date
+loading, and Close/backdrop/Escape dismissal. Desktop retains one toolbar row;
+tablet retains wrapping. All 59 unit tests passed. Screenshots and measured bounds
+are written to `output/mobile-verification/` by the browser script.
+
+To repeat, start the isolated server from the repository root:
+
+```bash
+.venv/bin/python -m tests.browser_server
+```
+
+In another terminal, with Playwright available to Node.js (verified with 1.64.0):
+
+```bash
+node scripts/verify_mobile.cjs
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+If needed, install the browser-only tooling outside the repository:
+
+```bash
+npm install --prefix /tmp/ats-browser-tools playwright@1.64.0
+/tmp/ats-browser-tools/node_modules/.bin/playwright install chromium
+NODE_PATH=/tmp/ats-browser-tools/node_modules node scripts/verify_mobile.cjs
+```
+
+The server runs the real template, API routes, chart processing, and archive logic
+with fixed upstream fixtures and disposable storage. No production archive writes
+or live ESPN/TeamRankings availability are tested. Phone checks use Chromium touch
+emulation; native iOS Safari zoom and momentum scrolling remain device checks.
