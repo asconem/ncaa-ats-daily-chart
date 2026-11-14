@@ -1,7 +1,7 @@
 {
   "date": "2026-11-14",
   "created_at": "2026-11-14T02:48:56.640912+00:00",
-  "updated_at": "2026-11-14T21:09:33.347952+00:00",
+  "updated_at": "2026-11-14T21:43:47.784537+00:00",
   "metadata": {},
   "rows": [
     {
@@ -284,13 +284,13 @@
       "_home_canonical": "Queens University of Charlotte",
       "_away_matched": "Wofford",
       "_home_matched": "Queens",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 92,
+      "_home_score": 97,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "92-97",
+      "_ats_result": "LOSS",
+      "_ats_margin": -0.5
     },
     {
       "Away": "The Citadel",
@@ -316,13 +316,13 @@
       "_home_canonical": "University of North Florida",
       "_away_matched": "The Citadel",
       "_home_matched": "N Florida",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 77,
+      "_home_score": 74,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "77-74",
+      "_ats_result": "LOSS",
+      "_ats_margin": -6.5
     },
     {
       "Away": "Rice",
@@ -348,13 +348,13 @@
       "_home_canonical": "Stephen F. Austin State University",
       "_away_matched": "Rice",
       "_home_matched": "SF Austin",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 81,
+      "_home_score": 78,
+      "_is_final": true,
+      "_status_detail": "Final/OT",
+      "_score_display": "81-78",
+      "_ats_result": "WIN",
+      "_ats_margin": 11.5
     },
     {
       "Away": "Northern Illinois",
@@ -1991,12 +1991,12 @@
   ],
   "summary": {
     "total_games": 62,
-    "graded_games": 11,
-    "wins": 3,
-    "losses": 8,
+    "graded_games": 14,
+    "wins": 4,
+    "losses": 10,
     "pushes": 0,
-    "pending": 48,
+    "pending": 45,
     "no_line": 3,
-    "win_pct": 27.3
+    "win_pct": 28.6
   }
 }
