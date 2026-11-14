@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:11:58.278429+00:00",
+  "updated_at": "2026-11-14T00:30:34.729322+00:00",
   "metadata": {},
   "rows": [
     {
@@ -92,13 +92,13 @@
       "_home_canonical": "Florida State University",
       "_away_matched": "Texas A&M-CC",
       "_home_matched": "Florida St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 60,
+      "_home_score": 84,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "60-84",
+      "_ats_result": "LOSS",
+      "_ats_margin": -0.5
     },
     {
       "Away": "Bryant",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 2,
+    "graded_games": 3,
     "wins": 1,
-    "losses": 1,
+    "losses": 2,
     "pushes": 0,
-    "pending": 53,
+    "pending": 52,
     "no_line": 0,
-    "win_pct": 50.0
+    "win_pct": 33.3
   }
 }
