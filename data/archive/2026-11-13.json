@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:30:34.836603+00:00",
+  "updated_at": "2026-11-14T00:58:48.831813+00:00",
   "metadata": {},
   "rows": [
     {
@@ -124,13 +124,13 @@
       "_home_canonical": "Rutgers University-New Brunswick",
       "_away_matched": "Bryant",
       "_home_matched": "Rutgers",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 51,
+      "_home_score": 72,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "51-72",
+      "_ats_result": "LOSS",
+      "_ats_margin": -0.5
     },
     {
       "Away": "Georgetown",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 3,
+    "graded_games": 4,
     "wins": 1,
-    "losses": 2,
+    "losses": 3,
     "pushes": 0,
-    "pending": 52,
+    "pending": 51,
     "no_line": 0,
-    "win_pct": 33.3
+    "win_pct": 25.0
   }
 }
