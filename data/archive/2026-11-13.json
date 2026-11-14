@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T02:42:33.835744+00:00",
+  "updated_at": "2026-11-14T02:52:34.627775+00:00",
   "metadata": {},
   "rows": [
     {
@@ -1148,13 +1148,13 @@
       "_home_canonical": "Samford University",
       "_away_matched": "Wright St",
       "_home_matched": "Samford",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 90,
+      "_home_score": 66,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "90-66",
+      "_ats_result": "WIN",
+      "_ats_margin": 22.5
     },
     {
       "Away": "Alcorn State",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 29,
-    "wins": 15,
+    "graded_games": 30,
+    "wins": 16,
     "losses": 14,
     "pushes": 0,
-    "pending": 26,
+    "pending": 25,
     "no_line": 0,
-    "win_pct": 51.7
+    "win_pct": 53.3
   }
 }
