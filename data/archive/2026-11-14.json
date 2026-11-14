@@ -1,7 +1,7 @@
 {
   "date": "2026-11-14",
   "created_at": "2026-11-14T02:48:56.640912+00:00",
-  "updated_at": "2026-11-14T20:41:49.138907+00:00",
+  "updated_at": "2026-11-14T20:50:18.518473+00:00",
   "metadata": {},
   "rows": [
     {
@@ -252,13 +252,13 @@
       "_home_canonical": "Colorado State University",
       "_away_matched": "Loyola Chi",
       "_home_matched": "Colorado St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 73,
+      "_home_score": 58,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "73-58",
+      "_ats_result": "WIN",
+      "_ats_margin": 22.5
     },
     {
       "Away": "Wofford",
@@ -1991,12 +1991,12 @@
   ],
   "summary": {
     "total_games": 62,
-    "graded_games": 5,
-    "wins": 1,
+    "graded_games": 6,
+    "wins": 2,
     "losses": 4,
     "pushes": 0,
-    "pending": 54,
+    "pending": 53,
     "no_line": 3,
-    "win_pct": 20.0
+    "win_pct": 33.3
   }
 }
