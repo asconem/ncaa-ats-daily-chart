@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T03:09:04.320799+00:00",
+  "updated_at": "2026-11-14T03:11:46.928059+00:00",
   "metadata": {},
   "rows": [
     {
@@ -956,13 +956,13 @@
       "_home_canonical": "Duke University",
       "_away_matched": "SIU Edward",
       "_home_matched": "Duke",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 47,
+      "_home_score": 90,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "47-90",
+      "_ats_result": "WIN",
+      "_ats_margin": 0.5
     },
     {
       "Away": "Virginia",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 35,
-    "wins": 19,
+    "graded_games": 36,
+    "wins": 20,
     "losses": 16,
     "pushes": 0,
-    "pending": 20,
+    "pending": 19,
     "no_line": 0,
-    "win_pct": 54.3
+    "win_pct": 55.6
   }
 }
