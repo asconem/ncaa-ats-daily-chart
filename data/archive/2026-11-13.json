@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T02:23:41.661145+00:00",
+  "updated_at": "2026-11-14T02:42:33.835744+00:00",
   "metadata": {},
   "rows": [
     {
@@ -572,13 +572,13 @@
       "_home_canonical": "Hofstra University",
       "_away_matched": "Iona",
       "_home_matched": "Hofstra",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 59,
+      "_home_score": 62,
+      "_is_final": true,
+      "_status_detail": "Final/OT",
+      "_score_display": "59-62",
+      "_ats_result": "LOSS",
+      "_ats_margin": -4.5
     },
     {
       "Away": "Chattanooga",
@@ -828,13 +828,13 @@
       "_home_canonical": "University of Connecticut",
       "_away_matched": "Ohio St",
       "_home_matched": "UConn",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 68,
+      "_home_score": 84,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "68-84",
+      "_ats_result": "WIN",
+      "_ats_margin": 3.5
     },
     {
       "Away": "South Dakota",
@@ -860,13 +860,13 @@
       "_home_canonical": "Drake University",
       "_away_matched": "South Dakota",
       "_home_matched": "Drake",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 72,
+      "_home_score": 81,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "72-81",
+      "_ats_result": "LOSS",
+      "_ats_margin": -4.5
     },
     {
       "Away": "North Carolina Central",
@@ -924,13 +924,13 @@
       "_home_canonical": "Middle Tennessee State University",
       "_away_matched": "SE Missouri St",
       "_home_matched": "Middle Tenn",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 75,
+      "_home_score": 88,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "75-88",
+      "_ats_result": "LOSS",
+      "_ats_margin": -7.5
     },
     {
       "Away": "SIU Edwardsville",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 25,
-    "wins": 14,
-    "losses": 11,
+    "graded_games": 29,
+    "wins": 15,
+    "losses": 14,
     "pushes": 0,
-    "pending": 30,
+    "pending": 26,
     "no_line": 0,
-    "win_pct": 56.0
+    "win_pct": 51.7
   }
 }
