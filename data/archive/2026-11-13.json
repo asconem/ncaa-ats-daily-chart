@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:58:48.831813+00:00",
+  "updated_at": "2026-11-14T01:06:40.612227+00:00",
   "metadata": {},
   "rows": [
     {
@@ -156,13 +156,13 @@
       "_home_canonical": "Clemson University",
       "_away_matched": "Georgetown",
       "_home_matched": "Clemson",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 85,
+      "_home_score": 78,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "85-78",
+      "_ats_result": "WIN",
+      "_ats_margin": 11.5
     },
     {
       "Away": "Pittsburgh",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 4,
-    "wins": 1,
+    "graded_games": 5,
+    "wins": 2,
     "losses": 3,
     "pushes": 0,
-    "pending": 51,
+    "pending": 50,
     "no_line": 0,
-    "win_pct": 25.0
+    "win_pct": 40.0
   }
 }
