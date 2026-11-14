@@ -1,7 +1,7 @@
 {
   "date": "2026-11-13",
   "created_at": "2026-11-13T23:49:29.624146+00:00",
-  "updated_at": "2026-11-14T00:07:58.718395+00:00",
+  "updated_at": "2026-11-14T00:08:22.660967+00:00",
   "metadata": {},
   "rows": [
     {
@@ -127,7 +127,7 @@
       "_away_score": 49,
       "_home_score": 77,
       "_is_final": false,
-      "_status_detail": "4:35 - 2nd Half",
+      "_status_detail": "4:17 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -156,10 +156,10 @@
       "_home_canonical": "Rutgers University-New Brunswick",
       "_away_matched": "Bryant",
       "_home_matched": "Rutgers",
-      "_away_score": 31,
+      "_away_score": 33,
       "_home_score": 35,
       "_is_final": false,
-      "_status_detail": "Halftime",
+      "_status_detail": "End of 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -189,9 +189,9 @@
       "_away_matched": "Georgetown",
       "_home_matched": "Clemson",
       "_away_score": 51,
-      "_home_score": 39,
+      "_home_score": 42,
       "_is_final": false,
-      "_status_detail": "17:06 - 2nd Half",
+      "_status_detail": "16:58 - 2nd Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -223,7 +223,7 @@
       "_away_score": 23,
       "_home_score": 29,
       "_is_final": false,
-      "_status_detail": "4:59 - 1st Half",
+      "_status_detail": "4:47 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -253,9 +253,9 @@
       "_away_matched": "Merrimack",
       "_home_matched": "Florida",
       "_away_score": 7,
-      "_home_score": 9,
+      "_home_score": 12,
       "_is_final": false,
-      "_status_detail": "16:20 - 1st Half",
+      "_status_detail": "16:05 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -287,7 +287,7 @@
       "_away_score": 10,
       "_home_score": 8,
       "_is_final": false,
-      "_status_detail": "15:56 - 1st Half",
+      "_status_detail": "15:44 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -381,7 +381,7 @@
       "_away_matched": "Prairie View",
       "_home_matched": "Vanderbilt",
       "_away_score": 6,
-      "_home_score": 11,
+      "_home_score": 13,
       "_is_final": false,
       "_status_detail": "15:17 - 1st Half",
       "_score_display": "",
@@ -479,7 +479,7 @@
       "_away_score": 3,
       "_home_score": 7,
       "_is_final": false,
-      "_status_detail": "16:43 - 1st Half",
+      "_status_detail": "16:22 - 1st Half",
       "_score_display": "",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
@@ -511,7 +511,7 @@
       "_away_score": 3,
       "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "17:24 - 1st Half",
+      "_status_detail": "17:22 - 1st Half",
       "_score_display": "",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
@@ -607,7 +607,7 @@
       "_away_score": 4,
       "_home_score": 8,
       "_is_final": false,
-      "_status_detail": "17:22 - 1st Half",
+      "_status_detail": "16:52 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -735,7 +735,7 @@
       "_away_score": 7,
       "_home_score": 3,
       "_is_final": false,
-      "_status_detail": "16:50 - 1st Half",
+      "_status_detail": "16:31 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -765,9 +765,9 @@
       "_away_matched": "Yale",
       "_home_matched": "Northeastern",
       "_away_score": 2,
-      "_home_score": 7,
+      "_home_score": 10,
       "_is_final": false,
-      "_status_detail": "18:01 - 1st Half",
+      "_status_detail": "18:02 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -799,7 +799,7 @@
       "_away_score": 9,
       "_home_score": 11,
       "_is_final": false,
-      "_status_detail": "15:48 - 1st Half",
+      "_status_detail": "15:22 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -831,7 +831,7 @@
       "_away_score": 2,
       "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "18:42 - 1st Half",
+      "_status_detail": "18:20 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -863,7 +863,7 @@
       "_away_score": 10,
       "_home_score": 5,
       "_is_final": false,
-      "_status_detail": "16:45 - 1st Half",
+      "_status_detail": "16:33 - 1st Half",
       "_score_display": "",
       "_ats_result": "PENDING",
       "_ats_margin": null
@@ -892,7 +892,7 @@
       "_home_canonical": "Fordham University",
       "_away_matched": "LIU",
       "_home_matched": "Fordham",
-      "_away_score": 2,
+      "_away_score": 3,
       "_home_score": 2,
       "_is_final": false,
       "_status_detail": "17:25 - 1st Half",
