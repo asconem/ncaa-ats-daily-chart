@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date as date_cls, datetime, timedelta
 from zoneinfo import ZoneInfo
 from typing import Optional
 from fastapi import FastAPI, Request, HTTPException, Query
@@ -53,6 +53,17 @@ def needs_pregame_ats(date, archived, fresh_rows):
     return any(not already_archived(row) for row in fresh_rows)
 
 
+def finalize_previous_day(today_str: str) -> None:
+    yesterday = (date_cls.fromisoformat(today_str) - timedelta(days=1)).isoformat()
+    archived_yesterday = archive_store.load_day(yesterday)
+    if not archived_yesterday or not any(not r.get("_is_final") for r in archived_yesterday["rows"]):
+        return
+    yesterday_games = fetch_espn_games(yesterday)
+    yesterday_rows = build_daily_chart_rows(yesterday_games, {})
+    archive_store.merge_and_save_day(
+        yesterday, yesterday_rows, scores_only=True, archived=archived_yesterday)
+
+
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request, date: Optional[str] = None):
     if not date:
@@ -71,8 +82,11 @@ async def get_chart_data(date: Optional[str] = Query(default=None, description="
 
 @app.post("/api/sync-scores")
 async def sync_scores(date: Optional[str] = Query(default=None)):
+    is_default_date = date is None
     date = selected_date(date)
     try:
+        if is_default_date:
+            finalize_previous_day(date)
         archived = archive_store.load_day(date)
         games = fetch_espn_games(date)
         # Building with empty ATS data still resolves identities and excludes non-D1 games.

@@ -99,10 +99,13 @@ vercel deploy --prod --yes
 - `src/archive.py` owns `ArchiveStore`, atomic JSON persistence, daily summaries,
   and cumulative analysis. The shared `archive_store` is initialized in `app.py`.
 - `GET /api/chart` and both exports fetch ESPN + TeamRankings, merge archived rows,
-  and save automatically. `POST /api/sync-scores` fetches ESPN exactly once and
+  and save automatically. `POST /api/sync-scores` fetches ESPN for the target date and
   fetches TeamRankings only when the date has no archive, or a current/future
   archived slate has an unlined non-final row or a new D1 scoreboard game.
-  Otherwise it uses `scores_only=True` and skips TeamRankings. New-game detection
+  Otherwise it uses `scores_only=True` and skips TeamRankings. When `date` is omitted
+  (such as the 11:30 AM ET Vercel scheduled run), `POST /api/sync-scores` also checks
+  yesterday (`today - 1 day`) and runs a `scores_only=True` ESPN merge if yesterday's
+  archive exists and still has any non-final rows. New-game detection
   uses the same event-ID/name-fallback rules as archive merging and excludes non-D1 games. `GET /api/archive` reads
   local history and returns `{dates, analysis}` without network calls.
 - Resolve omitted API dates in `America/New_York`; validate YYYY-MM-DD before

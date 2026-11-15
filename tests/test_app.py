@@ -350,6 +350,68 @@ class ArchiveEndpointTests(unittest.TestCase):
             status, payload = asyncio.run(request_json("/api/chart"))
         self.assertEqual(payload["date"], "2026-11-13")
 
+    def test_default_sync_scores_finalizes_pending_previous_day_then_skips_when_final(self):
+        from src.processor import build_daily_chart_rows
+        from src.archive import SNAPSHOT_FIELDS
+        yesterday = "2026-11-14"
+        today = "2026-11-15"
+        yesterday_pregame = build_daily_chart_rows(
+            [{**SAMPLE_GAMES[0], "event_id": "late-night", "is_final": False}],
+            SAMPLE_ATS,
+        )
+        app.archive_store.save_day(yesterday, yesterday_pregame)
+
+        yesterday_completed = [
+            {
+                **SAMPLE_GAMES[0],
+                "event_id": "late-night",
+                "away_spread": None,
+                "home_spread": None,
+                "raw_odds_details": "",
+                "is_final": True,
+                "away_score": 78,
+                "home_score": 70,
+                "status_detail": "Final",
+            }
+        ]
+        today_games = [{**SAMPLE_GAMES[0], "event_id": "today-game", "is_final": False}]
+
+        def fake_espn(requested_date):
+            if requested_date == yesterday:
+                return yesterday_completed
+            if requested_date == today:
+                return today_games
+            raise AssertionError(f"Unexpected date: {requested_date}")
+
+        with patch("app.today_eastern", return_value=today), \
+             patch("src.archive.today_eastern", return_value=today), \
+             patch("app.fetch_espn_games", side_effect=fake_espn) as espn, \
+             patch("app.fetch_teamrankings_ats", return_value=SAMPLE_ATS) as tr:
+            status, payload = asyncio.run(request_json("/api/sync-scores", "POST"))
+
+        self.assertEqual(status, 200)
+        self.assertEqual(payload["date"], today)
+        self.assertEqual([call.args[0] for call in espn.call_args_list], [yesterday, today])
+        tr.assert_called_once_with()
+
+        updated_yesterday = app.archive_store.load_day(yesterday)
+        self.assertEqual(updated_yesterday["summary"]["wins"], 1)
+        self.assertEqual(updated_yesterday["summary"]["pending"], 0)
+        self.assertEqual(updated_yesterday["rows"][0]["_score_display"], "78-70")
+        for key in SNAPSHOT_FIELDS:
+            self.assertEqual(updated_yesterday["rows"][0][key], yesterday_pregame[0][key])
+
+        # Once yesterday has no non-final rows, a subsequent default sync only fetches today.
+        with patch("app.today_eastern", return_value=today), \
+             patch("src.archive.today_eastern", return_value=today), \
+             patch("app.fetch_espn_games", return_value=today_games) as espn_second, \
+             patch("app.fetch_teamrankings_ats") as tr_second:
+            status_second, _ = asyncio.run(request_json("/api/sync-scores", "POST"))
+
+        self.assertEqual(status_second, 200)
+        espn_second.assert_called_once_with(today)
+        tr_second.assert_not_called()
+
     def test_invalid_dates_fail_before_network_and_sync_errors_preserve_archive(self):
         for route, method in (("/api/chart", "GET"), ("/api/sync-scores", "POST"), ("/api/export/excel", "GET"), ("/api/export/pdf", "GET")):
             with patch("app.fetch_espn_games") as espn:

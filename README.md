@@ -183,7 +183,7 @@ Invalid API dates return 422 before any upstream call.
 | Method | Endpoint | Behavior |
 | --- | --- | --- |
 | GET | `/api/chart?date=YYYY-MM-DD` | One ESPN scoreboard fetch plus TeamRankings; merge/save snapshot. |
-| POST | `/api/sync-scores?date=YYYY-MM-DD` | One ESPN scoreboard fetch. Fetch TeamRankings only for a missing archive, or a current/future slate with an unlined non-final archived row or a new D1 game; otherwise merge scores only. |
+| POST | `/api/sync-scores?date=YYYY-MM-DD` | One ESPN scoreboard fetch for the target date (plus a `scores_only=True` sweep of yesterday when `date` is omitted and yesterday's archive still has non-final rows). Fetch TeamRankings only for a missing archive, or a current/future slate with an unlined non-final archived row or a new D1 game; otherwise merge scores only. |
 | GET | `/api/archive` | Read local archives only; return `dates` daily summaries and cumulative `analysis`. |
 | GET | `/api/export/excel?date=YYYY-MM-DD` | Fetch/merge/save and export preserved chart with grading colors. |
 | GET | `/api/export/pdf?date=YYYY-MM-DD` | Same snapshot preservation and coloring as Excel. |
