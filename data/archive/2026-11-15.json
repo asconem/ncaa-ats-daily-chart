@@ -1,7 +1,7 @@
 {
   "date": "2026-11-15",
   "created_at": "2026-11-15T16:30:34.475075+00:00",
-  "updated_at": "2026-11-15T22:20:47.643306+00:00",
+  "updated_at": "2026-11-15T22:21:39.514571+00:00",
   "metadata": {},
   "rows": [
     {
@@ -668,13 +668,13 @@
       "_home_canonical": "University of Iowa",
       "_away_matched": "Creighton",
       "_home_matched": "Iowa",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 70,
+      "_home_score": 69,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "70-69",
+      "_ats_result": "LOSS",
+      "_ats_margin": -5.5
     },
     {
       "Away": "Air Force",
@@ -1159,12 +1159,12 @@
   ],
   "summary": {
     "total_games": 36,
-    "graded_games": 19,
+    "graded_games": 20,
     "wins": 11,
-    "losses": 8,
+    "losses": 9,
     "pushes": 0,
-    "pending": 16,
+    "pending": 15,
     "no_line": 1,
-    "win_pct": 57.9
+    "win_pct": 55.0
   }
 }
