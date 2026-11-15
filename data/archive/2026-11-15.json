@@ -1,7 +1,7 @@
 {
   "date": "2026-11-15",
   "created_at": "2026-11-15T16:30:34.475075+00:00",
-  "updated_at": "2026-11-15T22:05:16.851961+00:00",
+  "updated_at": "2026-11-15T22:17:14.784069+00:00",
   "metadata": {},
   "rows": [
     {
@@ -604,13 +604,13 @@
       "_home_canonical": "Alabama A&M University",
       "_away_matched": "Cleveland St",
       "_home_matched": "Alabama A&M",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 74,
+      "_home_score": 73,
+      "_is_final": true,
+      "_status_detail": "Final/OT",
+      "_score_display": "74-73",
+      "_ats_result": "WIN",
+      "_ats_margin": 3.5
     },
     {
       "Away": "High Point",
@@ -636,13 +636,13 @@
       "_home_canonical": "Saint Louis University",
       "_away_matched": "High Point",
       "_home_matched": "Saint Louis",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 68,
+      "_home_score": 58,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "68-58",
+      "_ats_result": "LOSS",
+      "_ats_margin": -17.5
     },
     {
       "Away": "Creighton",
@@ -1159,12 +1159,12 @@
   ],
   "summary": {
     "total_games": 36,
-    "graded_games": 18,
-    "wins": 10,
-    "losses": 8,
+    "graded_games": 20,
+    "wins": 11,
+    "losses": 9,
     "pushes": 0,
-    "pending": 17,
+    "pending": 15,
     "no_line": 1,
-    "win_pct": 55.6
+    "win_pct": 55.0
   }
 }
