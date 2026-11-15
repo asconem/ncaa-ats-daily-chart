@@ -127,7 +127,7 @@ def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
         odds_info = parse_spread_from_odds(comp.get("odds", []), away_abbrev, home_abbrev)
         status_type = (comp.get("status") or {}).get("type") or {}
         state = status_type.get("state", "")
-        is_final = bool(status_type.get("completed") or state == "post")
+        is_final = bool(status_type.get("completed"))
 
         def score(competitor):
             value = competitor.get("score")

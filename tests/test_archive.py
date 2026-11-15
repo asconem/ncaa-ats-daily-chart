@@ -209,6 +209,86 @@ class ArchiveTests(unittest.TestCase):
         self.store._memory_cache[f"{self.date}.json"] = dirty
         self.assertEqual(self.store.load_day(self.date, _skip_github=True)["summary"]["total_games"], 1)
 
+    def test_interrupted_finals_repaired_on_load_save_merge_and_analysis(self):
+        control = sample(event_id="completed", away_score=80, home_score=75,
+                         is_final=True, status_detail="Final/OT")
+        path = Path(self.temp.name) / f"{self.date}.json"
+        for detail in ("Postponed", "CANCELED", "Cancelled", "Suspended", "Delayed"):
+            for spread in (-13.5, None):
+                broken = {**sample(event_id="401926073"), "Away": "Pepperdine", "Home": "Oregon",
+                          "Market": "ORE -13.5" if spread is not None else "N/A",
+                          "_market_side": "home", "_market_spread": spread,
+                          "_is_final": True, "_status_detail": detail,
+                          "_away_score": 0, "_home_score": 0, "_score_display": "0-0",
+                          "_ats_result": "LOSS" if spread is not None else "NO_LINE",
+                          "_ats_margin": spread}
+                repaired = {**broken, "_is_final": False, "_status_detail": "",
+                            "_away_score": None, "_home_score": None, "_score_display": "",
+                            "_ats_result": "PENDING" if spread is not None else "NO_LINE",
+                            "_ats_margin": None}
+                expected = [repaired, control]
+                dirty = {"date": self.date, "created_at": "2020-01-02T00:00:00Z",
+                         "rows": [broken, control], "summary": compute_day_summary([broken, control]),
+                         "metadata": {"source": "legacy"}}
+                for operation in ("load", "save", "merge_raw", "merge_loaded"):
+                    with self.subTest(detail=detail, spread=spread, operation=operation):
+                        path.write_text(json.dumps(dirty))
+                        if operation == "load":
+                            result = self.store.load_day(self.date)
+                        elif operation == "save":
+                            # Loading first must not hide a dirty file with unchanged NO_LINE counts.
+                            result = self.store.save_day(self.date, self.store.load_day(self.date)["rows"])
+                        else:
+                            archived = self.store.load_day(self.date) if operation == "merge_loaded" else None
+                            merged = self.store.merge_and_save_day(self.date, [], archived=archived)
+                            self.assertEqual(merged, expected)
+                            result = self.store.load_day(self.date)
+                        self.assertEqual(result["rows"], expected)
+                        self.assertEqual(result["summary"], compute_day_summary(expected))
+                        self.assertEqual(result["metadata"], dirty["metadata"])
+                        self.assertEqual(result["created_at"], dirty["created_at"])
+                        analysis = self.store.compute_archive_analysis()
+                        self.assertEqual((analysis["total_graded"], analysis["wins"], analysis["losses"]), (1, 1, 0))
+                        self.assertEqual(analysis["history"][0], {"date": self.date, **compute_day_summary(expected)})
+                        for group in ("avg_conf", "market_role", "ats_direction"):
+                            self.assertEqual(sum(b["graded_games"] for b in analysis[group].values()), 1)
+                        if operation != "load":
+                            persisted = json.loads(path.read_text())
+                            self.assertEqual(persisted["rows"], expected)
+                            self.assertEqual(persisted["summary"], compute_day_summary(expected))
+                            with patch.object(self.store, "_write") as write:
+                                self.assertEqual(self.store.save_day(self.date, expected), persisted)
+                                write.assert_not_called()
+
+    def test_interrupted_final_cleanup_applies_to_all_archive_sources(self):
+        broken = {**sample(is_final=True, away_score=0, home_score=0, status_detail="Postponed"),
+                  "_market_side": "home", "_market_spread": -13.5,
+                  "_ats_result": "LOSS", "_ats_margin": -13.5}
+        repaired = {**broken, "_is_final": False, "_away_score": None, "_home_score": None,
+                    "_status_detail": "", "_score_display": "", "_ats_result": "PENDING", "_ats_margin": None}
+        dirty = {"rows": [broken], "summary": compute_day_summary([broken])}
+        filename = f"{self.date}.json"
+        for source in ("local", "fallback", "memory", "github"):
+            with self.subTest(source=source), tempfile.TemporaryDirectory() as directory:
+                store = ArchiveStore(Path(directory) / "local", Path(directory) / "fallback")
+                if source == "local":
+                    store._write(store.directory, filename, dirty)
+                elif source == "fallback":
+                    store._write(store.fallback_directory, filename, dirty)
+                elif source == "memory":
+                    store._memory_cache[filename] = dirty
+                else:
+                    store.github_token = "test-token"
+                response = Mock(status_code=200)
+                response.json.return_value = {"sha": "remote-sha", "content":
+                    base64.b64encode(json.dumps(dirty).encode()).decode()}
+                with patch("src.archive.requests.get", return_value=response):
+                    loaded = store.load_day(self.date)
+                self.assertEqual(loaded["rows"], [repaired])
+                self.assertEqual(loaded["summary"], compute_day_summary([repaired]))
+                self.assertTrue(broken["_is_final"])
+
+
     def test_summary_and_analysis_boundaries_exclude_pending_and_push_denominator(self):
         rows = []
         for conf, spread, ats, result in [(0, -3, 1, "WIN"), (14.9, 3, 0, "LOSS"),

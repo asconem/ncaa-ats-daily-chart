@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from src.processor import update_row_scores
+from src.processor import grade_market_pick, update_row_scores
 
 DEFAULT_DIRECTORY = Path(__file__).resolve().parent.parent / "data" / "archive"
 FALLBACK_DIRECTORY = Path("/tmp/ncaa-ats-daily-chart/archive")
@@ -34,6 +34,11 @@ def _git_blob_sha(raw_bytes: bytes) -> str:
 
 def _normalize_row_for_archive(row):
     normalized = dict(row)
+    if normalized.get("_is_final") and re.search(
+            r"postpon|cancel|suspend|delay", str(normalized.get("_status_detail") or ""), re.IGNORECASE):
+        normalized["_is_final"] = False
+        normalized.update(grade_market_pick(normalized.get("_market_side", "home"),
+                                            normalized.get("_market_spread"), None, None, False))
     if not normalized.get("_is_final"):
         normalized["_away_score"] = None
         normalized["_home_score"] = None
@@ -190,7 +195,7 @@ class ArchiveStore:
         payload = self._load_day(date_str, _skip_github=_skip_github)
         if payload is None:
             return None
-        rows = [row for row in payload["rows"] if _is_d1_row(row)]
+        rows = [_normalize_row_for_archive(row) for row in payload["rows"] if _is_d1_row(row)]
         rows.sort(key=_time_sort_key)
         return {**payload, "rows": rows, "summary": compute_day_summary(rows)}
 
@@ -238,10 +243,12 @@ class ArchiveStore:
             has_legacy_rows = stored and any(not _is_d1_row(r) for r in stored.get("rows", []))
             # load_day may have sorted the caller's copy of an older archive.
             needs_sort = stored and stored["rows"] != sorted(stored["rows"], key=_time_sort_key)
+            stored_d1_rows = [r for r in stored.get("rows", []) if _is_d1_row(r)] if stored else []
+            needs_norm = stored_d1_rows != [_normalize_row_for_archive(r) for r in stored_d1_rows]
             old_rows = [_normalize_row_for_archive(r) for r in old.get("rows", [])] if old else []
             summary = compute_day_summary(normalized_rows)
             resolved_meta = old.get("metadata", {}) if metadata is None else metadata
-            if old and not has_legacy_rows and not needs_sort and old_rows == normalized_rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
+            if old and not has_legacy_rows and not needs_sort and not needs_norm and old_rows == normalized_rows and old.get("summary") == summary and old.get("metadata", {}) == resolved_meta:
                 return old
             now = datetime.now(timezone.utc).isoformat()
             payload = {"date": date_str, "created_at": old.get("created_at", now),

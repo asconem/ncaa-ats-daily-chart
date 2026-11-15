@@ -149,7 +149,9 @@ class ScoreParsingTests(unittest.TestCase):
         for state, completed, raw_away, raw_home, expected in [
             ("pre", False, "0", None, (None, None, False)),
             ("in", False, "0", "12", (0, 12, False)),
-            ("post", False, "71", "86", (71, 86, True)),
+            ("post", False, "0", "0", (None, None, False)),
+            ("post", False, "71", "86", (None, None, False)),
+            ("post", True, "71", "86", (71, 86, True)),
             ("in", True, 71, 86, (71, 86, True)),
             ("post", True, "bad", "86.5", (None, None, True)),
         ]:

@@ -175,6 +175,30 @@ underdog / pick'em, and positive versus negative/zero ATS +/-. These are descrip
 records of captured picks, not proof of profitability; no odds prices or ROI are
 calculated. Missing numeric metadata is excluded from the corresponding bucket.
 
+### Postponed/canceled score repair — November 15, 2026
+
+Tested in the local working tree against `4f738c4`, after `git pull --ff-only`.
+The scraper treated ESPN's `state="post"` as final even when `completed=false`.
+New regression tests reproduced that defect and the failure to clean persisted
+interrupted games before the repair. Finality now requires `completed`; live
+score parsing remains intact. Archive reads, merges, and saves repair falsely
+finalized postponed, canceled, suspended, and delayed rows, recompute grading,
+and clear their scores. Dirty files are rewritten even when NO_LINE counts stay
+unchanged; minimal synthetic grades and valid completed games remain intact.
+
+The November 14 snapshot's three postponed rows are now non-final with no scores;
+its 24–33 record and three NO_LINE rows are unchanged. Pepperdine at Oregon
+(`401926073`) on November 15 is PENDING with its saved ORE -13.5 pick preserved.
+That snapshot now has 17 graded games, 10 wins, 7 losses, 18 pending, and 1 NO_LINE
+(58.8%). All unaffected rows, saved pick fields, and metadata were verified unchanged.
+
+Validation passed: `.venv/bin/python -m unittest discover -s tests -v` (74 tests)
+and `.venv/bin/python scripts/verify_team_mappers.py` (365 teams, consistent files).
+Regression coverage includes local, fallback, memory, and mocked GitHub reads,
+save/merge persistence, archive analysis, and unchanged-save suppression. These
+changes are uncommitted and not deployed; live ESPN and browser behavior were not
+tested. Existing dependency/parser warnings did not prevent verification.
+
 ### API
 
 All date parameters use `YYYY-MM-DD` and default to today in `America/New_York`.

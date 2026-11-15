@@ -110,8 +110,12 @@ vercel deploy --prod --yes
   local history and returns `{dates, analysis}` without network calls.
 - Resolve omitted API dates in `America/New_York`; validate YYYY-MM-DD before
   fetching or constructing file paths.
-- Parse competition status (`name`, `state`, `detail`, `completed`); scores are
-  integers only during live/final play. Scheduled zero placeholders are not scores.
+- Parse competition status (`name`, `state`, `detail`, `completed`); `is_final`
+  requires `completed=true` (never `state="post"` alone, which ESPN also uses for
+  postponed/canceled games), and scores are integers only during live (`state="in"`)
+  or final (`is_final`) play. Scheduled/postponed zero placeholders are not scores.
+  Archive load/merge/save normalizes and repairs any falsely finalized interrupted
+  rows (`postponed`, `canceled`, `cancelled`, `suspended`, `delayed`).
 - `processor.grade_market_pick` is pure: no spread → NO_LINE; incomplete game or
   missing score → PENDING; otherwise picked minus opposing score plus picked
   spread, rounded to one decimal, determines WIN (>0), PUSH (=0), LOSS (<0).

@@ -1,7 +1,7 @@
 {
   "date": "2026-11-15",
   "created_at": "2026-11-15T16:30:34.475075+00:00",
-  "updated_at": "2026-11-15T22:17:14.784069+00:00",
+  "updated_at": "2026-11-15T22:20:47.643306+00:00",
   "metadata": {},
   "rows": [
     {
@@ -924,13 +924,13 @@
       "_home_canonical": "University of Oregon",
       "_away_matched": "Pepperdine",
       "_home_matched": "Oregon",
-      "_away_score": 0,
-      "_home_score": 0,
-      "_is_final": true,
-      "_status_detail": "Postponed",
-      "_score_display": "0-0",
-      "_ats_result": "LOSS",
-      "_ats_margin": -13.5
+      "_away_score": null,
+      "_home_score": null,
+      "_is_final": false,
+      "_status_detail": "",
+      "_score_display": "",
+      "_ats_result": "PENDING",
+      "_ats_margin": null
     },
     {
       "Away": "Canisius",
@@ -1159,12 +1159,12 @@
   ],
   "summary": {
     "total_games": 36,
-    "graded_games": 20,
+    "graded_games": 19,
     "wins": 11,
-    "losses": 9,
+    "losses": 8,
     "pushes": 0,
-    "pending": 15,
+    "pending": 16,
     "no_line": 1,
-    "win_pct": 55.0
+    "win_pct": 57.9
   }
 }
