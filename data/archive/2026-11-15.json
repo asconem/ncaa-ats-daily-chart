@@ -1,7 +1,7 @@
 {
   "date": "2026-11-15",
   "created_at": "2026-11-15T16:30:34.475075+00:00",
-  "updated_at": "2026-11-16T03:13:50.016991+00:00",
+  "updated_at": "2026-11-16T05:23:24.592912+00:00",
   "metadata": {},
   "rows": [
     {
@@ -1148,23 +1148,23 @@
       "_home_canonical": "San José State University",
       "_away_matched": "Alabama St",
       "_home_matched": "San Jose St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 68,
+      "_home_score": 80,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "68-80",
+      "_ats_result": "WIN",
+      "_ats_margin": 1.5
     }
   ],
   "summary": {
     "total_games": 36,
-    "graded_games": 33,
-    "wins": 16,
+    "graded_games": 34,
+    "wins": 17,
     "losses": 17,
     "pushes": 0,
-    "pending": 2,
+    "pending": 1,
     "no_line": 1,
-    "win_pct": 48.5
+    "win_pct": 50.0
   }
 }
