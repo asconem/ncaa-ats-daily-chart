@@ -37,7 +37,7 @@ def fetch_teamrankings_ats() -> Dict[str, Dict[str, Any]]:
 
 def parse_teamrankings_ats(html: str) -> Dict[str, Dict[str, Any]]:
     """Parse the live ATS table, retaining exact source names and link slugs."""
-    soup = BeautifulSoup(html, "lxml")
+    soup = BeautifulSoup(html, "html.parser")
     table = soup.find("table", class_="tr-table") or soup.find("table")
     if not table:
         raise RuntimeError("Could not locate the ATS trends table on TeamRankings.")

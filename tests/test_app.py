@@ -436,7 +436,8 @@ class ArchiveEndpointTests(unittest.TestCase):
 
     def test_vercel_schedule_config_targets_daily_1130_et_sync_scores(self):
         from pathlib import Path
-        config_path = Path(__file__).resolve().parent.parent / "vercel.json"
+        root = Path(__file__).resolve().parent.parent
+        config_path = root / "vercel.json"
         self.assertTrue(config_path.exists())
         config = json.loads(config_path.read_text(encoding="utf-8"))
         schedule = config.get("schedules", {}).get("daily-pregame-sync", {})
@@ -444,6 +445,13 @@ class ArchiveEndpointTests(unittest.TestCase):
         self.assertEqual(schedule.get("timezone"), "America/New_York")
         self.assertEqual(schedule.get("path"), "/api/sync-scores")
         self.assertEqual(schedule.get("requestMethod"), "POST")
+        ignore_cmd = config.get("ignoreCommand", "")
+        self.assertIn("chore\\(archive\\):", ignore_cmd)
+        self.assertIn("[skip ci\\]", ignore_cmd)
+        self.assertIn("app.py", config.get("functions", {}))
+        reqs = (root / "requirements.txt").read_text(encoding="utf-8").lower()
+        for unused in ("pandas", "numpy", "lxml", "python-multipart"):
+            self.assertNotIn(unused, reqs)
 
 
 if __name__ == "__main__":

@@ -321,7 +321,10 @@ class ArchiveStore:
                     remote_dates.add(name[:-5])
                     sha = entry.get("sha")
                     local_bytes = self._local_raw_bytes(name)
-                    if local_bytes is not None and sha and _git_blob_sha(local_bytes) == sha:
+                    if sha and (
+                        (name in self._memory_cache and self._github_shas.get(name) == sha)
+                        or (local_bytes is not None and _git_blob_sha(local_bytes) == sha)
+                    ):
                         self._github_shas[name] = sha
                     else:
                         self._fetch_github_day(name)

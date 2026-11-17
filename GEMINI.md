@@ -90,9 +90,15 @@ source .venv/bin/activate
 # Rebuild mapping artifacts after updating config/team_identities.json
 .venv/bin/python scripts/build_team_mappers.py
 
-# Deploy to Vercel production
-vercel deploy --prod --yes
+# Deploy to Vercel production (Git push to main auto-deploys; do NOT also run `vercel deploy --prod` on the same commit)
+git push origin main
 ```
+
+## Vercel Functions Storage & Deployment Efficiency Rules
+- **No Bloated/Unused Packages in `requirements.txt`**: Never add heavy unused packages like `pandas`, `numpy`, `lxml`, or `python-multipart` to `requirements.txt`. `src/teamrankings_scraper.py` uses Python's built-in `"html.parser"` with `BeautifulSoup`.
+- **Ignored Build Step (`ignoreCommand`)**: `vercel.json` (and the Vercel project `commandForIgnoringBuildStep` setting) skips builds whenever a commit message contains `[skip ci]`, `[vercel skip]`, or starts with `chore(archive):`, or when none of the runtime files (`app.py`, `requirements.txt`, `vercel.json`, `src/`, `templates/`, `config/d1_teams.json`) changed. Automated `ArchiveStore` GitHub commits (`data/archive/YYYY-MM-DD.json`) must never trigger new Vercel Function deployments.
+- **Lean Function Bundle**: `.vercelignore` and `vercel.json` `functions["app.py"]["excludeFiles"]` exclude `tests/`, `scripts/`, `output/`, and `*.md` from the serverless bundle.
+- **Avoid Duplicate Deployments**: Pushing to `main` triggers Vercel's GitHub integration automatically; do not run `vercel deploy --prod` immediately after `git push origin main` unless specifically needed.
 
 ## Score Sync & Archive Contract
 
