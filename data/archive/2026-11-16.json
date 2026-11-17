@@ -1,7 +1,7 @@
 {
   "date": "2026-11-16",
   "created_at": "2026-11-16T05:23:14.555760+00:00",
-  "updated_at": "2026-11-16T21:45:27.511092+00:00",
+  "updated_at": "2026-11-17T01:41:33.353396+00:00",
   "metadata": {},
   "rows": [
     {
@@ -60,13 +60,13 @@
       "_home_canonical": "University of Maryland, Baltimore County",
       "_away_matched": "Iona",
       "_home_matched": "UMBC",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 67,
+      "_home_score": 75,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "67-75",
+      "_ats_result": "LOSS",
+      "_ats_margin": -11.5
     },
     {
       "Away": "Alcorn State",
@@ -92,13 +92,13 @@
       "_home_canonical": "University of Maryland, College Park",
       "_away_matched": "Alcorn St",
       "_home_matched": "Maryland",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 57,
+      "_home_score": 117,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "57-117",
+      "_ats_result": "WIN",
+      "_ats_margin": 25.5
     },
     {
       "Away": "Prairie View A&M",
@@ -124,13 +124,13 @@
       "_home_canonical": "Ohio State University",
       "_away_matched": "Prairie View",
       "_home_matched": "Ohio St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 59,
+      "_home_score": 86,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "59-86",
+      "_ats_result": "WIN",
+      "_ats_margin": 6.5
     },
     {
       "Away": "Grambling",
@@ -711,12 +711,12 @@
   ],
   "summary": {
     "total_games": 22,
-    "graded_games": 1,
-    "wins": 1,
-    "losses": 0,
+    "graded_games": 4,
+    "wins": 3,
+    "losses": 1,
     "pushes": 0,
-    "pending": 21,
+    "pending": 18,
     "no_line": 0,
-    "win_pct": 100.0
+    "win_pct": 75.0
   }
 }
