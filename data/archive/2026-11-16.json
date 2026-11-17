@@ -1,7 +1,7 @@
 {
   "date": "2026-11-16",
   "created_at": "2026-11-16T05:23:14.555760+00:00",
-  "updated_at": "2026-11-17T01:41:33.353396+00:00",
+  "updated_at": "2026-11-17T02:15:44.677311+00:00",
   "metadata": {},
   "rows": [
     {
@@ -156,13 +156,13 @@
       "_home_canonical": "University of Kentucky",
       "_away_matched": "Grambling",
       "_home_matched": "Kentucky",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 59,
+      "_home_score": 88,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "59-88",
+      "_ats_result": "WIN",
+      "_ats_margin": 1.5
     },
     {
       "Away": "Eastern Kentucky",
@@ -188,13 +188,13 @@
       "_home_canonical": "Kent State University",
       "_away_matched": "E Kentucky",
       "_home_matched": "Kent St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 65,
+      "_home_score": 49,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "65-49",
+      "_ats_result": "WIN",
+      "_ats_margin": 26.5
     },
     {
       "Away": "Western Kentucky",
@@ -252,13 +252,13 @@
       "_home_canonical": "Long Island University",
       "_away_matched": "St Thomas",
       "_home_matched": "LIU",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 79,
+      "_home_score": 70,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "79-70",
+      "_ats_result": "WIN",
+      "_ats_margin": 6.5
     },
     {
       "Away": "The Citadel",
@@ -284,13 +284,13 @@
       "_home_canonical": "Clemson University",
       "_away_matched": "The Citadel",
       "_home_matched": "Clemson",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 51,
+      "_home_score": 87,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "51-87",
+      "_ats_result": "LOSS",
+      "_ats_margin": -12.5
     },
     {
       "Away": "Richmond",
@@ -316,13 +316,13 @@
       "_home_canonical": "Virginia Polytechnic Institute and State University",
       "_away_matched": "Richmond",
       "_home_matched": "Virginia Tech",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 68,
+      "_home_score": 85,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "68-85",
+      "_ats_result": "WIN",
+      "_ats_margin": 4.5
     },
     {
       "Away": "Jacksonville",
@@ -348,13 +348,13 @@
       "_home_canonical": "University of Georgia",
       "_away_matched": "Jacksonville",
       "_home_matched": "Georgia",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 62,
+      "_home_score": 107,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "62-107",
+      "_ats_result": "LOSS",
+      "_ats_margin": -21.5
     },
     {
       "Away": "Tarleton State",
@@ -711,12 +711,12 @@
   ],
   "summary": {
     "total_games": 22,
-    "graded_games": 4,
-    "wins": 3,
-    "losses": 1,
+    "graded_games": 10,
+    "wins": 7,
+    "losses": 3,
     "pushes": 0,
-    "pending": 18,
+    "pending": 12,
     "no_line": 0,
-    "win_pct": 75.0
+    "win_pct": 70.0
   }
 }
