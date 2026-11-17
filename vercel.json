@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "ignoreCommand": "git log -1 --pretty=%B | grep -qE '(\\[skip ci\\]|\\[vercel skip\\]|^chore\\(archive\\):)' && exit 0 || git diff HEAD^ HEAD --quiet -- app.py requirements.txt vercel.json src/ templates/ config/d1_teams.json",
+  "ignoreCommand": "printf '%s' \"$VERCEL_GIT_COMMIT_MESSAGE\" | grep -qE '(\\[skip ci\\]|\\[vercel skip\\]|^chore\\(archive\\):)' && exit 0 || git diff HEAD^ HEAD --quiet -- app.py requirements.txt vercel.json src/ templates/ config/d1_teams.json",
   "functions": {
     "app.py": {
       "excludeFiles": "{tests/**,scripts/**,output/**,*.md}"
