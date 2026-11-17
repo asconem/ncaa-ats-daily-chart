@@ -53,9 +53,21 @@ def grade_market_pick(market_side: str, market_spread: Optional[float],
 
 def update_row_scores(row: Dict[str, Any], game: Dict[str, Any]) -> None:
     """Apply one scoreboard observation and grade the row's selected market."""
-    row.update({"_away_score": game.get("away_score"), "_home_score": game.get("home_score"),
-                "_is_final": bool(game.get("is_final")),
+    is_final = bool(game.get("is_final"))
+    away_score = game.get("away_score")
+    home_score = game.get("home_score")
+    in_progress = not is_final and (
+        game.get("status_state") == "in"
+        or bool(game.get("in_progress"))
+        or (away_score is not None and home_score is not None)
+    )
+    row.update({"_away_score": away_score, "_home_score": home_score,
+                "_is_final": is_final,
                 "_status_detail": game.get("status_detail") or ""})
+    if in_progress:
+        row["_in_progress"] = True
+    else:
+        row.pop("_in_progress", None)
     row["_score_display"] = (
         f'{row["_away_score"]}-{row["_home_score"]}'
         if row["_is_final"] and row["_away_score"] is not None and row["_home_score"] is not None else ""

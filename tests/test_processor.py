@@ -64,6 +64,26 @@ class GradingTests(unittest.TestCase):
         for away, home in ((None, 70), (70, None), (None, None)):
             self.assertEqual(grade_market_pick("home", 0, away, home, True)["_ats_result"], "PENDING")
 
+    def test_in_progress_flag_set_only_for_non_final_live_games(self):
+        from tests.test_team_mapper import game, stats
+        ats = {"UConn": stats("UConn", 60, 2), "Duke": stats("Duke", 40, -1)}
+        pregame_row = build_daily_chart_rows([game(status_state="pre", is_final=False)], ats)[0]
+        self.assertNotIn("_in_progress", pregame_row)
+
+        live_row = build_daily_chart_rows(
+            [game(status_state="in", is_final=False, away_score=31, home_score=28, status_detail="4:12 - 1st Half")],
+            ats,
+        )[0]
+        self.assertTrue(live_row.get("_in_progress"))
+        self.assertEqual(live_row["_ats_result"], "PENDING")
+
+        final_row = build_daily_chart_rows(
+            [game(status_state="post", is_final=True, away_score=75, home_score=70, status_detail="Final")],
+            ats,
+        )[0]
+        self.assertNotIn("_in_progress", final_row)
+        self.assertEqual(final_row["_ats_result"], "WIN")
+
 
 if __name__ == "__main__":
     unittest.main()

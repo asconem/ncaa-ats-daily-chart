@@ -381,15 +381,18 @@ class ArchiveTests(unittest.TestCase):
             merged_live = gh_store.merge_and_save_day(self.date, [in_progress_1], archived=gh_store.load_day(self.date, _skip_github=True))
             gh_store.merge_and_save_day(self.date, [in_progress_2], archived=gh_store.load_day(self.date, _skip_github=True))
             self.assertEqual(mock_put.call_count, 1)
+            self.assertTrue(merged_live[0].get("_in_progress"))
             self.assertIsNone(merged_live[0]["_away_score"])
             self.assertIsNone(merged_live[0]["_home_score"])
             self.assertEqual(merged_live[0]["_status_detail"], "")
+            self.assertNotIn("_in_progress", gh_store.load_day(self.date, _skip_github=True)["rows"][0])
             self.assertEqual(gh_store.load_day(self.date, _skip_github=True)["updated_at"], initial_updated_at)
 
             # 3. Once the game actually goes Final (is_final=True), it saves and commits to GitHub
             final_game = sample(away_score=77, home_score=74, is_final=True, status_detail="Final")
             merged_final = gh_store.merge_and_save_day(self.date, [final_game], archived=gh_store.load_day(self.date, _skip_github=True))
             self.assertEqual(mock_put.call_count, 2)
+            self.assertNotIn("_in_progress", merged_final[0])
             self.assertEqual(merged_final[0]["_ats_result"], "WIN")
             self.assertEqual(merged_final[0]["_score_display"], "77-74")
             self.assertEqual(merged_final[0]["_status_detail"], "Final")

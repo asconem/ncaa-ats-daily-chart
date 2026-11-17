@@ -96,6 +96,12 @@ class FastApiAppTests(unittest.TestCase):
         html = body.decode()
         self.assertIn('id="syncButton" class="btn btn-primary"', html)
         self.assertNotIn('id="refreshButton"', html)
+        self.assertIn('id="chartLegend"', html)
+        self.assertIn("Green = Win", html)
+        self.assertIn("Yellow = Game in progress", html)
+        self.assertIn("Red = Loss", html)
+        self.assertIn("table.daily-chart tbody tr.in-progress", html)
+        self.assertIn('r._in_progress ? "in-progress" : ""', html)
         self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1.0"', html)
         self.assertIn("@media (max-width: 640px)", html)
         # Browser checks cover computed layout; this guards the served template contract.

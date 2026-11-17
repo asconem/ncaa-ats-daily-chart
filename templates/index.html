@@ -120,6 +120,30 @@
       color: var(--text-muted);
       margin-bottom: 10px;
     }
+    .chart-legend {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      box-sizing: border-box;
+    }
+    .swatch-win { background: #dcfce7; border: 1px solid #86efac; }
+    .swatch-live { background: #fef9c3; border: 1px solid #fcd34d; }
+    .swatch-loss { background: #fee2e2; border: 1px solid #fca5a5; }
     /* Eight-column chart with neutral surfaces and distinct graded rows. */
     .table-wrapper {
       overflow-x: auto;
@@ -153,7 +177,8 @@
     .daily-chart tbody tr:nth-child(even) { background: var(--bg-row-even); }
     /* The table type adds specificity so grading wins on odd and even rows. */
     table.daily-chart tbody tr.ats-WIN { background: #dcfce7; color: #065f46; }
-    table.daily-chart tbody tr.ats-PUSH { background: #fef9c3; color: #92400e; }
+    table.daily-chart tbody tr.ats-PUSH,
+    table.daily-chart tbody tr.in-progress { background: #fef9c3; color: #92400e; }
     table.daily-chart tbody tr.ats-LOSS { background: #fee2e2; color: #991b1b; }
     table.daily-chart tr:hover td { box-shadow: inset 0 0 0 9999px rgba(15, 23, 42, 0.05); }
     .record-bar {
@@ -264,6 +289,11 @@
 
     <div class="meta-bar">
       <div id="statusSummary">Showing <strong id="rowCount">0</strong> Division I matchups</div>
+      <div id="chartLegend" class="chart-legend" aria-label="Chart color legend">
+        <span class="legend-item"><span class="legend-swatch swatch-win" aria-hidden="true"></span>Green = Win</span>
+        <span class="legend-item"><span class="legend-swatch swatch-live" aria-hidden="true"></span>Yellow = Game in progress</span>
+        <span class="legend-item"><span class="legend-swatch swatch-loss" aria-hidden="true"></span>Red = Loss</span>
+      </div>
     </div>
 
     <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
@@ -407,8 +437,11 @@
       }
 
       tbody.innerHTML = rows.map(r => {
+        const rowClass = ["WIN", "PUSH", "LOSS"].includes(r._ats_result)
+          ? "ats-" + r._ats_result
+          : (r._in_progress ? "in-progress" : "");
         return `
-          <tr class="${["WIN", "PUSH", "LOSS"].includes(r._ats_result) ? "ats-" + r._ats_result : ""}">
+          <tr class="${rowClass}">
             <td>${escapeHtml(r["Away"])}</td>
             <td>${escapeHtml(r["Home"])}</td>
             <td>${escapeHtml(r["Market"])}</td>

@@ -34,6 +34,7 @@ def _git_blob_sha(raw_bytes: bytes) -> str:
 
 def _normalize_row_for_archive(row):
     normalized = dict(row)
+    normalized.pop("_in_progress", None)
     if normalized.get("_is_final") and re.search(
             r"postpon|cancel|suspend|delay", str(normalized.get("_status_detail") or ""), re.IGNORECASE):
         normalized["_is_final"] = False
@@ -290,8 +291,11 @@ class ArchiveStore:
                             if old.get("_market_side") in ("away", "home"):
                                 row["_market_side"] = "home" if old["_market_side"] == "away" else "away"
                 update_row_scores(row, {key: fresh.get("_" + key) for key in
-                                       ("away_score", "home_score", "is_final", "status_detail")})
+                                       ("away_score", "home_score", "is_final", "status_detail", "in_progress")})
+                in_progress = bool(row.get("_in_progress"))
                 row = _normalize_row_for_archive(row)
+                if in_progress:
+                    row["_in_progress"] = True
                 if index is None:
                     merged.append(row)
                 else:

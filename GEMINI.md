@@ -140,7 +140,10 @@ vercel deploy --prod --yes
 - The sole primary toolbar action is `#syncButton` (Sync Scores), calling
   `loadChart(true)` and disabled only while loading. On phones it, the team filter,
   and the archive button fill a row; Excel/PDF downloads share equal columns.
-  The UI shows final scores in Time, a daily W-L-P bar, and an Archive &
+  The UI shows final scores in Time, highlights live in-progress games yellow
+  (`.in-progress` via `_in_progress: true`, stripped when persisting archives),
+  displays a compact color legend (`Green = Win`, `Yellow = Game in progress`,
+  `Red = Loss`) in `.meta-bar`, a daily W-L-P bar, and an Archive &
   Edge Analysis modal opened from the toolbar next to Download .PDF. Close it via
   Close, Escape, or the backdrop; archive-date buttons close it and sync the
   selected slate. Keep existing rows visible during same-date
