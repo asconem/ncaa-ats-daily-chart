@@ -165,10 +165,9 @@ The UI's Time cell includes final status and the away-home score. Excel/PDF keep
 the existing Time text and layout and apply the same graded row fills.
 
 The daily record and **Archive & Edge Analysis** modal show W-L-P,
-win percentage excluding pushes, sample counts, and clickable archived dates.
+win percentage excluding pushes, and sample counts across all archived days.
 Open the modal with the toolbar button next to **Download .PDF**; close it with
-**Close**, Escape, or a backdrop click. Selecting an archived date closes the
-modal and syncs that date's slate.
+**Close**, Escape, or a backdrop click.
 Empty or push-only samples have `win_pct: null` (displayed as `—`). Breakdowns
 include Avg Conf `[0,15)`, `[15,30)`, `[30,50)`, `[50,+∞)`, Market favorite /
 underdog / pick'em, and positive versus negative/zero ATS +/-. These are descriptive

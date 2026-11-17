@@ -150,10 +150,10 @@ git push origin main
   (`.in-progress` via `_in_progress: true`, stripped when persisting archives),
   displays a compact color legend (`Green = Win`, `Yellow = Game in progress`,
   `Red = Loss`) in `.meta-bar`, a daily W-L-P bar, and an Archive &
-  Edge Analysis modal opened from the toolbar next to Download .PDF. Close it via
-  Close, Escape, or the backdrop; archive-date buttons close it and sync the
-  selected slate. Keep existing rows visible during same-date
-  requests, retain filter/sort, and discard stale date-request responses.
+  Edge Analysis modal opened from the toolbar next to Download .PDF (showing running
+  cumulative W-L-P tallies and bucket breakdowns without per-date button clutter at
+  the bottom). Close it via Close, Escape, or the backdrop. Keep existing rows visible
+  during same-date requests, retain filter/sort, and discard stale date-request responses.
 - Excel/PDF keep the existing layout and fonts; all eight data cells use WIN
   `DCFCE7`, PUSH `FEF9C3`, LOSS `FEE2E2`. Ungraded rows stay white.
 - Summary win percentage excludes pushes and is null without wins/losses.

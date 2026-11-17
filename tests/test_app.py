@@ -102,6 +102,9 @@ class FastApiAppTests(unittest.TestCase):
         self.assertIn("Red = Loss", html)
         self.assertIn("table.daily-chart tbody tr.in-progress", html)
         self.assertIn('r._in_progress ? "in-progress" : ""', html)
+        self.assertNotIn("Archived dates:", html)
+        self.assertNotIn("archive-dates", html)
+        self.assertIn("archived days | Overall:", html)
         self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1.0"', html)
         self.assertIn("@media (max-width: 640px)", html)
         # Browser checks cover computed layout; this guards the served template contract.

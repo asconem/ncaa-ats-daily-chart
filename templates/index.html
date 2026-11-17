@@ -214,7 +214,6 @@
       border-bottom: 1px solid var(--border-subtle);
     }
     .archive-modal-header h2 { margin: 0; font-size: 20px; }
-    .archive-dates { display: flex; flex-wrap: wrap; gap: 8px; }
     .analysis-grid { display: flex; flex-wrap: wrap; gap: 24px; }
     .analysis-grid table {
       border-collapse: separate;
@@ -409,21 +408,7 @@
           <div class="analysis-grid">${sections.map(([title, buckets]) => `<table><caption>${title}</caption>
             <thead><tr><th>Group</th><th>W-L-P (Win %)</th><th>Graded</th></tr></thead><tbody>
             ${Object.entries(buckets).map(([label, stats]) => `<tr><td>${escapeHtml(label)}</td><td>${recordText(stats)}</td><td>${stats.graded_games}</td></tr>`).join("")}
-            </tbody></table>`).join("")}</div><p>Archived dates:</p>`;
-        const dates = document.createElement("div");
-        dates.className = "archive-dates";
-        for (const day of data.dates) {
-          const button = document.createElement("button");
-          button.className = "btn btn-outline";
-          button.textContent = `${day.date}: ${recordText(day)}`;
-          button.addEventListener("click", () => {
-            document.getElementById("datePicker").value = day.date;
-            closeArchiveModal();
-            loadChart(true);
-          });
-          dates.appendChild(button);
-        }
-        content.appendChild(dates);
+            </tbody></table>`).join("")}</div>`;
       } catch (err) { content.textContent = `Error: ${err.message}`; }
     }
 
