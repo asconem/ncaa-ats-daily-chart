@@ -1,7 +1,7 @@
 {
   "date": "2026-11-17",
   "created_at": "2026-11-17T06:47:54.468797+00:00",
-  "updated_at": "2026-11-17T16:04:59.449111+00:00",
+  "updated_at": "2026-11-18T01:50:34.040681+00:00",
   "metadata": {},
   "rows": [
     {
@@ -28,13 +28,13 @@
       "_home_canonical": "Murray State University",
       "_away_matched": "Hofstra",
       "_home_matched": "Murray St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 66,
+      "_home_score": 82,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "66-82",
+      "_ats_result": "WIN",
+      "_ats_margin": 4.5
     },
     {
       "Away": "Rutgers",
@@ -60,13 +60,13 @@
       "_home_canonical": "University of Houston",
       "_away_matched": "Rutgers",
       "_home_matched": "Houston",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 73,
+      "_home_score": 85,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "73-85",
+      "_ats_result": "LOSS",
+      "_ats_margin": -4.5
     },
     {
       "Away": "Notre Dame",
@@ -76,7 +76,7 @@
       "H Cover %": "50.0%",
       "Avg Conf": "25.0",
       "ATS +/-": "+5.8",
-      "Time": "4:30 PM",
+      "Time": "4:51 PM",
       "_event_id": "401906773",
       "_market_side": "away",
       "_market_team": "Notre Dame",
@@ -92,13 +92,13 @@
       "_home_canonical": "University of Florida",
       "_away_matched": "Notre Dame",
       "_home_matched": "Florida",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 78,
+      "_home_score": 86,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "78-86",
+      "_ats_result": "WIN",
+      "_ats_margin": 7.5
     },
     {
       "Away": "Saint Peter's",
@@ -124,13 +124,13 @@
       "_home_canonical": "University of Massachusetts Lowell",
       "_away_matched": "Saint Peter's",
       "_home_matched": "UMass Lowell",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 51,
+      "_home_score": 66,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "51-66",
+      "_ats_result": "WIN",
+      "_ats_margin": 9.5
     },
     {
       "Away": "Liberty",
@@ -156,13 +156,13 @@
       "_home_canonical": "Southern Illinois University Carbondale",
       "_away_matched": "Liberty",
       "_home_matched": "S Illinois",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 87,
+      "_home_score": 78,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "87-78",
+      "_ats_result": "LOSS",
+      "_ats_margin": -10.5
     },
     {
       "Away": "Marist",
@@ -188,13 +188,13 @@
       "_home_canonical": "United States Military Academy",
       "_away_matched": "Marist",
       "_home_matched": "Army",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 73,
+      "_home_score": 68,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "73-68",
+      "_ats_result": "LOSS",
+      "_ats_margin": -3.5
     },
     {
       "Away": "Lipscomb",
@@ -220,13 +220,13 @@
       "_home_canonical": "Purdue University",
       "_away_matched": "Lipscomb",
       "_home_matched": "Purdue",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 78,
+      "_home_score": 95,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "78-95",
+      "_ats_result": "WIN",
+      "_ats_margin": 2.5
     },
     {
       "Away": "Illinois",
@@ -1767,12 +1767,12 @@
   ],
   "summary": {
     "total_games": 55,
-    "graded_games": 0,
-    "wins": 0,
-    "losses": 0,
+    "graded_games": 7,
+    "wins": 4,
+    "losses": 3,
     "pushes": 0,
-    "pending": 55,
+    "pending": 48,
     "no_line": 0,
-    "win_pct": null
+    "win_pct": 57.1
   }
 }
