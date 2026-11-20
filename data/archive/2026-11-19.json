@@ -1,7 +1,7 @@
 {
   "date": "2026-11-19",
   "created_at": "2026-11-19T16:30:34.801130+00:00",
-  "updated_at": "2026-11-20T05:22:08.540254+00:00",
+  "updated_at": "2026-11-20T07:05:01.756002+00:00",
   "metadata": {},
   "rows": [
     {
@@ -668,13 +668,13 @@
       "_home_canonical": "Grambling State University",
       "_away_matched": "Southern Miss",
       "_home_matched": "Grambling",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 103,
+      "_home_score": 100,
+      "_is_final": true,
+      "_status_detail": "Final/2OT",
+      "_score_display": "103-100",
+      "_ats_result": "LOSS",
+      "_ats_margin": -1.5
     },
     {
       "Away": "UC Santa Barbara",
@@ -860,13 +860,13 @@
       "_home_canonical": "Santa Clara University",
       "_away_matched": "VCU",
       "_home_matched": "Santa Clara",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 83,
+      "_home_score": 77,
+      "_is_final": true,
+      "_status_detail": "Final/OT",
+      "_score_display": "83-77",
+      "_ats_result": "LOSS",
+      "_ats_margin": -8.5
     },
     {
       "Away": "Houston",
@@ -892,13 +892,13 @@
       "_home_canonical": "University of Kansas",
       "_away_matched": "Houston",
       "_home_matched": "Kansas",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 92,
+      "_home_score": 83,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "92-83",
+      "_ats_result": "LOSS",
+      "_ats_margin": -6.5
     },
     {
       "Away": "Tarleton State",
@@ -924,23 +924,23 @@
       "_home_canonical": "University of Southern California",
       "_away_matched": "Tarleton St",
       "_home_matched": "USC",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 51,
+      "_home_score": 96,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "51-96",
+      "_ats_result": "WIN",
+      "_ats_margin": 17.5
     }
   ],
   "summary": {
     "total_games": 29,
-    "graded_games": 25,
-    "wins": 13,
-    "losses": 12,
+    "graded_games": 29,
+    "wins": 14,
+    "losses": 15,
     "pushes": 0,
-    "pending": 4,
+    "pending": 0,
     "no_line": 0,
-    "win_pct": 52.0
+    "win_pct": 48.3
   }
 }
