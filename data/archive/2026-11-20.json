@@ -1,7 +1,7 @@
 {
   "date": "2026-11-20",
   "created_at": "2026-11-20T05:20:19.778256+00:00",
-  "updated_at": "2026-11-20T07:03:56.963223+00:00",
+  "updated_at": "2026-11-20T16:30:33.953286+00:00",
   "metadata": {},
   "rows": [
     {
@@ -743,7 +743,7 @@
     {
       "Away": "Wisconsin",
       "Home": "Murray State",
-      "Market": "N/A",
+      "Market": "MUR +3.5",
       "A Cover %": "20.0%",
       "H Cover %": "50.0%",
       "Avg Conf": "30.0",
@@ -753,9 +753,9 @@
       "_market_side": "home",
       "_market_team": "Murray State",
       "_market_abbrev": "MUR",
-      "_market_spread": null,
-      "_away_spread": null,
-      "_home_spread": null,
+      "_market_spread": 3.5,
+      "_away_spread": -3.5,
+      "_home_spread": 3.5,
       "_a_cov_num": 20.0,
       "_h_cov_num": 50.0,
       "_avg_conf_num": 30.0,
@@ -769,7 +769,7 @@
       "_is_final": false,
       "_status_detail": "",
       "_score_display": "",
-      "_ats_result": "NO_LINE",
+      "_ats_result": "PENDING",
       "_ats_margin": null
     },
     {
@@ -1543,7 +1543,7 @@
     {
       "Away": "Seton Hall",
       "Home": "NC State",
-      "Market": "N/A",
+      "Market": "HALL +2.5",
       "A Cover %": "80.0%",
       "H Cover %": "40.0%",
       "Avg Conf": "40.0",
@@ -1553,9 +1553,9 @@
       "_market_side": "away",
       "_market_team": "Seton Hall",
       "_market_abbrev": "HALL",
-      "_market_spread": null,
-      "_away_spread": null,
-      "_home_spread": null,
+      "_market_spread": 2.5,
+      "_away_spread": 2.5,
+      "_home_spread": -2.5,
       "_a_cov_num": 80.0,
       "_h_cov_num": 40.0,
       "_avg_conf_num": 40.0,
@@ -1569,7 +1569,7 @@
       "_is_final": false,
       "_status_detail": "",
       "_score_display": "",
-      "_ats_result": "NO_LINE",
+      "_ats_result": "PENDING",
       "_ats_margin": null
     },
     {
@@ -1643,8 +1643,8 @@
     "wins": 0,
     "losses": 0,
     "pushes": 0,
-    "pending": 49,
-    "no_line": 2,
+    "pending": 51,
+    "no_line": 0,
     "win_pct": null
   }
 }
