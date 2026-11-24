@@ -1,7 +1,7 @@
 {
   "date": "2026-11-23",
   "created_at": "2026-11-23T16:30:35.142681+00:00",
-  "updated_at": "2026-11-24T04:06:46.721231+00:00",
+  "updated_at": "2026-11-24T16:30:33.481605+00:00",
   "metadata": {},
   "rows": [
     {
@@ -892,13 +892,13 @@
       "_home_canonical": "Providence College",
       "_away_matched": "VCU",
       "_home_matched": "Providence",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 66,
+      "_home_score": 72,
+      "_is_final": true,
+      "_status_detail": "Final/OT",
+      "_score_display": "66-72",
+      "_ats_result": "LOSS",
+      "_ats_margin": -4.5
     },
     {
       "Away": "UNC Greensboro",
@@ -924,13 +924,13 @@
       "_home_canonical": "Pepperdine University",
       "_away_matched": "NC Greensboro",
       "_home_matched": "Pepperdine",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 62,
+      "_home_score": 89,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "62-89",
+      "_ats_result": "LOSS",
+      "_ats_margin": -16.5
     },
     {
       "Away": "Loyola Chicago",
@@ -956,13 +956,13 @@
       "_home_canonical": "Seattle University",
       "_away_matched": "Loyola Chi",
       "_home_matched": "Seattle",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 63,
+      "_home_score": 76,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "63-76",
+      "_ats_result": "WIN",
+      "_ats_margin": 11.5
     },
     {
       "Away": "Eastern Washington",
@@ -988,13 +988,13 @@
       "_home_canonical": "University of Nevada, Las Vegas",
       "_away_matched": "E Washington",
       "_home_matched": "UNLV",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 61,
+      "_home_score": 82,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "61-82",
+      "_ats_result": "LOSS",
+      "_ats_margin": -13.5
     },
     {
       "Away": "Alabama State",
@@ -1020,13 +1020,13 @@
       "_home_canonical": "University of California, Berkeley",
       "_away_matched": "Alabama St",
       "_home_matched": "California",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 54,
+      "_home_score": 96,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "54-96",
+      "_ats_result": "LOSS",
+      "_ats_margin": -23.5
     },
     {
       "Away": "Colorado State",
@@ -1036,7 +1036,7 @@
       "H Cover %": "40.0%",
       "Avg Conf": "40.0",
       "ATS +/-": "-3.7",
-      "Time": "11:30 PM",
+      "Time": "11:55 PM",
       "_event_id": "401909743",
       "_market_side": "home",
       "_market_team": "Arizona",
@@ -1052,13 +1052,13 @@
       "_home_canonical": "University of Arizona",
       "_away_matched": "Colorado St",
       "_home_matched": "Arizona",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 83,
+      "_home_score": 96,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "83-96",
+      "_ats_result": "LOSS",
+      "_ats_margin": -3.5
     },
     {
       "Away": "San José State",
@@ -1084,23 +1084,23 @@
       "_home_canonical": "University of California, San Diego",
       "_away_matched": "San Jose St",
       "_home_matched": "UCSD",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 88,
+      "_home_score": 79,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "88-79",
+      "_ats_result": "LOSS",
+      "_ats_margin": -10.5
     }
   ],
   "summary": {
     "total_games": 34,
-    "graded_games": 25,
-    "wins": 12,
-    "losses": 13,
+    "graded_games": 32,
+    "wins": 13,
+    "losses": 19,
     "pushes": 0,
-    "pending": 7,
+    "pending": 0,
     "no_line": 2,
-    "win_pct": 48.0
+    "win_pct": 40.6
   }
 }
