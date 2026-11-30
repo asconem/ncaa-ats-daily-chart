@@ -1,7 +1,7 @@
 {
   "date": "2026-11-29",
   "created_at": "2026-11-29T16:30:35.009532+00:00",
-  "updated_at": "2026-11-29T22:09:55.308296+00:00",
+  "updated_at": "2026-11-30T16:30:33.686767+00:00",
   "metadata": {},
   "rows": [
     {
@@ -508,13 +508,13 @@
       "_home_canonical": "Arkansas State University",
       "_away_matched": "Rice",
       "_home_matched": "Arkansas St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 115,
+      "_home_score": 118,
+      "_is_final": true,
+      "_status_detail": "Final/3OT",
+      "_score_display": "115-118",
+      "_ats_result": "WIN",
+      "_ats_margin": 2.5
     },
     {
       "Away": "NJIT",
@@ -892,13 +892,13 @@
       "_home_canonical": "Saint Louis University",
       "_away_matched": "S Florida",
       "_home_matched": "Saint Louis",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 87,
+      "_home_score": 84,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "87-84",
+      "_ats_result": "WIN",
+      "_ats_margin": 8.5
     },
     {
       "Away": "Queens University",
@@ -924,13 +924,13 @@
       "_home_canonical": "University of Houston",
       "_away_matched": "Queens",
       "_home_matched": "Houston",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 60,
+      "_home_score": 95,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "60-95",
+      "_ats_result": "LOSS",
+      "_ats_margin": -0.5
     },
     {
       "Away": "Tarleton State",
@@ -956,13 +956,13 @@
       "_home_canonical": "Texas Southern University",
       "_away_matched": "Tarleton St",
       "_home_matched": "Texas So",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 76,
+      "_home_score": 55,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "76-55",
+      "_ats_result": "LOSS",
+      "_ats_margin": -15.5
     },
     {
       "Away": "Grambling",
@@ -988,13 +988,13 @@
       "_home_canonical": "University of Southern Mississippi",
       "_away_matched": "Grambling",
       "_home_matched": "Southern Miss",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 70,
+      "_home_score": 59,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "70-59",
+      "_ats_result": "WIN",
+      "_ats_margin": 19.5
     },
     {
       "Away": "UTSA",
@@ -1020,13 +1020,13 @@
       "_home_canonical": "Southern Illinois University Edwardsville",
       "_away_matched": "UTSA",
       "_home_matched": "SIU Edward",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 65,
+      "_home_score": 81,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "65-81",
+      "_ats_result": "LOSS",
+      "_ats_margin": -17.5
     },
     {
       "Away": "North Dakota State",
@@ -1052,13 +1052,13 @@
       "_home_canonical": "Boise State University",
       "_away_matched": "N Dakota St",
       "_home_matched": "Boise St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 73,
+      "_home_score": 97,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "73-97",
+      "_ats_result": "WIN",
+      "_ats_margin": 12.5
     },
     {
       "Away": "Iona",
@@ -1084,13 +1084,13 @@
       "_home_canonical": "Bryant University",
       "_away_matched": "Iona",
       "_home_matched": "Bryant",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 72,
+      "_home_score": 83,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "72-83",
+      "_ats_result": "WIN",
+      "_ats_margin": 9.5
     },
     {
       "Away": "Morehead State",
@@ -1116,13 +1116,13 @@
       "_home_canonical": "East Tennessee State University",
       "_away_matched": "Morehead St",
       "_home_matched": "E Tennessee St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 77,
+      "_home_score": 81,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "77-81",
+      "_ats_result": "LOSS",
+      "_ats_margin": -8.5
     },
     {
       "Away": "William & Mary",
@@ -1148,13 +1148,13 @@
       "_home_canonical": "James Madison University",
       "_away_matched": "William & Mary",
       "_home_matched": "J Madison",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 86,
+      "_home_score": 90,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "86-90",
+      "_ats_result": "LOSS",
+      "_ats_margin": -2.5
     },
     {
       "Away": "Portland",
@@ -1180,11 +1180,11 @@
       "_home_canonical": "Stanford University",
       "_away_matched": "Portland",
       "_home_matched": "Stanford",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
+      "_away_score": 60,
+      "_home_score": 81,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "60-81",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
     },
@@ -1212,13 +1212,13 @@
       "_home_canonical": "American University",
       "_away_matched": "Hampton",
       "_home_matched": "American",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 61,
+      "_home_score": 78,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "61-78",
+      "_ats_result": "WIN",
+      "_ats_margin": 9.5
     },
     {
       "Away": "Nicholls",
@@ -1244,13 +1244,13 @@
       "_home_canonical": "Texas State University",
       "_away_matched": "Nicholls",
       "_home_matched": "Texas St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 61,
+      "_home_score": 82,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "61-82",
+      "_ats_result": "WIN",
+      "_ats_margin": 2.5
     },
     {
       "Away": "Florida Gulf Coast",
@@ -1276,13 +1276,13 @@
       "_home_canonical": "LSU New Orleans",
       "_away_matched": "FGCU",
       "_home_matched": "LSU New Orleans",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 95,
+      "_home_score": 86,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "95-86",
+      "_ats_result": "WIN",
+      "_ats_margin": 5.5
     },
     {
       "Away": "Lipscomb",
@@ -1308,13 +1308,13 @@
       "_home_canonical": "Ohio State University",
       "_away_matched": "Lipscomb",
       "_home_matched": "Ohio St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 71,
+      "_home_score": 93,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "71-93",
+      "_ats_result": "WIN",
+      "_ats_margin": 3.5
     },
     {
       "Away": "South Dakota State",
@@ -1340,13 +1340,13 @@
       "_home_canonical": "California State University, Fresno",
       "_away_matched": "S Dakota St",
       "_home_matched": "Fresno St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 79,
+      "_home_score": 81,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "79-81",
+      "_ats_result": "WIN",
+      "_ats_margin": 0.5
     },
     {
       "Away": "North Texas",
@@ -1372,13 +1372,13 @@
       "_home_canonical": "Drake University",
       "_away_matched": "N Texas",
       "_home_matched": "Drake",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 62,
+      "_home_score": 47,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "62-47",
+      "_ats_result": "LOSS",
+      "_ats_margin": -13.5
     },
     {
       "Away": "Norfolk State",
@@ -1404,13 +1404,13 @@
       "_home_canonical": "University of Washington",
       "_away_matched": "Norfolk St",
       "_home_matched": "Washington",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 59,
+      "_home_score": 68,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "59-68",
+      "_ats_result": "LOSS",
+      "_ats_margin": -13.5
     },
     {
       "Away": "Incarnate Word",
@@ -1436,23 +1436,23 @@
       "_home_canonical": "Grand Canyon University",
       "_away_matched": "Incarnate Word",
       "_home_matched": "Grand Canyon",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 71,
+      "_home_score": 91,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "71-91",
+      "_ats_result": "LOSS",
+      "_ats_margin": -11.5
     }
   ],
   "summary": {
     "total_games": 45,
-    "graded_games": 26,
-    "wins": 9,
-    "losses": 17,
+    "graded_games": 44,
+    "wins": 19,
+    "losses": 25,
     "pushes": 0,
-    "pending": 18,
+    "pending": 0,
     "no_line": 1,
-    "win_pct": 34.6
+    "win_pct": 43.2
   }
 }
