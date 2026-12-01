@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "created_at": "2026-11-30T16:30:35.148339+00:00",
-  "updated_at": "2026-11-30T16:30:35.148339+00:00",
+  "updated_at": "2026-12-01T16:30:31.904950+00:00",
   "metadata": {},
   "rows": [
     {
@@ -28,13 +28,13 @@
       "_home_canonical": "University of Connecticut",
       "_away_matched": "Rider",
       "_home_matched": "UConn",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 49,
+      "_home_score": 103,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "49-103",
+      "_ats_result": "WIN",
+      "_ats_margin": 9.5
     },
     {
       "Away": "Florida A&M",
@@ -60,13 +60,13 @@
       "_home_canonical": "Kennesaw State University",
       "_away_matched": "Florida A&M",
       "_home_matched": "Kennesaw St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 54,
+      "_home_score": 70,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "54-70",
+      "_ats_result": "LOSS",
+      "_ats_margin": -8.5
     },
     {
       "Away": "Binghamton",
@@ -92,13 +92,13 @@
       "_home_canonical": "Fairleigh Dickinson University",
       "_away_matched": "Binghamton",
       "_home_matched": "F Dickinson",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 70,
+      "_home_score": 76,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "70-76",
+      "_ats_result": "LOSS",
+      "_ats_margin": -2.5
     },
     {
       "Away": "Southeast Missouri State",
@@ -124,13 +124,13 @@
       "_home_canonical": "Wichita State University",
       "_away_matched": "SE Missouri St",
       "_home_matched": "Wichita St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 70,
+      "_home_score": 97,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "70-97",
+      "_ats_result": "WIN",
+      "_ats_margin": 6.5
     },
     {
       "Away": "Lindenwood",
@@ -156,13 +156,13 @@
       "_home_canonical": "Missouri State University",
       "_away_matched": "Lindenwood",
       "_home_matched": "Missouri St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 84,
+      "_home_score": 61,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "84-61",
+      "_ats_result": "LOSS",
+      "_ats_margin": -30.5
     },
     {
       "Away": "Washington State",
@@ -188,13 +188,13 @@
       "_home_canonical": "Murray State University",
       "_away_matched": "Washington St",
       "_home_matched": "Murray St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 72,
+      "_home_score": 76,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "72-76",
+      "_ats_result": "WIN",
+      "_ats_margin": 6.5
     },
     {
       "Away": "Montana State",
@@ -220,13 +220,13 @@
       "_home_canonical": "University of South Dakota",
       "_away_matched": "Montana St",
       "_home_matched": "South Dakota",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 84,
+      "_home_score": 72,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "84-72",
+      "_ats_result": "WIN",
+      "_ats_margin": 7.5
     },
     {
       "Away": "Western Illinois",
@@ -252,13 +252,13 @@
       "_home_canonical": "Houston Christian University",
       "_away_matched": "W Illinois",
       "_home_matched": "Hou Christian",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 65,
+      "_home_score": 80,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "65-80",
+      "_ats_result": "LOSS",
+      "_ats_margin": -1.5
     },
     {
       "Away": "Chicago State",
@@ -284,13 +284,13 @@
       "_home_canonical": "University of Evansville",
       "_away_matched": "Chicago St",
       "_home_matched": "Evansville",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 81,
+      "_home_score": 85,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "81-85",
+      "_ats_result": "LOSS",
+      "_ats_margin": -3.5
     },
     {
       "Away": "Montana",
@@ -316,23 +316,23 @@
       "_home_canonical": "Arizona State University",
       "_away_matched": "Montana",
       "_home_matched": "Arizona St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 57,
+      "_home_score": 72,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "57-72",
+      "_ats_result": "WIN",
+      "_ats_margin": 7.5
     }
   ],
   "summary": {
     "total_games": 10,
-    "graded_games": 0,
-    "wins": 0,
-    "losses": 0,
+    "graded_games": 10,
+    "wins": 5,
+    "losses": 5,
     "pushes": 0,
-    "pending": 10,
+    "pending": 0,
     "no_line": 0,
-    "win_pct": null
+    "win_pct": 50.0
   }
 }
