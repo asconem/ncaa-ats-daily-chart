@@ -52,6 +52,7 @@ Every generated chart (Web UI, `.xlsx`, and `.pdf`) has the exact 8-column struc
 - `scripts/`
   - `build_team_mappers.py`: Fetches live ESPN D1 teams and TeamRankings ATS table, validates the 365-to-365 bijection, and writes the `config/` JSON files.
   - `verify_team_mappers.py`: Offline and `--live` verification CLI.
+  - `analyze_archive.py`: Offline ATS archive audit CLI reporting Discovery (`<= 2026-12-08`) vs. Out-of-Sample (`2026-12-09+`) frozen pattern performance, unconditional baselines, monthly/spread splits, and recurring team streaks.
 - `tests/`
   - `test_team_mapper.py`: Bijection integrity, collision detection, non-D1 rejection, and sync validation tests.
   - `test_espn_scraper.py`: Odds/spread parsing (`PK`, favorites, `homeTeamOdds`/`awayTeamOdds` fallbacks) and chronological scoreboard parsing.
@@ -89,6 +90,9 @@ source .venv/bin/activate
 
 # Rebuild mapping artifacts after updating config/team_identities.json
 .venv/bin/python scripts/build_team_mappers.py
+
+# Run offline ATS archive & frozen pattern audit (Discovery <= 2026-12-08 vs Out-of-Sample 2026-12-09+)
+.venv/bin/python scripts/analyze_archive.py
 
 # Deploy to Vercel production (Git push to main auto-deploys; do NOT also run `vercel deploy --prod` on the same commit)
 git push origin main
@@ -157,8 +161,16 @@ git push origin main
 - Excel/PDF keep the existing layout and fonts; all eight data cells use WIN
   `DCFCE7`, PUSH `FEF9C3`, LOSS `FEE2E2`. Ungraded rows stay white.
 - Summary win percentage excludes pushes and is null without wins/losses.
-  Analysis buckets: Avg Conf [0,15), [15,30), [30,50), [50,+∞); Market negative,
-  positive, zero spreads; ATS +/- positive versus <=0. Only graded rows count.
+  `compute_day_summary` retains its exact 8-key schema so persisted archive JSON
+  summaries stay stable; `compute_edge_stats` extends analysis buckets in
+  `compute_archive_analysis` with `-110` flat-unit PnL/ROI (`units_110`,
+  `roi_110`) and `avg_ats_margin`.
+  Analysis buckets: `Side × Role` (`Home Favorite`, `Away Favorite`,
+  `Home Underdog`, `Away Underdog`); Avg Conf [0,15), [15,30), [30,50), [50,+∞);
+  Market negative, positive, zero spreads; ATS +/- positive versus <=0; plus
+  unconditional slate `baselines` and `frozen_patterns` split at
+  `DISCOVERY_CUTOFF_DATE = "2026-12-08"` (`periods.discovery` `<= 2026-12-08`
+  versus `periods.validation` `2026-12-09+`). Only graded rows count.
 - Tests must isolate archive directories. New coverage lives in `test_archive.py`
   and the existing processor/scraper/app/exporter suites. See README's verification
   record for the tested local flow and deployment limitations.

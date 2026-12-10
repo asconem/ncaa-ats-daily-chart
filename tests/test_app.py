@@ -105,6 +105,8 @@ class FastApiAppTests(unittest.TestCase):
         self.assertNotIn("Archived dates:", html)
         self.assertNotIn("archive-dates", html)
         self.assertIn("archived days | Overall:", html)
+        self.assertIn("Frozen Sprouts &amp; Danger-Zone Tracker", html)
+        self.assertIn("Out-of-Sample (2026-12-09+)", html)
         self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1.0"', html)
         self.assertIn("@media (max-width: 640px)", html)
         # Browser checks cover computed layout; this guards the served template contract.
@@ -338,6 +340,11 @@ class ArchiveEndpointTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(archive["dates"][0]["date"], date)
         self.assertEqual(archive["analysis"]["wins"], 1)
+        self.assertEqual(archive["analysis"]["discovery_cutoff"], "2026-12-08")
+        self.assertIn("frozen_patterns", archive["analysis"])
+        self.assertIn("baselines", archive["analysis"])
+        self.assertIn("side_role", archive["analysis"])
+        self.assertIn("periods", archive["analysis"])
         with patch("app.fetch_espn_games", return_value=completed), patch("app.fetch_teamrankings_ats", return_value={}):
             excel = asyncio.run(app.export_excel(date=date))
             pdf = asyncio.run(app.export_pdf(date=date))

@@ -1,5 +1,4 @@
 from datetime import date as date_cls, datetime, timedelta
-from zoneinfo import ZoneInfo
 from typing import Optional
 from fastapi import FastAPI, Request, HTTPException, Query
 from fastapi.responses import HTMLResponse, Response
@@ -9,7 +8,7 @@ from src.espn_scraper import fetch_espn_games
 from src.teamrankings_scraper import fetch_teamrankings_ats
 from src.processor import build_daily_chart_rows
 from src.exporters import generate_excel_bytes, generate_pdf_bytes
-from src.archive import ArchiveStore, compute_day_summary, today_eastern, validate_date
+from src.archive import ArchiveStore, compute_day_summary, eastern_tz, today_eastern, validate_date
 
 app = FastAPI(title="NCAA D1 Men's Basketball Daily ATS Chart")
 templates = Jinja2Templates(directory="templates")
@@ -67,7 +66,7 @@ def finalize_previous_day(today_str: str) -> None:
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request, date: Optional[str] = None):
     if not date:
-        date = datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+        date = datetime.now(eastern_tz()).strftime("%Y-%m-%d")
     return templates.TemplateResponse(request, "index.html", {"selected_date": date})
 
 

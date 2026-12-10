@@ -6,10 +6,10 @@ import json
 import os
 import re
 import tempfile
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone, tzinfo
 from pathlib import Path
 from threading import RLock
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import requests
 
@@ -19,6 +19,7 @@ DEFAULT_DIRECTORY = Path(__file__).resolve().parent.parent / "data" / "archive"
 FALLBACK_DIRECTORY = Path("/tmp/ncaa-ats-daily-chart/archive")
 DEFAULT_GITHUB_REPO = "asconem/ncaa-ats-daily-chart"
 GITHUB_API_BASE = "https://api.github.com"
+DISCOVERY_CUTOFF_DATE = "2026-12-08"
 SNAPSHOT_FIELDS = (
     "Market", "_market_side", "_market_team", "_market_abbrev", "_market_spread",
     "_away_spread", "_home_spread", "A Cover %", "H Cover %", "Avg Conf", "ATS +/-",
@@ -70,8 +71,39 @@ def validate_date(value):
     return value
 
 
+class _USEasternFallbackTz(tzinfo):
+    """Stdlib-only America/New_York fallback when OS/tzdata zoneinfo is absent (e.g. Windows)."""
+
+    def utcoffset(self, dt):
+        return timedelta(hours=-5) + self.dst(dt)
+
+    def tzname(self, dt):
+        return "EDT" if self.dst(dt) else "EST"
+
+    def dst(self, dt):
+        if dt is None or dt.year < 2007:
+            return timedelta(0)
+        dstart = datetime(dt.year, 3, 8, 2)
+        dstart += timedelta(days=(6 - dstart.weekday()) % 7)
+        dend = datetime(dt.year, 11, 1, 1)
+        dend += timedelta(days=(6 - dend.weekday()) % 7)
+        naive = dt.replace(tzinfo=None)
+        if dstart <= naive < dend:
+            return timedelta(hours=1)
+        if dend <= naive < dend + timedelta(hours=1):
+            return timedelta(0) if getattr(dt, "fold", 0) else timedelta(hours=1)
+        return timedelta(0)
+
+
+def eastern_tz():
+    try:
+        return ZoneInfo("America/New_York")
+    except ZoneInfoNotFoundError:
+        return _USEasternFallbackTz()
+
+
 def today_eastern():
-    return datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    return datetime.now(eastern_tz()).date().isoformat()
 
 
 def compute_day_summary(rows):
@@ -82,6 +114,127 @@ def compute_day_summary(rows):
             "wins": wins, "losses": losses, "pushes": pushes,
             "pending": counts["PENDING"], "no_line": counts["NO_LINE"],
             "win_pct": round(100 * wins / (wins + losses), 1) if wins + losses else None}
+
+
+def compute_edge_stats(rows):
+    """Extend day summary with -110 flat-unit PnL/ROI and average ATS margin."""
+    summary = compute_day_summary(rows)
+    wins, losses = summary["wins"], summary["losses"]
+    decided = wins + losses
+    raw_units = wins * (100.0 / 110.0) - losses
+    graded_margins = [
+        r["_ats_margin"] for r in rows
+        if r.get("_ats_result") in ("WIN", "LOSS", "PUSH") and r.get("_ats_margin") is not None
+    ]
+    return {
+        **summary,
+        "units_110": round(raw_units, 1) if decided else 0.0,
+        "roi_110": round(100.0 * raw_units / decided, 1) if decided else None,
+        "avg_ats_margin": round(sum(graded_margins) / len(graded_margins), 2) if graded_margins else None,
+    }
+
+
+def _row_cover_context(row):
+    side = row.get("_market_side")
+    spread = row.get("_market_spread")
+    conf = row.get("_avg_conf_num")
+    ats_pm = row.get("_ats_pm_num")
+    if side == "away":
+        pick_cov, opp_cov = row.get("_a_cov_num"), row.get("_h_cov_num")
+    elif side == "home":
+        pick_cov, opp_cov = row.get("_h_cov_num"), row.get("_a_cov_num")
+    else:
+        pick_cov, opp_cov = None, None
+    return side, spread, conf, ats_pm, pick_cov, opp_cov
+
+
+def _compute_blind_baseline(graded_rows, eligible_fn, picked_target_fn):
+    synthetic = []
+    for row in graded_rows:
+        if not eligible_fn(row):
+            continue
+        res = row.get("_ats_result")
+        margin = row.get("_ats_margin")
+        if res == "PUSH":
+            synthetic.append({"_ats_result": "PUSH", "_ats_margin": 0.0 if margin is not None else None})
+        elif res in ("WIN", "LOSS"):
+            on_target = bool(picked_target_fn(row))
+            won = (res == "WIN") if on_target else (res == "LOSS")
+            target_margin = (margin if on_target else -margin) if margin is not None else None
+            synthetic.append({"_ats_result": "WIN" if won else "LOSS", "_ats_margin": target_margin})
+    return compute_edge_stats(synthetic)
+
+
+def compute_slate_baselines(graded_rows):
+    non_pk = lambda r: r.get("_market_spread") not in (None, 0)
+    known_side = lambda r: r.get("_market_side") in ("away", "home")
+    return {
+        "All Underdogs (non-PK)": _compute_blind_baseline(graded_rows, non_pk, lambda r: r["_market_spread"] > 0),
+        "All Favorites (non-PK)": _compute_blind_baseline(graded_rows, non_pk, lambda r: r["_market_spread"] < 0),
+        "All Away Teams": _compute_blind_baseline(graded_rows, known_side, lambda r: r["_market_side"] == "away"),
+        "All Home Teams": _compute_blind_baseline(graded_rows, known_side, lambda r: r["_market_side"] == "home"),
+    }
+
+
+def _is_paper_tiger_home_fav(row):
+    side, spread, _, ats_pm, _, _ = _row_cover_context(row)
+    return side == "home" and spread is not None and spread < 0 and ats_pm is not None and ats_pm <= 0
+
+
+def _is_overreaction_cliff(row):
+    _, _, conf, _, _, _ = _row_cover_context(row)
+    return conf is not None and conf >= 50
+
+
+def _is_extreme_mismatch(row):
+    _, _, _, _, pick_cov, opp_cov = _row_cover_context(row)
+    return pick_cov is not None and opp_cov is not None and pick_cov >= 70 and opp_cov <= 30
+
+
+def _is_any_danger_zone(row):
+    return _is_paper_tiger_home_fav(row) or _is_overreaction_cliff(row) or _is_extreme_mismatch(row)
+
+
+def _has_opp_cov_at_least(threshold):
+    def _pred(row):
+        opp_cov = _row_cover_context(row)[5]
+        return opp_cov is not None and opp_cov >= threshold
+    return _pred
+
+
+def _is_underdog_conf_band(low, high, *, inclusive_low=False):
+    def _pred(row):
+        _, spread, conf, _, _, _ = _row_cover_context(row)
+        if spread is None or spread <= 0 or conf is None:
+            return False
+        low_ok = (conf >= low) if inclusive_low else (conf > low)
+        return low_ok and conf < high
+    return _pred
+
+
+def _is_exact_tie(row):
+    conf = _row_cover_context(row)[2]
+    return conf is not None and conf == 0
+
+
+def _is_non_tie_favorite(row):
+    _, spread, conf, _, _, _ = _row_cover_context(row)
+    return spread is not None and spread < 0 and conf is not None and conf > 0
+
+
+FROZEN_PATTERN_SPECS = (
+    ("Battle of Good Covers (Opp Cov >= 60%)", "positive", _has_opp_cov_at_least(60)),
+    ("Elite Battle of Covers (Opp Cov >= 65%)", "positive", _has_opp_cov_at_least(65)),
+    ("Underdog Goldilocks (Dog & 0 < Conf < 50)", "positive", _is_underdog_conf_band(0, 50, inclusive_low=False)),
+    ("Underdog Sweet Spot (Dog & Conf 30-49.9)", "positive", _is_underdog_conf_band(30, 50, inclusive_low=True)),
+    ("Exact-Tie Favorites (Conf == 0.0)", "watchlist", _is_exact_tie),
+    ("Non-Tie Favorites (Fav & Conf > 0)", "watchlist", _is_non_tie_favorite),
+    ("Paper-Tiger Home Fav (Home Fav & ATS +/- <= 0)", "danger", _is_paper_tiger_home_fav),
+    ("Overreaction Cliff (Avg Conf >= 50)", "danger", _is_overreaction_cliff),
+    ("Extreme Mismatch (Pick >= 70% & Opp <= 30%)", "danger", _is_extreme_mismatch),
+    ("Combined Danger Zones (Any Trap Above)", "composite", _is_any_danger_zone),
+    ("Clean Chart (Excluding Danger Zones)", "composite", lambda r: not _is_any_danger_zone(r)),
+)
 
 
 class ArchiveStore:
@@ -224,8 +377,8 @@ class ArchiveStore:
         directory.mkdir(parents=True, exist_ok=True)
         temporary = None
         try:
-            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
-                                             suffix=".tmp", delete=False) as handle:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                             dir=directory, suffix=".tmp", delete=False) as handle:
                 temporary = Path(handle.name)
                 json.dump(payload, handle, indent=2, ensure_ascii=False, allow_nan=False)
                 handle.write("\n")
@@ -337,7 +490,8 @@ class ArchiveStore:
         for directory in (self.directory, self.fallback_directory):
             if directory is not None:
                 dates.update(path.stem for path in directory.glob("????-??-??.json"))
-        rows, history = [], []
+        rows, discovery_rows, validation_rows, history = [], [], [], []
+        discovery_days = validation_days = 0
         for day in sorted(dates, reverse=True):
             day_data = self.load_day(day, _skip_github=True)
             if not day_data:
@@ -345,25 +499,74 @@ class ArchiveStore:
             day_rows = day_data["rows"]
             summary = compute_day_summary(day_rows)
             rows.extend(day_rows)
+            if day <= DISCOVERY_CUTOFF_DATE:
+                discovery_days += 1
+                discovery_rows.extend(day_rows)
+            else:
+                validation_days += 1
+                validation_rows.extend(day_rows)
             history.append({"date": day, **summary})
-        graded = [r for r in rows if r.get("_ats_result") in ("WIN", "LOSS", "PUSH")]
-        summary = compute_day_summary(graded)
+        is_graded = lambda r: r.get("_ats_result") in ("WIN", "LOSS", "PUSH")
+        graded = [r for r in rows if is_graded(r)]
+        discovery_graded = [r for r in discovery_rows if is_graded(r)]
+        validation_graded = [r for r in validation_rows if is_graded(r)]
+        overall = compute_edge_stats(graded)
         groups = {
             "avg_conf": {"0.0 - 14.9": [], "15.0 - 29.9": [], "30.0 - 49.9": [], "50.0+": []},
             "market_role": {"Favorite (spread < 0)": [], "Underdog (spread > 0)": [], "Pick'em (spread == 0)": []},
             "ats_direction": {"Positive ATS +/- (> 0)": [], "Negative/Zero ATS +/- (<= 0)": []},
+            "side_role": {"Home Favorite": [], "Away Favorite": [], "Home Underdog": [], "Away Underdog": []},
         }
         for row in graded:
             conf, spread, ats = row.get("_avg_conf_num"), row.get("_market_spread"), row.get("_ats_pm_num")
+            side = row.get("_market_side")
             if conf is not None:
                 bucket = 0 if conf < 15 else 1 if conf < 30 else 2 if conf < 50 else 3
                 groups["avg_conf"][list(groups["avg_conf"])[bucket]].append(row)
             if spread is not None:
                 bucket = 0 if spread < 0 else 1 if spread > 0 else 2
                 groups["market_role"][list(groups["market_role"])[bucket]].append(row)
+                if side == "home" and spread < 0:
+                    groups["side_role"]["Home Favorite"].append(row)
+                elif side == "away" and spread < 0:
+                    groups["side_role"]["Away Favorite"].append(row)
+                elif side == "home" and spread > 0:
+                    groups["side_role"]["Home Underdog"].append(row)
+                elif side == "away" and spread > 0:
+                    groups["side_role"]["Away Underdog"].append(row)
             if ats is not None:
                 groups["ats_direction"][list(groups["ats_direction"])[0 if ats > 0 else 1]].append(row)
-        return {"days_archived": len(dates), "total_graded": summary["graded_games"],
-                **{key: summary[key] for key in ("wins", "losses", "pushes", "win_pct")},
-                **{name: {label: compute_day_summary(items) for label, items in buckets.items()}
-                   for name, buckets in groups.items()}, "history": history}
+        frozen_patterns = {
+            label: {
+                "category": category,
+                "overall": compute_edge_stats([r for r in graded if pred(r)]),
+                "discovery": compute_edge_stats([r for r in discovery_graded if pred(r)]),
+                "validation": compute_edge_stats([r for r in validation_graded if pred(r)]),
+            }
+            for label, category, pred in FROZEN_PATTERN_SPECS
+        }
+        return {
+            "days_archived": len(dates),
+            "total_graded": overall["graded_games"],
+            **{key: overall[key] for key in ("wins", "losses", "pushes", "win_pct", "units_110", "roi_110", "avg_ats_margin")},
+            **{name: {label: compute_edge_stats(items) for label, items in buckets.items()}
+               for name, buckets in groups.items()},
+            "discovery_cutoff": DISCOVERY_CUTOFF_DATE,
+            "baselines": compute_slate_baselines(graded),
+            "periods": {
+                "discovery": {
+                    "label": f"Discovery (<= {DISCOVERY_CUTOFF_DATE})",
+                    "days": discovery_days,
+                    "overall": compute_edge_stats(discovery_graded),
+                    "baselines": compute_slate_baselines(discovery_graded),
+                },
+                "validation": {
+                    "label": "Out-of-Sample (2026-12-09+)",
+                    "days": validation_days,
+                    "overall": compute_edge_stats(validation_graded),
+                    "baselines": compute_slate_baselines(validation_graded),
+                },
+            },
+            "frozen_patterns": frozen_patterns,
+            "history": history,
+        }

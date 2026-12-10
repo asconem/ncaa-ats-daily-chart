@@ -1,8 +1,9 @@
 import requests
 import re
 from datetime import datetime
-from zoneinfo import ZoneInfo
 from typing import List, Dict, Any, Optional
+
+from src.archive import eastern_tz
 
 ESPN_SCOREBOARD_API = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
 
@@ -69,7 +70,7 @@ def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
     Converts game times to US/Eastern formatted like '7:00 PM'.
     """
     if not date_str:
-        date_str = datetime.now(ZoneInfo("America/New_York")).strftime("%Y%m%d")
+        date_str = datetime.now(eastern_tz()).strftime("%Y%m%d")
     else:
         date_str = date_str.replace("-", "")
 
@@ -113,12 +114,13 @@ def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
 
         # Parse start time in Eastern Time
         raw_date = comp.get("date") or event.get("date")
-        dt_sort = datetime.max.replace(tzinfo=ZoneInfo("America/New_York"))
+        et_tz = eastern_tz()
+        dt_sort = datetime.max.replace(tzinfo=et_tz)
         time_display = "TBD"
         if raw_date:
             try:
                 dt_utc = datetime.fromisoformat(raw_date.replace("Z", "+00:00"))
-                dt_et = dt_utc.astimezone(ZoneInfo("America/New_York"))
+                dt_et = dt_utc.astimezone(et_tz)
                 dt_sort = dt_et
                 time_display = dt_et.strftime("%I:%M %p").lstrip("0")
             except Exception:

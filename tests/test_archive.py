@@ -8,7 +8,17 @@ import json
 import os
 import requests
 
-from src.archive import ArchiveStore, SNAPSHOT_FIELDS, compute_day_summary, _git_blob_sha, _time_sort_key
+from src.archive import (
+    ArchiveStore,
+    DISCOVERY_CUTOFF_DATE,
+    SNAPSHOT_FIELDS,
+    _USEasternFallbackTz,
+    _git_blob_sha,
+    _time_sort_key,
+    compute_day_summary,
+    compute_edge_stats,
+    compute_slate_baselines,
+)
 from src.processor import build_daily_chart_rows
 from tests.test_app import SAMPLE_GAMES, SAMPLE_ATS
 
@@ -525,3 +535,113 @@ class ArchiveTests(unittest.TestCase):
         bad_index = Mock(ok=False, status_code=500)
         with patch("src.archive.requests.get", return_value=bad_index):
             self.assertEqual(gh_store._sync_github_index(), set())
+
+    def test_edge_stats_baselines_and_frozen_pattern_discovery_vs_validation_split(self):
+        # Verify compute_day_summary keeps its exact 8-key schema while compute_edge_stats adds -110 metrics
+        self.assertEqual(
+            set(compute_day_summary([])),
+            {"total_games", "graded_games", "wins", "losses", "pushes", "pending", "no_line", "win_pct"},
+        )
+        self.assertEqual(
+            compute_edge_stats([{"_ats_result": "PUSH", "_ats_margin": 0.0}]),
+            {
+                "total_games": 1, "graded_games": 1, "wins": 0, "losses": 0, "pushes": 1,
+                "pending": 0, "no_line": 0, "win_pct": None,
+                "units_110": 0.0, "roi_110": None, "avg_ats_margin": 0.0,
+            },
+        )
+
+        # Build representative Discovery (<= 2026-12-08) and Out-of-Sample (2026-12-09+) rows
+        # Row 1 (Discovery, 2026-12-08): Away Dog +4.5, Opp Cov 66.7% (>=65), Conf 11.1 (<50) -> WIN (+6.5)
+        disc_battle_dog = {
+            **sample(event_id="d1"),
+            "_market_side": "away", "_market_spread": 4.5, "_away_spread": 4.5, "_home_spread": -4.5,
+            "_a_cov_num": 77.8, "_h_cov_num": 66.7, "_avg_conf_num": 11.1, "_ats_pm_num": 4.0,
+            "_is_final": True, "_away_score": 72, "_home_score": 70, "_score_display": "72-70",
+            "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 6.5,
+        }
+        # Row 2 (Discovery, 2026-12-08): Paper-Tiger Home Fav -5.5, ATS +/- -1.2, Conf 52.0 (>=50), 75 vs 23 -> LOSS (-8.5)
+        disc_trap_fav = {
+            **sample(event_id="d2"),
+            "_market_side": "home", "_market_spread": -5.5, "_away_spread": 5.5, "_home_spread": -5.5,
+            "_a_cov_num": 23.0, "_h_cov_num": 75.0, "_avg_conf_num": 52.0, "_ats_pm_num": -1.2,
+            "_is_final": True, "_away_score": 73, "_home_score": 70, "_score_display": "73-70",
+            "_status_detail": "Final", "_ats_result": "LOSS", "_ats_margin": -8.5,
+        }
+        # Row 3 (Discovery, 2026-11-20): Exact-Tie Away Fav -2.5 (Conf == 0.0) -> WIN (+3.5)
+        disc_tie_fav = {
+            **sample(event_id="d3"),
+            "_market_side": "away", "_market_spread": -2.5, "_away_spread": -2.5, "_home_spread": 2.5,
+            "_a_cov_num": 50.0, "_h_cov_num": 50.0, "_avg_conf_num": 0.0, "_ats_pm_num": 2.0,
+            "_is_final": True, "_away_score": 80, "_home_score": 74, "_score_display": "80-74",
+            "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 3.5,
+        }
+        # Row 4 (Validation, 2026-12-09): Home Dog +6.5, Conf 35.0 (Sweet Spot 30-49.9), Opp Cov 60.0 -> WIN (+9.5)
+        val_sweet_dog = {
+            **sample(event_id="v1"),
+            "_market_side": "home", "_market_spread": 6.5, "_away_spread": -6.5, "_home_spread": 6.5,
+            "_a_cov_num": 60.0, "_h_cov_num": 95.0, "_avg_conf_num": 35.0, "_ats_pm_num": 5.5,
+            "_is_final": True, "_away_score": 68, "_home_score": 71, "_score_display": "68-71",
+            "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 9.5,
+        }
+
+        self.store.save_day("2026-11-20", [disc_tie_fav])
+        self.store.save_day(DISCOVERY_CUTOFF_DATE, [disc_battle_dog, disc_trap_fav])
+        self.store.save_day("2026-12-09", [val_sweet_dog])
+
+        analysis = self.store.compute_archive_analysis()
+        self.assertEqual(analysis["discovery_cutoff"], "2026-12-08")
+        self.assertEqual(analysis["periods"]["discovery"]["days"], 2)
+        self.assertEqual(analysis["periods"]["validation"]["days"], 1)
+        self.assertEqual(
+            (analysis["periods"]["discovery"]["overall"]["wins"], analysis["periods"]["discovery"]["overall"]["losses"]),
+            (2, 1),
+        )
+        self.assertEqual(
+            (analysis["periods"]["validation"]["overall"]["wins"], analysis["periods"]["validation"]["overall"]["losses"]),
+            (1, 0),
+        )
+
+        # Verify Side x Role buckets
+        self.assertEqual(analysis["side_role"]["Away Underdog"]["wins"], 1)
+        self.assertEqual(analysis["side_role"]["Home Favorite"]["losses"], 1)
+        self.assertEqual(analysis["side_role"]["Away Favorite"]["wins"], 1)
+        self.assertEqual(analysis["side_role"]["Home Underdog"]["wins"], 1)
+
+        # Verify Unconditional Slate Baselines across the 4 games:
+        # Game d1 (Away Dog won), Game d2 (Home Fav lost -> Away Dog won!), Game d3 (Away Fav won -> Home Dog lost), Game v1 (Home Dog won)
+        # => Blind Underdogs went 3-1 (75.0%)!
+        baselines = compute_slate_baselines([disc_battle_dog, disc_trap_fav, disc_tie_fav, val_sweet_dog])
+        self.assertEqual((baselines["All Underdogs (non-PK)"]["wins"], baselines["All Underdogs (non-PK)"]["losses"]), (3, 1))
+        self.assertEqual((baselines["All Favorites (non-PK)"]["wins"], baselines["All Favorites (non-PK)"]["losses"]), (1, 3))
+        self.assertEqual((baselines["All Away Teams"]["wins"], baselines["All Away Teams"]["losses"]), (3, 1))
+
+        # Verify Frozen Pattern buckets split Discovery vs Validation accurately
+        fp = analysis["frozen_patterns"]
+        self.assertEqual(fp["Battle of Good Covers (Opp Cov >= 60%)"]["discovery"]["wins"], 1)
+        self.assertEqual(fp["Battle of Good Covers (Opp Cov >= 60%)"]["validation"]["wins"], 1)
+        self.assertEqual(fp["Elite Battle of Covers (Opp Cov >= 65%)"]["discovery"]["wins"], 1)
+        self.assertEqual(fp["Elite Battle of Covers (Opp Cov >= 65%)"]["validation"]["graded_games"], 0)
+        self.assertEqual(fp["Underdog Goldilocks (Dog & 0 < Conf < 50)"]["overall"]["wins"], 2)
+        self.assertEqual(fp["Underdog Sweet Spot (Dog & Conf 30-49.9)"]["validation"]["wins"], 1)
+        self.assertEqual(fp["Exact-Tie Favorites (Conf == 0.0)"]["discovery"]["wins"], 1)
+        self.assertEqual(fp["Non-Tie Favorites (Fav & Conf > 0)"]["discovery"]["losses"], 1)
+        self.assertEqual(fp["Paper-Tiger Home Fav (Home Fav & ATS +/- <= 0)"]["discovery"]["losses"], 1)
+        self.assertEqual(fp["Overreaction Cliff (Avg Conf >= 50)"]["discovery"]["losses"], 1)
+        self.assertEqual(fp["Extreme Mismatch (Pick >= 70% & Opp <= 30%)"]["discovery"]["losses"], 1)
+        self.assertEqual(fp["Combined Danger Zones (Any Trap Above)"]["overall"]["losses"], 1)
+        self.assertEqual(fp["Clean Chart (Excluding Danger Zones)"]["overall"]["wins"], 3)
+
+        # Verify CLI report builder runs cleanly on isolated directory
+        from scripts.analyze_archive import build_report
+        cli_report = build_report(directory=Path(self.temp.name), min_team_games=1)
+        self.assertEqual(cli_report["discovery"]["overall"]["graded_games"], 3)
+        self.assertEqual(cli_report["validation"]["overall"]["graded_games"], 1)
+
+    def test_us_eastern_fallback_handles_dst_and_standard_time(self):
+        from datetime import datetime, timezone
+        tz = _USEasternFallbackTz()
+        summer = datetime(2026, 7, 15, 23, 0, tzinfo=timezone.utc).astimezone(tz)
+        winter = datetime(2026, 12, 10, 23, 0, tzinfo=timezone.utc).astimezone(tz)
+        self.assertEqual((summer.hour, summer.tzname()), (19, "EDT"))
+        self.assertEqual((winter.hour, winter.tzname()), (18, "EST"))

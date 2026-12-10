@@ -198,7 +198,7 @@
       border: 1px solid var(--border-grid);
       border-radius: 10px;
       padding: 20px 24px;
-      width: min(860px, calc(100% - 32px));
+      width: min(980px, calc(100% - 32px));
       max-height: calc(100dvh - 48px);
       overflow-y: auto;
       box-shadow: 0 10px 32px rgba(41, 40, 32, 0.22);
@@ -214,15 +214,63 @@
       border-bottom: 1px solid var(--border-subtle);
     }
     .archive-modal-header h2 { margin: 0; font-size: 20px; }
-    .analysis-grid { display: flex; flex-wrap: wrap; gap: 24px; }
-    .analysis-grid table {
+    .analysis-section-title {
+      margin: 18px 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .pattern-table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 14px;
+    }
+    .pattern-table {
+      width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 13px;
+      font-size: 12.5px;
       background: var(--bg-row-odd);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
       overflow: hidden;
+    }
+    .pattern-table th, .pattern-table td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    .pattern-table th { background: var(--bg-table-header); }
+    .pattern-table tbody tr:last-child td { border-bottom: 0; }
+    .pattern-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .badge-positive { background: #dcfce7; color: #065f46; }
+    .badge-watchlist { background: #fef9c3; color: #92400e; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .badge-composite { background: #e2e8f0; color: #1e293b; }
+    .analysis-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+    .analysis-grid table {
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 12.5px;
+      background: var(--bg-row-odd);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .analysis-grid caption {
+      text-align: left;
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 13px;
     }
     .analysis-grid th, .analysis-grid td {
       padding: 6px;
@@ -337,6 +385,10 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[c]));
     const recordText = s => `${s.wins}-${s.losses}-${s.pushes} (${s.win_pct == null ? "—" : s.win_pct + "%"})`;
+    const signedText = (val, suffix = "") => val == null ? "—" : `${val > 0 ? "+" : ""}${val}${suffix}`;
+    const roiText = s => s && s.roi_110 != null ? `${signedText(s.units_110, "u")} (${signedText(s.roi_110, "%")})` : "—";
+    const marginText = s => s && s.avg_ats_margin != null ? signedText(s.avg_ats_margin) : "—";
+    const compactSliceText = s => !s || !s.graded_games ? "0-0-0 (—)" : `${recordText(s)} · ${signedText(s.roi_110, "%")} · ${marginText(s)}m`;
 
     async function loadChart(sync = false) {
       const dateVal = document.getElementById("datePicker").value;
@@ -403,11 +455,47 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Failed to load archive");
         const a = data.analysis;
-        const sections = [["Avg Conf", a.avg_conf], ["Market Role", a.market_role], ["ATS +/- Direction", a.ats_direction]];
-        content.innerHTML = `<p>${a.days_archived} archived days | Overall: ${recordText(a)} | Graded: ${a.total_graded}</p>
-          <div class="analysis-grid">${sections.map(([title, buckets]) => `<table><caption>${title}</caption>
-            <thead><tr><th>Group</th><th>W-L-P (Win %)</th><th>Graded</th></tr></thead><tbody>
-            ${Object.entries(buckets).map(([label, stats]) => `<tr><td>${escapeHtml(label)}</td><td>${recordText(stats)}</td><td>${stats.graded_games}</td></tr>`).join("")}
+        const badgeLabel = { positive: "Sprout", watchlist: "Watch", danger: "Trap", composite: "Net" };
+        const disc = a.periods?.discovery;
+        const val = a.periods?.validation;
+        const periodHtml = disc && val ? `
+          <div class="analysis-section-title">Discovery vs. Out-of-Sample Window &amp; Slate Baselines (at -110)</div>
+          <div class="pattern-table-wrap"><table class="pattern-table">
+            <thead><tr><th>Window / Unconditional Baseline</th><th>Discovery (&le; ${escapeHtml(a.discovery_cutoff)})</th><th>Out-of-Sample (2026-12-09+)</th><th>Cumulative</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Chart Market Picks</strong></td><td>${compactSliceText(disc.overall)}</td><td>${compactSliceText(val.overall)}</td><td>${recordText(a)} · ${roiText(a)} · ${marginText(a)}m</td></tr>
+              ${Object.keys(a.baselines || {}).map(label => `<tr><td>Blind Baseline: ${escapeHtml(label)}</td><td>${compactSliceText(disc.baselines?.[label])}</td><td>${compactSliceText(val.baselines?.[label])}</td><td>${compactSliceText(a.baselines?.[label])}</td></tr>`).join("")}
+            </tbody>
+          </table></div>` : "";
+        const patternsHtml = a.frozen_patterns ? `
+          <div class="analysis-section-title">Frozen Sprouts &amp; Danger-Zone Tracker (Locked ${escapeHtml(a.discovery_cutoff)})</div>
+          <div class="pattern-table-wrap"><table class="pattern-table">
+            <thead><tr><th>Pattern / Regime</th><th>Discovery (&le; ${escapeHtml(a.discovery_cutoff)})</th><th>Out-of-Sample (2026-12-09+)</th><th>Cumulative (-110)</th></tr></thead>
+            <tbody>
+              ${Object.entries(a.frozen_patterns).map(([label, p]) => {
+                const cat = ["positive", "watchlist", "danger", "composite"].includes(p.category) ? p.category : "composite";
+                return `<tr>
+                  <td><span class="pattern-badge badge-${cat}">${escapeHtml(badgeLabel[cat])}</span>${escapeHtml(label)}</td>
+                  <td>${compactSliceText(p.discovery)}</td>
+                  <td>${compactSliceText(p.validation)}</td>
+                  <td>${recordText(p.overall)} · ${roiText(p.overall)}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table></div>` : "";
+        const sections = [
+          ["Side × Role", a.side_role],
+          ["Avg Conf", a.avg_conf],
+          ["Market Role", a.market_role],
+          ["ATS +/- Direction", a.ats_direction],
+        ].filter(([, buckets]) => buckets);
+        content.innerHTML = `<p>${a.days_archived} archived days | Overall: ${recordText(a)} | -110: ${roiText(a)} | Avg Margin: ${marginText(a)} | Graded: ${a.total_graded}</p>
+          ${periodHtml}
+          ${patternsHtml}
+          <div class="analysis-section-title">Cumulative Factor Breakdowns</div>
+          <div class="analysis-grid">${sections.map(([title, buckets]) => `<table><caption>${escapeHtml(title)}</caption>
+            <thead><tr><th>Group</th><th>W-L-P (Win %)</th><th>-110 (ROI)</th><th>AvgM</th><th>Graded</th></tr></thead><tbody>
+            ${Object.entries(buckets).map(([label, stats]) => `<tr><td>${escapeHtml(label)}</td><td>${recordText(stats)}</td><td>${roiText(stats)}</td><td>${marginText(stats)}</td><td>${stats.graded_games}</td></tr>`).join("")}
             </tbody></table>`).join("")}</div>`;
       } catch (err) { content.textContent = `Error: ${err.message}`; }
     }
