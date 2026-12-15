@@ -1,7 +1,7 @@
 {
   "date": "2026-12-14",
   "created_at": "2026-12-14T16:30:35.649822+00:00",
-  "updated_at": "2026-12-14T16:30:35.649822+00:00",
+  "updated_at": "2026-12-15T16:30:33.723893+00:00",
   "metadata": {},
   "rows": [
     {
@@ -28,11 +28,11 @@
       "_home_canonical": "Sacred Heart University",
       "_away_matched": "Queens",
       "_home_matched": "Sacred Heart",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
+      "_away_score": 89,
+      "_home_score": 85,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "89-85",
       "_ats_result": "NO_LINE",
       "_ats_margin": null
     },
@@ -60,13 +60,13 @@
       "_home_canonical": "Howard University",
       "_away_matched": "Towson",
       "_home_matched": "Howard",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 78,
+      "_home_score": 49,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "78-49",
+      "_ats_result": "WIN",
+      "_ats_margin": 27.5
     },
     {
       "Away": "Northwestern State",
@@ -92,13 +92,13 @@
       "_home_canonical": "University of Tennessee at Martin",
       "_away_matched": "NW State",
       "_home_matched": "UT Martin",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 72,
+      "_home_score": 65,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "72-65",
+      "_ats_result": "LOSS",
+      "_ats_margin": -15.5
     },
     {
       "Away": "Stetson",
@@ -124,13 +124,13 @@
       "_home_canonical": "University of Cincinnati",
       "_away_matched": "Stetson",
       "_home_matched": "Cincinnati",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 64,
+      "_home_score": 89,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "64-89",
+      "_ats_result": "LOSS",
+      "_ats_margin": -4.5
     },
     {
       "Away": "Charleston",
@@ -156,13 +156,13 @@
       "_home_canonical": "Belmont University",
       "_away_matched": "Charleston",
       "_home_matched": "Belmont",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 74,
+      "_home_score": 81,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "74-81",
+      "_ats_result": "WIN",
+      "_ats_margin": 8.5
     },
     {
       "Away": "Winthrop",
@@ -188,13 +188,13 @@
       "_home_canonical": "University of Wyoming",
       "_away_matched": "Winthrop",
       "_home_matched": "Wyoming",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 79,
+      "_home_score": 88,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "79-88",
+      "_ats_result": "LOSS",
+      "_ats_margin": -13.5
     },
     {
       "Away": "Denver",
@@ -220,13 +220,13 @@
       "_home_canonical": "Utah Tech University",
       "_away_matched": "Denver",
       "_home_matched": "Utah Tech",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 78,
+      "_home_score": 89,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "78-89",
+      "_ats_result": "LOSS",
+      "_ats_margin": -9.5
     },
     {
       "Away": "Santa Clara",
@@ -252,13 +252,13 @@
       "_home_canonical": "McNeese State University",
       "_away_matched": "Santa Clara",
       "_home_matched": "McNeese",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 84,
+      "_home_score": 86,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "84-86",
+      "_ats_result": "LOSS",
+      "_ats_margin": -5.5
     },
     {
       "Away": "California Baptist",
@@ -284,13 +284,13 @@
       "_home_canonical": "University of California, Davis",
       "_away_matched": "Cal Baptist",
       "_home_matched": "UC Davis",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 53,
+      "_home_score": 71,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "53-71",
+      "_ats_result": "LOSS",
+      "_ats_margin": -15.5
     },
     {
       "Away": "Arizona State",
@@ -316,13 +316,13 @@
       "_home_canonical": "Oregon State University",
       "_away_matched": "Arizona St",
       "_home_matched": "Oregon St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 81,
+      "_home_score": 83,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "81-83",
+      "_ats_result": "LOSS",
+      "_ats_margin": -0.5
     },
     {
       "Away": "Northern Colorado",
@@ -348,23 +348,23 @@
       "_home_canonical": "Stanford University",
       "_away_matched": "N Colorado",
       "_home_matched": "Stanford",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 80,
+      "_home_score": 92,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "80-92",
+      "_ats_result": "WIN",
+      "_ats_margin": 9.5
     }
   ],
   "summary": {
     "total_games": 11,
-    "graded_games": 0,
-    "wins": 0,
-    "losses": 0,
+    "graded_games": 10,
+    "wins": 3,
+    "losses": 7,
     "pushes": 0,
-    "pending": 10,
+    "pending": 0,
     "no_line": 1,
-    "win_pct": null
+    "win_pct": 30.0
   }
 }
