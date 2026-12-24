@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "created_at": "2026-12-23T16:30:35.020123+00:00",
-  "updated_at": "2026-12-23T16:30:35.020123+00:00",
+  "updated_at": "2026-12-24T04:42:55.752489+00:00",
   "metadata": {},
   "rows": [
     {
@@ -28,13 +28,13 @@
       "_home_canonical": "Wagner College",
       "_away_matched": "NJIT",
       "_home_matched": "Wagner",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 69,
+      "_home_score": 71,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "69-71",
+      "_ats_result": "LOSS",
+      "_ats_margin": -3.5
     },
     {
       "Away": "Ohio",
@@ -60,13 +60,13 @@
       "_home_canonical": "Robert Morris University",
       "_away_matched": "Ohio",
       "_home_matched": "Robert Morris",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 92,
+      "_home_score": 74,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "92-74",
+      "_ats_result": "WIN",
+      "_ats_margin": 11.5
     },
     {
       "Away": "Georgetown",
@@ -92,13 +92,13 @@
       "_home_canonical": "University of Connecticut",
       "_away_matched": "Georgetown",
       "_home_matched": "UConn",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 63,
+      "_home_score": 87,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "63-87",
+      "_ats_result": "WIN",
+      "_ats_margin": 10.5
     },
     {
       "Away": "New Mexico",
@@ -124,13 +124,13 @@
       "_home_canonical": "Boise State University",
       "_away_matched": "New Mexico",
       "_home_matched": "Boise St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 73,
+      "_home_score": 61,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "73-61",
+      "_ats_result": "LOSS",
+      "_ats_margin": -8.5
     },
     {
       "Away": "Marquette",
@@ -156,13 +156,13 @@
       "_home_canonical": "Butler University",
       "_away_matched": "Marquette",
       "_home_matched": "Butler",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 80,
+      "_home_score": 77,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "80-77",
+      "_ats_result": "LOSS",
+      "_ats_margin": -4.5
     },
     {
       "Away": "Santa Clara",
@@ -188,13 +188,13 @@
       "_home_canonical": "Oregon State University",
       "_away_matched": "Santa Clara",
       "_home_matched": "Oregon St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 100,
+      "_home_score": 85,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "100-85",
+      "_ats_result": "LOSS",
+      "_ats_margin": -17.5
     },
     {
       "Away": "SE Louisiana",
@@ -220,13 +220,13 @@
       "_home_canonical": "University of Dayton",
       "_away_matched": "SE Louisiana",
       "_home_matched": "Dayton",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 54,
+      "_home_score": 71,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "54-71",
+      "_ats_result": "LOSS",
+      "_ats_margin": -0.5
     },
     {
       "Away": "St. John's",
@@ -252,13 +252,13 @@
       "_home_canonical": "Seton Hall University",
       "_away_matched": "St John's",
       "_home_matched": "Seton Hall",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 75,
+      "_home_score": 68,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "75-68",
+      "_ats_result": "WIN",
+      "_ats_margin": 0.5
     },
     {
       "Away": "Idaho",
@@ -284,23 +284,23 @@
       "_home_canonical": "Arizona State University",
       "_away_matched": "Idaho",
       "_home_matched": "Arizona St",
-      "_away_score": null,
-      "_home_score": null,
-      "_is_final": false,
-      "_status_detail": "",
-      "_score_display": "",
-      "_ats_result": "PENDING",
-      "_ats_margin": null
+      "_away_score": 60,
+      "_home_score": 72,
+      "_is_final": true,
+      "_status_detail": "Final",
+      "_score_display": "60-72",
+      "_ats_result": "WIN",
+      "_ats_margin": 9.5
     }
   ],
   "summary": {
     "total_games": 9,
-    "graded_games": 0,
-    "wins": 0,
-    "losses": 0,
+    "graded_games": 9,
+    "wins": 4,
+    "losses": 5,
     "pushes": 0,
-    "pending": 9,
+    "pending": 0,
     "no_line": 0,
-    "win_pct": null
+    "win_pct": 44.4
   }
 }
