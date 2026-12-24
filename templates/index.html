@@ -198,7 +198,7 @@
       border: 1px solid var(--border-grid);
       border-radius: 10px;
       padding: 20px 24px;
-      width: min(980px, calc(100% - 32px));
+      width: min(1120px, calc(100% - 32px));
       max-height: calc(100dvh - 48px);
       overflow-y: auto;
       box-shadow: 0 10px 32px rgba(41, 40, 32, 0.22);
@@ -252,7 +252,7 @@
       margin-right: 6px;
       vertical-align: middle;
     }
-    .badge-positive { background: #dcfce7; color: #065f46; }
+    .badge-fade, .badge-positive { background: #dcfce7; color: #065f46; }
     .badge-watchlist { background: #fef9c3; color: #92400e; }
     .badge-danger { background: #fee2e2; color: #991b1b; }
     .badge-composite { background: #e2e8f0; color: #1e293b; }
@@ -349,7 +349,7 @@
         <h2 id="archiveModalTitle">Archive &amp; Edge Analysis</h2>
         <button id="closeArchiveButton" class="btn btn-outline" type="button" onclick="closeArchiveModal()">Close</button>
       </div>
-      <p>Results use saved Market picks. Win rates exclude pushes; sample records do not establish a betting edge.</p>
+      <p>FADE rows grade betting against the saved Market pick at -110; PICK/TRAP rows grade the Market pick. Win rates exclude pushes.</p>
       <div id="archiveContent">Loading archived results...</div>
     </dialog>
     <div id="requestStatus" role="status" aria-live="polite"></div>
@@ -455,29 +455,32 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Failed to load archive");
         const a = data.analysis;
-        const badgeLabel = { positive: "Sprout", watchlist: "Watch", danger: "Trap", composite: "Net" };
+        const badgeLabel = { fade: "Fade", positive: "Sprout", watchlist: "Watch", danger: "Trap", composite: "Net" };
         const disc = a.periods?.discovery;
         const val = a.periods?.validation;
+        const fwd = a.periods?.forward;
+        const gen2Cutoff = a.gen2_cutoff || "2026-12-23";
         const periodHtml = disc && val ? `
-          <div class="analysis-section-title">Discovery vs. Out-of-Sample Window &amp; Slate Baselines (at -110)</div>
+          <div class="analysis-section-title">Regime Windows &amp; Unconditional Slate Baselines (at -110)</div>
           <div class="pattern-table-wrap"><table class="pattern-table">
-            <thead><tr><th>Window / Unconditional Baseline</th><th>Discovery (&le; ${escapeHtml(a.discovery_cutoff)})</th><th>Out-of-Sample (2026-12-09+)</th><th>Cumulative</th></tr></thead>
+            <thead><tr><th>Window / Unconditional Baseline</th><th>Early (&le; ${escapeHtml(a.discovery_cutoff)})</th><th>Mid-Dec (12-09..${escapeHtml(gen2Cutoff.slice(5))})</th><th>Forward OOS (12-24+)</th><th>Cumulative</th></tr></thead>
             <tbody>
-              <tr><td><strong>Chart Market Picks</strong></td><td>${compactSliceText(disc.overall)}</td><td>${compactSliceText(val.overall)}</td><td>${recordText(a)} · ${roiText(a)} · ${marginText(a)}m</td></tr>
-              ${Object.keys(a.baselines || {}).map(label => `<tr><td>Blind Baseline: ${escapeHtml(label)}</td><td>${compactSliceText(disc.baselines?.[label])}</td><td>${compactSliceText(val.baselines?.[label])}</td><td>${compactSliceText(a.baselines?.[label])}</td></tr>`).join("")}
+              <tr><td><strong>Chart Market Picks</strong></td><td>${compactSliceText(disc.overall)}</td><td>${compactSliceText(val.overall)}</td><td>${compactSliceText(fwd?.overall)}</td><td>${recordText(a)} · ${roiText(a)} · ${marginText(a)}m</td></tr>
+              ${Object.keys(a.baselines || {}).map(label => `<tr><td>Blind Baseline: ${escapeHtml(label)}</td><td>${compactSliceText(disc.baselines?.[label])}</td><td>${compactSliceText(val.baselines?.[label])}</td><td>${compactSliceText(fwd?.baselines?.[label])}</td><td>${compactSliceText(a.baselines?.[label])}</td></tr>`).join("")}
             </tbody>
           </table></div>` : "";
         const patternsHtml = a.frozen_patterns ? `
-          <div class="analysis-section-title">Frozen Sprouts &amp; Danger-Zone Tracker (Locked ${escapeHtml(a.discovery_cutoff)})</div>
+          <div class="analysis-section-title">Generation-2 Fade &amp; Watchlist Tracker (Locked ${escapeHtml(gen2Cutoff)}, Action Perspective at -110)</div>
           <div class="pattern-table-wrap"><table class="pattern-table">
-            <thead><tr><th>Pattern / Regime</th><th>Discovery (&le; ${escapeHtml(a.discovery_cutoff)})</th><th>Out-of-Sample (2026-12-09+)</th><th>Cumulative (-110)</th></tr></thead>
+            <thead><tr><th>Signal / Rule</th><th>Early (&le; ${escapeHtml(a.discovery_cutoff)})</th><th>Mid-Dec (12-09..${escapeHtml(gen2Cutoff.slice(5))})</th><th>Forward OOS (12-24+)</th><th>Cumulative (-110)</th></tr></thead>
             <tbody>
               ${Object.entries(a.frozen_patterns).map(([label, p]) => {
-                const cat = ["positive", "watchlist", "danger", "composite"].includes(p.category) ? p.category : "composite";
+                const cat = ["fade", "positive", "watchlist", "danger", "composite"].includes(p.category) ? p.category : "composite";
                 return `<tr>
                   <td><span class="pattern-badge badge-${cat}">${escapeHtml(badgeLabel[cat])}</span>${escapeHtml(label)}</td>
                   <td>${compactSliceText(p.discovery)}</td>
                   <td>${compactSliceText(p.validation)}</td>
+                  <td>${compactSliceText(p.forward)}</td>
                   <td>${recordText(p.overall)} · ${roiText(p.overall)}</td>
                 </tr>`;
               }).join("")}

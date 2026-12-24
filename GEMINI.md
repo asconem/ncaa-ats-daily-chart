@@ -52,7 +52,7 @@ Every generated chart (Web UI, `.xlsx`, and `.pdf`) has the exact 8-column struc
 - `scripts/`
   - `build_team_mappers.py`: Fetches live ESPN D1 teams and TeamRankings ATS table, validates the 365-to-365 bijection, and writes the `config/` JSON files.
   - `verify_team_mappers.py`: Offline and `--live` verification CLI.
-  - `analyze_archive.py`: Offline ATS archive audit CLI reporting Discovery (`<= 2026-12-08`) vs. Out-of-Sample (`2026-12-09+`) frozen pattern performance, unconditional baselines, monthly/spread splits, and recurring team streaks.
+  - `analyze_archive.py`: Offline ATS archive audit CLI reporting Early Discovery (`<= 2026-12-08`), Mid-Dec OOS (`2026-12-09..2026-12-23`), and Gen-2 Forward OOS (`2026-12-24+`) performance across Generation-2 fades, watchlists, unconditional baselines, monthly/spread splits, and descriptive team leaderboards.
 - `tests/`
   - `test_team_mapper.py`: Bijection integrity, collision detection, non-D1 rejection, and sync validation tests.
   - `test_espn_scraper.py`: Odds/spread parsing (`PK`, favorites, `homeTeamOdds`/`awayTeamOdds` fallbacks) and chronological scoreboard parsing.
@@ -91,7 +91,7 @@ source .venv/bin/activate
 # Rebuild mapping artifacts after updating config/team_identities.json
 .venv/bin/python scripts/build_team_mappers.py
 
-# Run offline ATS archive & frozen pattern audit (Discovery <= 2026-12-08 vs Out-of-Sample 2026-12-09+)
+# Run offline ATS archive & Generation-2 pattern audit (Early <= 2026-12-08 | Mid-Dec 12-09..23 | Forward 12-24+)
 .venv/bin/python scripts/analyze_archive.py
 
 # Deploy to Vercel production (Git push to main auto-deploys; do NOT also run `vercel deploy --prod` on the same commit)
@@ -168,34 +168,39 @@ git push origin main
   Analysis buckets: `Side × Role` (`Home Favorite`, `Away Favorite`,
   `Home Underdog`, `Away Underdog`); Avg Conf [0,15), [15,30), [30,50), [50,+∞);
   Market negative, positive, zero spreads; ATS +/- positive versus <=0; plus
-  unconditional slate `baselines` and `frozen_patterns` split at
-  `DISCOVERY_CUTOFF_DATE = "2026-12-08"` (`periods.discovery` `<= 2026-12-08`
-  versus `periods.validation` `2026-12-09+`). Only graded rows count.
+  unconditional slate `baselines` and Generation-2 `frozen_patterns` (action-perspective
+  `-110` grading for `FADE:` vs `PICK:`/`TRAP:`, enriched with strictly causal prior-day
+  ATS streaks) split across `DISCOVERY_CUTOFF_DATE = "2026-12-08"` (`periods.discovery`),
+  `GEN2_CUTOFF_DATE = "2026-12-23"` (`periods.validation` `2026-12-09..2026-12-23`),
+  and `periods.forward` (`2026-12-24+`). Only graded rows count.
 - Tests must isolate archive directories. New coverage lives in `test_archive.py`
   and the existing processor/scraper/app/exporter suites. See README's verification
   record for the tested local flow and deployment limitations.
 
 ---
 
-## Frozen Pattern Validation & Deep-Dive Roadmap (`2026-12-08` Cutoff)
+## Generation-2 Pattern Lineup & Roadmap (`2026-12-23` Cutoff)
 - **No Separate Memory Files**: `GEMINI.md` is the canonical project memory/instruction file in this repository.
-- **Discovery Baseline (`<= 2026-12-08`, `n = 1,158` graded games across 26 completed slates)**:
-  - **Headline & Unconditional Macro Tide**: Chart picks sit at `575-583` (`49.7%`, `-0.09` avg margin, `-60.3u` at `-110`) largely because the chart picks Favorites 60% of the time while blind Underdogs went `632-526` (`54.6%`, `55.7%` Nov -> `52.1%` Dec) and blind Away teams went `625-533` (`54.0%`). Always benchmark sprouts against `compute_slate_baselines` (`All Underdogs`, `All Favorites`, `All Away`, `All Home`), not just `50%`.
-  - **Positive Sprouts**:
-    - *Battle of Good Covers* (`Opp Cov >= 60%`, `n = 150`): `85-65` (`56.7%`, `+8.2%` ROI; `52.9%` Nov -> `71.0%` Dec; Dogs `66.0%`, Favs `52.0%`). At `Opp Cov >= 65%` (`n = 99`): `58-41` (`58.6%`, `+11.8%` ROI, `+2.28` margin).
-    - *Underdog Goldilocks* (`Underdog` & `0 < Avg Conf < 50`, `n = 404`): `228-176` (`56.4%`, `+7.7%` ROI, `+1.38` margin). Tightest subset `Dog & Avg Conf 30-49.9` (`n = 117`): `68-49` (`58.1%`, `+11.0%` ROI; `56.3%` Nov -> `63.3%` Dec).
-  - **Watchlist**:
-    - *Exact-Tie Favorites* (`Avg Conf == 0.0`, `n = 115`): `63-52` (`54.8%`, `+4.6%` ROI, led by Away Fav ties `21-11`, `65.6%`) vs. *Non-Tie Favorites* (`Fav & Avg Conf > 0`, `n = 580`): `256-324` (`44.1%`, `-15.7%` ROI).
-  - **Danger Zones / Traps**:
-    - *Paper-Tiger Home Favorites* (`Home Fav` & `ATS +/- <= 0.0`, `n = 172`): `69-103` (`40.1%`, `-23.4%` ROI, `-2.27` margin; `40.2%` Nov / `40.0%` Dec).
-    - *Overreaction Cliff* (`Avg Conf >= 50.0`, `n = 154`): `71-83` (`46.1%`, `-12.0%` ROI; `50.0%` H1 -> `26.9%` H2 / `25.0%` Dec).
-    - *Extreme Mismatch* (`Pick Cov >= 70%` & `Opp Cov <= 30%`, `n = 71`): `28-43` (`39.4%`, `-24.7%` ROI; `45.1%` H1 -> `25.0%` H2 / `10.0%` Dec).
-    - *Combined Danger Zones vs. Clean Chart*: Traps (`n = 321`) went `135-186` (`42.1%`, `-19.7%` ROI; `36.4%` Dec) vs. Clean Chart (`n = 837`) `440-397` (`52.6%`, `+0.4%` ROI; `53.5%` Dec).
-- **Validation Discipline & Deep-Dive Schedule**:
-  - **Do Not Tune Thresholds Mid-Sample**: Score `2026-12-09+` strictly out-of-sample using the frozen predicates in `src/archive.py` (`FROZEN_PATTERN_SPECS`) and `scripts/analyze_archive.py` without moving cutoffs early.
-  - **Sanity Check (~Dec 18–19)**: Quick verification that `2026-12-09+` archives and grading are populating cleanly; no threshold changes.
-  - **Checkpoint 1 — End of Non-Conference Deep Dive (Dec 29–31)**: Target ~650–850+ out-of-sample graded games (~80–150+ per core sprout) once teams have 10–14 D1 games; evaluate which sprouts beat the late-December blind baselines and retire noise.
-  - **Checkpoint 2 — Conference-Play Regime Deep Dive (Jan 18–25)**: After ~3 weeks of conference play, test which surviving sprouts hold up under conference familiarity and tighter spreads before promoting any signal to active chart filters or betting rules.
+- **41-Slate Deep-Dive Findings (`2026-11-13` – `2026-12-23`, `n = 1,724` graded games: `1,158` Discovery `<= 12-08` + `566` Mid-Dec OOS `12-09..23`)**:
+  - **Core Structural Law**: TeamRankings `Cover %` acts as a **mean-reversion / market-overvaluation signal**, not a momentum signal. Chart picks sit at `840-884` (`48.7%`, `49.7%` Discovery -> `46.8%` Mid-Dec OOS) and trailed blind underdogs in `6/6` weeks.
+  - **Two Macro Shifts That Killed Gen-1 Momentum Sprouts**:
+    1. *Blind Underdog Wave Ended*: Blind underdogs dropped from `632-526` (`54.6%`) in `<= 12-08` to `278-288` (`49.1%`) in `12-09..23`. Without that tailwind, *Underdog Goldilocks* (`44.5%` OOS, `-34.3u`), *Underdog Sweet Spot* (`44.0%` OOS), *Battle of Good Covers >=60%* (`42.3%` OOS), and *Elite Battle >=65%* (`30.8%` OOS) all failed and were retired.
+    2. *Binomial `Avg Conf` Compression*: As team games grew from `2–3` to `10–13`, `MeanConf` fell from `33.2` (Week 1) to `15.2` (Week 6), and `Conf >= 50` shrank from `29.1%` of games to `0.9%` (`3/336` in Week 6), inverting *Overreaction Cliff* (`10-4` OOS) and *Extreme Mismatch* (`8-3` OOS). Both were retired.
+  - **Team Leaderboards Do Not Persist**: The `37` hottest Discovery teams (`>= 75%` ATS) went `55-53` (`50.9%`) in `12-09..23`; the `28` coldest (`<= 25%` ATS) went `47-45` (`51.1%`).
+- **Locked Generation-2 Lineup (`FROZEN_PATTERN_SPECS` in `src/archive.py`, scored at `-110` from the action perspective)**:
+  - **Core Favorite Fades (`FADE:` — bet the "ugly" underdog against the chart's selected Favorite)**:
+    - *Double-Confirm Fav Fade* (`Fav & Conf >= 15 & [ATS +/- <= 0 or > +5.0]`): `133-102` (`56.6%`) Early | `47-28` (`62.7%`, `+19.6%` ROI) Mid-Dec | `180-130` (`58.1%`, `+10.9%` ROI, `0` losing weeks) Cum.
+    - *Barbell Margin Fav Fade* (`Fav & Conf > 0 & [ATS +/- <= 0 or > +5.0]`): `188-141` (`57.1%`) Early | `76-58` (`56.7%`) Mid-Dec | `264-199` (`57.0%`, `+8.9%` ROI, `6/6` winning weeks) Cum.
+    - *Non-Tie Paper-Tiger Home Fav Fade* (`Home Fav & Conf > 0 & ATS +/- <= 0`, adding `Conf > 0` to stop Exact-Tie pollution): `81-54` (`60.0%`) Early | `35-27` (`56.5%`) Mid-Dec | `116-81` (`58.9%`, `+12.4%` ROI) Cum. (*All Non-Tie Paper-Tiger Favs*: `148-109`, `57.6%`, `6/6` winning weeks.)
+    - *Blowout-Margin Fav Fade* (`Fav & Conf > 0 & ATS +/- > +5.0`): `86-70` (`55.1%`) Early | `30-20` (`60.0%`) Mid-Dec | `116-90` (`56.3%`, `6/6` winning weeks) Cum.
+    - *Overhyped Favorite Fade* (`Fav & Conf >= 20`): `198-152` (`56.6%`) Early | `68-53` (`56.2%`) Mid-Dec | `266-205` (`56.5%`, `+7.8%` ROI, `6/6` winning weeks) Cum. (*All Non-Tie Favs `Conf > 0`*: `483-397`, `54.9%`.)
+    - *Hot-Streak Fades* (causal prior-day `2+` ATS cover streak): *Hot-Streak Fav Fade* (`84-56`, `60.0%` Early | `57-47`, `54.8%` Mid-Dec | `141-103`, `57.8%` Cum); *All Hot-Streak Picks Fade* (`239-194`, `55.2%` Cum, `56.1%` Mid-Dec).
+    - *Composite Tier-1 Fav Fade Union* (`Fav & Conf > 0 & [Conf >= 20 or ATS <= 0 or ATS > +5]`): `385-298` (`56.4%`, `+7.6%` ROI, `+52.0u`) Cum.
+  - **Watchlist Pro-Chart Picks (`PICK:`) & Danger Benchmark (`TRAP:`)**:
+    - *Bounce-Back Underdog* (`Dog & Conf > 0 & Prior ATS Loss`): `78-53` (`59.5%`) Early | `59-51` (`53.6%`) Mid-Dec | `137-104` (`56.8%`, `6/6` winning weeks) Cum — vs. *Chasing Winner Dog Trap* (`Prior ATS Win`), which plunged to `46-77` (`37.4%`) in Mid-Dec.
+    - *Exact-Tie Favorites* (`Conf == 0.0`): `63-52` (`54.8%`) Early | `19-14` (`57.6%`) Mid-Dec | `82-66` (`55.4%`) Cum (keep modest due to `n = 33` Mid-Dec sample).
+- **Forward Validation Discipline (`2026-12-24+`)**:
+  - Score `2026-12-24+` strictly out-of-sample in `periods.forward` (`Gen-2 Forward OOS`) without tuning thresholds mid-stream, and re-evaluate at **Conference-Play Checkpoint (`Jan 18–25`)** after ~3 weeks of conference familiarity and tighter spreads.
 
 ---
 

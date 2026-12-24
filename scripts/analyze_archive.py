@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repeatable offline ATS archive audit: frozen sprouts, baselines, monthly & spread splits."""
+"""Repeatable offline ATS archive audit: Generation-2 fades, watchlists, baselines, monthly & spread splits."""
 
 import argparse
 import json
@@ -15,8 +15,11 @@ from src.archive import (
     ArchiveStore,
     DISCOVERY_CUTOFF_DATE,
     FROZEN_PATTERN_SPECS,
+    GEN2_CUTOFF_DATE,
+    _compute_pattern_stats,
     compute_edge_stats,
     compute_slate_baselines,
+    enrich_graded_rows_with_streaks,
 )
 
 
@@ -60,27 +63,32 @@ def _spread_band(spread):
     return "20.0+"
 
 
-def build_report(directory: Path = None, cutoff: str = DISCOVERY_CUTOFF_DATE, min_team_games: int = 5) -> dict:
+def build_report(
+    directory: Path = None,
+    cutoff: str = DISCOVERY_CUTOFF_DATE,
+    gen2_cutoff: str = GEN2_CUTOFF_DATE,
+    min_team_games: int = 5,
+) -> dict:
     store = ArchiveStore(directory=directory, github_token="")
     analysis = store.compute_archive_analysis()
     dates = sorted(
         p.stem for p in store.directory.glob("????-??-??.json")
     ) if store.directory and store.directory.exists() else []
 
-    graded_with_date = []
-    by_month = defaultdict(list)
+    dated_day_rows = []
     for day in dates:
         loaded = store.load_day(day, _skip_github=True)
-        if not loaded:
-            continue
-        for row in loaded["rows"]:
-            if row.get("_ats_result") in ("WIN", "LOSS", "PUSH"):
-                tagged = {**row, "_date": day}
-                graded_with_date.append(tagged)
-                by_month[day[:7]].append(tagged)
+        if loaded:
+            dated_day_rows.append((day, loaded["rows"]))
+
+    graded_with_date = enrich_graded_rows_with_streaks(dated_day_rows)
+    by_month = defaultdict(list)
+    for row in graded_with_date:
+        by_month[row["_date"][:7]].append(row)
 
     disc_rows = [r for r in graded_with_date if r["_date"] <= cutoff]
-    val_rows = [r for r in graded_with_date if r["_date"] > cutoff]
+    val_rows = [r for r in graded_with_date if cutoff < r["_date"] <= gen2_cutoff]
+    fwd_rows = [r for r in graded_with_date if r["_date"] > gen2_cutoff]
 
     monthly = {month: compute_edge_stats(rows) for month, rows in sorted(by_month.items())}
     bands = ["0.0 (PK)", "0.5 - 3.5", "4.0 - 7.5", "8.0 - 12.5", "13.0 - 19.5", "20.0+"]
@@ -119,15 +127,18 @@ def build_report(directory: Path = None, cutoff: str = DISCOVERY_CUTOFF_DATE, mi
     custom_patterns = {
         label: {
             "category": category,
-            "overall": compute_edge_stats([r for r in graded_with_date if pred(r)]),
-            "discovery": compute_edge_stats([r for r in disc_rows if pred(r)]),
-            "validation": compute_edge_stats([r for r in val_rows if pred(r)]),
+            "action": "fade" if invert else "pick",
+            "overall": _compute_pattern_stats(graded_with_date, pred, invert=invert),
+            "discovery": _compute_pattern_stats(disc_rows, pred, invert=invert),
+            "validation": _compute_pattern_stats(val_rows, pred, invert=invert),
+            "forward": _compute_pattern_stats(fwd_rows, pred, invert=invert),
         }
-        for label, category, pred in FROZEN_PATTERN_SPECS
+        for label, category, invert, pred in FROZEN_PATTERN_SPECS
     }
 
     return {
         "cutoff": cutoff,
+        "gen2_cutoff": gen2_cutoff,
         "days_archived": analysis["days_archived"],
         "overall": compute_edge_stats(graded_with_date),
         "discovery": {
@@ -137,6 +148,10 @@ def build_report(directory: Path = None, cutoff: str = DISCOVERY_CUTOFF_DATE, mi
         "validation": {
             "overall": compute_edge_stats(val_rows),
             "baselines": compute_slate_baselines(val_rows),
+        },
+        "forward": {
+            "overall": compute_edge_stats(fwd_rows),
+            "baselines": compute_slate_baselines(fwd_rows),
         },
         "baselines": compute_slate_baselines(graded_with_date),
         "side_role": analysis["side_role"],
@@ -154,58 +169,72 @@ def build_report(directory: Path = None, cutoff: str = DISCOVERY_CUTOFF_DATE, mi
 
 def print_report(report: dict) -> None:
     cutoff = report["cutoff"]
-    print(f"=== NCAA D1 ATS ARCHIVE AUDIT (Cutoff: {cutoff} | Days: {report['days_archived']}) ===")
+    gen2 = report["gen2_cutoff"]
+    print(f"=== NCAA D1 ATS ARCHIVE AUDIT (Gen-1: {cutoff} | Gen-2: {gen2} | Days: {report['days_archived']}) ===")
     print(_format_stats_line("Cumulative Chart Picks", report["overall"]))
-    print(_format_stats_line(f"Discovery (<= {cutoff})", report["discovery"]["overall"]))
-    print(_format_stats_line(f"Out-of-Sample (> {cutoff})", report["validation"]["overall"]))
+    print(_format_stats_line(f"Early Discovery (<= {cutoff})", report["discovery"]["overall"]))
+    print(_format_stats_line(f"Mid-Dec OOS ({cutoff} < d <= {gen2})", report["validation"]["overall"]))
+    print(_format_stats_line(f"Gen-2 Forward OOS (> {gen2})", report["forward"]["overall"]))
 
     print("\n--- UNCONDITIONAL SLATE BASELINES (Cumulative) ---")
     for label, stats in report["baselines"].items():
         print(_format_stats_line(label, stats))
 
-    print(f"\n--- FROZEN SPROUTS & DANGER ZONES: DISCOVERY (<= {cutoff}) ---")
+    print(f"\n--- GEN-2 TRACKED PATTERNS: EARLY DISCOVERY (<= {cutoff}) ---")
     for label, entry in report["frozen_patterns"].items():
         tag = f"[{entry['category'].upper()}] {label}"
-        print(_format_stats_line(tag, entry["discovery"], width=58))
+        print(_format_stats_line(tag, entry["discovery"], width=76))
 
-    print(f"\n--- FROZEN SPROUTS & DANGER ZONES: OUT-OF-SAMPLE (> {cutoff}) ---")
+    print(f"\n--- GEN-2 TRACKED PATTERNS: MID-DEC OOS ({cutoff} < d <= {gen2}) ---")
     for label, entry in report["frozen_patterns"].items():
         tag = f"[{entry['category'].upper()}] {label}"
-        print(_format_stats_line(tag, entry["validation"], width=58))
+        print(_format_stats_line(tag, entry["validation"], width=76))
 
-    print("\n--- SIDE x ROLE (Cumulative) ---")
+    if report["forward"]["overall"]["graded_games"]:
+        print(f"\n--- GEN-2 TRACKED PATTERNS: FORWARD OOS (> {gen2}) ---")
+        for label, entry in report["frozen_patterns"].items():
+            tag = f"[{entry['category'].upper()}] {label}"
+            print(_format_stats_line(tag, entry["forward"], width=76))
+
+    print("\n--- GEN-2 TRACKED PATTERNS: CUMULATIVE (-110 ACTION PERSPECTIVE) ---")
+    for label, entry in report["frozen_patterns"].items():
+        tag = f"[{entry['category'].upper()}] {label}"
+        print(_format_stats_line(tag, entry["overall"], width=76))
+
+    print("\n--- SIDE x ROLE (Cumulative Chart Picks) ---")
     for label, stats in report["side_role"].items():
         print(_format_stats_line(label, stats))
 
-    print("\n--- BY MONTH ---")
+    print("\n--- BY MONTH (Chart Picks) ---")
     for month, stats in report["monthly"].items():
         print(_format_stats_line(month, stats))
 
-    print("\n--- SPREAD MAGNITUDE (Cumulative) ---")
+    print("\n--- SPREAD MAGNITUDE (Cumulative Chart Picks) ---")
     for band, stats in report["spread_splits"].items():
         if stats["graded_games"]:
             print(_format_stats_line(band, stats))
 
     if report["hottest_picks"]:
-        print("\n--- TOP RECURRING CHART PICKS ---")
+        print("\n--- RECURRING CHART PICKS (Descriptive Only — 50.9% OOS Non-Persistent) ---")
         for team, stats in report["hottest_picks"].items():
             print(_format_stats_line(f"PICK: {team}", stats))
-
-    if report["best_fades"]:
-        print("\n--- MOST PROFITABLE RECURRING FADES (Chart picked opponent) ---")
-        for team, stats in report["best_fades"].items():
-            print(_format_stats_line(f"FADE: {team}", stats))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive-dir", type=Path, default=None, help="Override data/archive directory")
-    parser.add_argument("--cutoff", default=DISCOVERY_CUTOFF_DATE, help="Discovery cutoff YYYY-MM-DD")
+    parser.add_argument("--cutoff", default=DISCOVERY_CUTOFF_DATE, help="Gen-1 discovery cutoff YYYY-MM-DD")
+    parser.add_argument("--gen2-cutoff", default=GEN2_CUTOFF_DATE, help="Gen-2 calibration cutoff YYYY-MM-DD")
     parser.add_argument("--min-team-games", type=int, default=5, help="Minimum appearances for team leaderboards")
     parser.add_argument("--json", action="store_true", help="Emit JSON report instead of formatted tables")
     args = parser.parse_args()
 
-    report = build_report(directory=args.archive_dir, cutoff=args.cutoff, min_team_games=args.min_team_games)
+    report = build_report(
+        directory=args.archive_dir,
+        cutoff=args.cutoff,
+        gen2_cutoff=args.gen2_cutoff,
+        min_team_games=args.min_team_games,
+    )
     if args.json:
         print(json.dumps(report, indent=2))
     else:

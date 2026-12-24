@@ -20,6 +20,7 @@ FALLBACK_DIRECTORY = Path("/tmp/ncaa-ats-daily-chart/archive")
 DEFAULT_GITHUB_REPO = "asconem/ncaa-ats-daily-chart"
 GITHUB_API_BASE = "https://api.github.com"
 DISCOVERY_CUTOFF_DATE = "2026-12-08"
+GEN2_CUTOFF_DATE = "2026-12-23"
 SNAPSHOT_FIELDS = (
     "Market", "_market_side", "_market_team", "_market_abbrev", "_market_spread",
     "_away_spread", "_home_spread", "A Cover %", "H Cover %", "Avg Conf", "ATS +/-",
@@ -176,45 +177,73 @@ def compute_slate_baselines(graded_rows):
     }
 
 
-def _is_paper_tiger_home_fav(row):
-    side, spread, _, ats_pm, _, _ = _row_cover_context(row)
-    return side == "home" and spread is not None and spread < 0 and ats_pm is not None and ats_pm <= 0
+def _compute_pattern_stats(rows, pred, *, invert=False):
+    matched = [r for r in rows if pred(r)]
+    if not invert:
+        return compute_edge_stats(matched)
+    faded = []
+    for r in matched:
+        res = r.get("_ats_result")
+        margin = r.get("_ats_margin")
+        flipped_margin = (-margin if margin is not None else None)
+        if res == "WIN":
+            faded.append({"_ats_result": "LOSS", "_ats_margin": flipped_margin})
+        elif res == "LOSS":
+            faded.append({"_ats_result": "WIN", "_ats_margin": flipped_margin})
+        elif res == "PUSH":
+            faded.append({"_ats_result": "PUSH", "_ats_margin": 0.0 if margin is not None else None})
+    return compute_edge_stats(faded)
 
 
-def _is_overreaction_cliff(row):
-    _, _, conf, _, _, _ = _row_cover_context(row)
-    return conf is not None and conf >= 50
-
-
-def _is_extreme_mismatch(row):
-    _, _, _, _, pick_cov, opp_cov = _row_cover_context(row)
-    return pick_cov is not None and opp_cov is not None and pick_cov >= 70 and opp_cov <= 30
-
-
-def _is_any_danger_zone(row):
-    return _is_paper_tiger_home_fav(row) or _is_overreaction_cliff(row) or _is_extreme_mismatch(row)
-
-
-def _has_opp_cov_at_least(threshold):
-    def _pred(row):
-        opp_cov = _row_cover_context(row)[5]
-        return opp_cov is not None and opp_cov >= threshold
-    return _pred
-
-
-def _is_underdog_conf_band(low, high, *, inclusive_low=False):
-    def _pred(row):
-        _, spread, conf, _, _, _ = _row_cover_context(row)
-        if spread is None or spread <= 0 or conf is None:
-            return False
-        low_ok = (conf >= low) if inclusive_low else (conf > low)
-        return low_ok and conf < high
-    return _pred
-
-
-def _is_exact_tie(row):
-    conf = _row_cover_context(row)[2]
-    return conf is not None and conf == 0
+def enrich_graded_rows_with_streaks(dated_day_rows):
+    """Tag graded rows chronologically with strictly causal prior-day ATS streaks."""
+    streaks = {}
+    enriched = []
+    for day, day_rows in sorted(dated_day_rows, key=lambda item: item[0]):
+        graded_today = [r for r in day_rows if r.get("_ats_result") in ("WIN", "LOSS", "PUSH")]
+        for r in graded_today:
+            side = r.get("_market_side")
+            away_key = r.get("_away_canonical") or r.get("Away")
+            home_key = r.get("_home_canonical") or r.get("Home")
+            if side == "away":
+                pick_key, opp_key = away_key, home_key
+            elif side == "home":
+                pick_key, opp_key = home_key, away_key
+            else:
+                pick_key = opp_key = None
+            enriched.append({
+                **r,
+                "_date": day,
+                "_pick_streak": streaks.get(pick_key, 0) if pick_key else 0,
+                "_opp_streak": streaks.get(opp_key, 0) if opp_key else 0,
+            })
+        for r in graded_today:
+            side = r.get("_market_side")
+            res = r.get("_ats_result")
+            away_key = r.get("_away_canonical") or r.get("Away")
+            home_key = r.get("_home_canonical") or r.get("Home")
+            if side == "away":
+                pick_key, opp_key = away_key, home_key
+            elif side == "home":
+                pick_key, opp_key = home_key, away_key
+            else:
+                continue
+            if res == "PUSH":
+                if pick_key:
+                    streaks[pick_key] = 0
+                if opp_key:
+                    streaks[opp_key] = 0
+            elif res in ("WIN", "LOSS"):
+                pick_won = (res == "WIN")
+                for key, won in ((pick_key, pick_won), (opp_key, not pick_won)):
+                    if not key:
+                        continue
+                    prev = streaks.get(key, 0)
+                    if won:
+                        streaks[key] = prev + 1 if prev > 0 else 1
+                    else:
+                        streaks[key] = prev - 1 if prev < 0 else -1
+    return enriched
 
 
 def _is_non_tie_favorite(row):
@@ -222,18 +251,78 @@ def _is_non_tie_favorite(row):
     return spread is not None and spread < 0 and conf is not None and conf > 0
 
 
+def _is_non_tie_paper_tiger_home_fav(row):
+    side, spread, conf, ats_pm, _, _ = _row_cover_context(row)
+    return (side == "home" and spread is not None and spread < 0
+            and conf is not None and conf > 0 and ats_pm is not None and ats_pm <= 0)
+
+
+def _is_non_tie_paper_tiger_fav(row):
+    return _is_non_tie_favorite(row) and (row.get("_ats_pm_num") is not None and row["_ats_pm_num"] <= 0)
+
+
+def _is_blowout_margin_fav(row):
+    return _is_non_tie_favorite(row) and (row.get("_ats_pm_num") is not None and row["_ats_pm_num"] > 5.0)
+
+
+def _is_barbell_margin_fav(row):
+    return _is_non_tie_paper_tiger_fav(row) or _is_blowout_margin_fav(row)
+
+
+def _is_overhyped_fav(min_conf):
+    def _pred(row):
+        _, spread, conf, _, _, _ = _row_cover_context(row)
+        return spread is not None and spread < 0 and conf is not None and conf >= min_conf
+    return _pred
+
+
+def _is_double_confirm_fav(row):
+    return _is_overhyped_fav(15)(row) and _is_barbell_margin_fav(row)
+
+
+def _is_hot_streak_pick(row):
+    conf = _row_cover_context(row)[2]
+    return conf is not None and conf > 0 and (row.get("_pick_streak") or 0) >= 2
+
+
+def _is_hot_streak_fav(row):
+    return _is_non_tie_favorite(row) and (row.get("_pick_streak") or 0) >= 2
+
+
+def _is_bounce_back_dog(row):
+    _, spread, conf, _, _, _ = _row_cover_context(row)
+    return spread is not None and spread > 0 and conf is not None and conf > 0 and (row.get("_pick_streak") or 0) <= -1
+
+
+def _is_chasing_winner_dog(row):
+    _, spread, conf, _, _, _ = _row_cover_context(row)
+    return spread is not None and spread > 0 and conf is not None and conf > 0 and (row.get("_pick_streak") or 0) >= 1
+
+
+def _is_exact_tie(row):
+    conf = _row_cover_context(row)[2]
+    return conf is not None and conf == 0
+
+
+def _is_tier1_fav_fade_union(row):
+    return _is_overhyped_fav(20)(row) or _is_barbell_margin_fav(row)
+
+
+# (label, category, invert_chart_pick, predicate)
 FROZEN_PATTERN_SPECS = (
-    ("Battle of Good Covers (Opp Cov >= 60%)", "positive", _has_opp_cov_at_least(60)),
-    ("Elite Battle of Covers (Opp Cov >= 65%)", "positive", _has_opp_cov_at_least(65)),
-    ("Underdog Goldilocks (Dog & 0 < Conf < 50)", "positive", _is_underdog_conf_band(0, 50, inclusive_low=False)),
-    ("Underdog Sweet Spot (Dog & Conf 30-49.9)", "positive", _is_underdog_conf_band(30, 50, inclusive_low=True)),
-    ("Exact-Tie Favorites (Conf == 0.0)", "watchlist", _is_exact_tie),
-    ("Non-Tie Favorites (Fav & Conf > 0)", "watchlist", _is_non_tie_favorite),
-    ("Paper-Tiger Home Fav (Home Fav & ATS +/- <= 0)", "danger", _is_paper_tiger_home_fav),
-    ("Overreaction Cliff (Avg Conf >= 50)", "danger", _is_overreaction_cliff),
-    ("Extreme Mismatch (Pick >= 70% & Opp <= 30%)", "danger", _is_extreme_mismatch),
-    ("Combined Danger Zones (Any Trap Above)", "composite", _is_any_danger_zone),
-    ("Clean Chart (Excluding Danger Zones)", "composite", lambda r: not _is_any_danger_zone(r)),
+    ("FADE: Double-Confirm Fav (Fav & Conf >= 15 & [ATS <= 0 or > +5])", "fade", True, _is_double_confirm_fav),
+    ("FADE: Barbell Margin Fav (Fav & Conf > 0 & [ATS <= 0 or > +5])", "fade", True, _is_barbell_margin_fav),
+    ("FADE: Non-Tie Paper-Tiger Home Fav (Home Fav & Conf > 0 & ATS <= 0)", "fade", True, _is_non_tie_paper_tiger_home_fav),
+    ("FADE: All Non-Tie Paper-Tiger Favs (Fav & Conf > 0 & ATS <= 0)", "fade", True, _is_non_tie_paper_tiger_fav),
+    ("FADE: Blowout-Margin Fav (Fav & Conf > 0 & ATS > +5.0)", "fade", True, _is_blowout_margin_fav),
+    ("FADE: Overhyped Favorite (Fav & Conf >= 20)", "fade", True, _is_overhyped_fav(20)),
+    ("FADE: All Non-Tie Favorites (Fav & Conf > 0)", "fade", True, _is_non_tie_favorite),
+    ("FADE: Hot-Streak Favorite (Fav & Conf > 0 & 2+ ATS Win Streak)", "fade", True, _is_hot_streak_fav),
+    ("FADE: Hot-Streak Pick (Conf > 0 & 2+ ATS Win Streak)", "fade", True, _is_hot_streak_pick),
+    ("PICK: Bounce-Back Underdog (Dog & Conf > 0 & Prior ATS Loss)", "watchlist", False, _is_bounce_back_dog),
+    ("PICK: Exact-Tie Favorites (Conf == 0.0)", "watchlist", False, _is_exact_tie),
+    ("TRAP: Chasing Winner Dog (Dog & Conf > 0 & Prior ATS Win)", "danger", False, _is_chasing_winner_dog),
+    ("NET: Tier-1 Fav Fade Union (Conf >= 20 OR ATS <= 0 OR ATS > +5)", "composite", True, _is_tier1_fav_fade_union),
 )
 
 
@@ -490,26 +579,27 @@ class ArchiveStore:
         for directory in (self.directory, self.fallback_directory):
             if directory is not None:
                 dates.update(path.stem for path in directory.glob("????-??-??.json"))
-        rows, discovery_rows, validation_rows, history = [], [], [], []
-        discovery_days = validation_days = 0
-        for day in sorted(dates, reverse=True):
+        dated_day_rows, history = [], []
+        discovery_days = validation_days = forward_days = 0
+        for day in sorted(dates):
             day_data = self.load_day(day, _skip_github=True)
             if not day_data:
                 continue
             day_rows = day_data["rows"]
             summary = compute_day_summary(day_rows)
-            rows.extend(day_rows)
+            dated_day_rows.append((day, day_rows))
             if day <= DISCOVERY_CUTOFF_DATE:
                 discovery_days += 1
-                discovery_rows.extend(day_rows)
-            else:
+            elif day <= GEN2_CUTOFF_DATE:
                 validation_days += 1
-                validation_rows.extend(day_rows)
+            else:
+                forward_days += 1
             history.append({"date": day, **summary})
-        is_graded = lambda r: r.get("_ats_result") in ("WIN", "LOSS", "PUSH")
-        graded = [r for r in rows if is_graded(r)]
-        discovery_graded = [r for r in discovery_rows if is_graded(r)]
-        validation_graded = [r for r in validation_rows if is_graded(r)]
+        history.reverse()
+        graded = enrich_graded_rows_with_streaks(dated_day_rows)
+        discovery_graded = [r for r in graded if r["_date"] <= DISCOVERY_CUTOFF_DATE]
+        validation_graded = [r for r in graded if DISCOVERY_CUTOFF_DATE < r["_date"] <= GEN2_CUTOFF_DATE]
+        forward_graded = [r for r in graded if r["_date"] > GEN2_CUTOFF_DATE]
         overall = compute_edge_stats(graded)
         groups = {
             "avg_conf": {"0.0 - 14.9": [], "15.0 - 29.9": [], "30.0 - 49.9": [], "50.0+": []},
@@ -539,11 +629,13 @@ class ArchiveStore:
         frozen_patterns = {
             label: {
                 "category": category,
-                "overall": compute_edge_stats([r for r in graded if pred(r)]),
-                "discovery": compute_edge_stats([r for r in discovery_graded if pred(r)]),
-                "validation": compute_edge_stats([r for r in validation_graded if pred(r)]),
+                "action": "fade" if invert else "pick",
+                "overall": _compute_pattern_stats(graded, pred, invert=invert),
+                "discovery": _compute_pattern_stats(discovery_graded, pred, invert=invert),
+                "validation": _compute_pattern_stats(validation_graded, pred, invert=invert),
+                "forward": _compute_pattern_stats(forward_graded, pred, invert=invert),
             }
-            for label, category, pred in FROZEN_PATTERN_SPECS
+            for label, category, invert, pred in FROZEN_PATTERN_SPECS
         }
         return {
             "days_archived": len(dates),
@@ -552,6 +644,7 @@ class ArchiveStore:
             **{name: {label: compute_edge_stats(items) for label, items in buckets.items()}
                for name, buckets in groups.items()},
             "discovery_cutoff": DISCOVERY_CUTOFF_DATE,
+            "gen2_cutoff": GEN2_CUTOFF_DATE,
             "baselines": compute_slate_baselines(graded),
             "periods": {
                 "discovery": {
@@ -561,10 +654,16 @@ class ArchiveStore:
                     "baselines": compute_slate_baselines(discovery_graded),
                 },
                 "validation": {
-                    "label": "Out-of-Sample (2026-12-09+)",
+                    "label": f"Mid-Dec OOS (2026-12-09..{GEN2_CUTOFF_DATE})",
                     "days": validation_days,
                     "overall": compute_edge_stats(validation_graded),
                     "baselines": compute_slate_baselines(validation_graded),
+                },
+                "forward": {
+                    "label": "Gen-2 Forward OOS (2026-12-24+)",
+                    "days": forward_days,
+                    "overall": compute_edge_stats(forward_graded),
+                    "baselines": compute_slate_baselines(forward_graded),
                 },
             },
             "frozen_patterns": frozen_patterns,

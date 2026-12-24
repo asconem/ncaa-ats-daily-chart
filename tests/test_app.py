@@ -105,8 +105,8 @@ class FastApiAppTests(unittest.TestCase):
         self.assertNotIn("Archived dates:", html)
         self.assertNotIn("archive-dates", html)
         self.assertIn("archived days | Overall:", html)
-        self.assertIn("Frozen Sprouts &amp; Danger-Zone Tracker", html)
-        self.assertIn("Out-of-Sample (2026-12-09+)", html)
+        self.assertIn("Generation-2 Fade &amp; Watchlist Tracker", html)
+        self.assertIn("Forward OOS (12-24+)", html)
         self.assertIn('<meta name="viewport" content="width=device-width, initial-scale=1.0"', html)
         self.assertIn("@media (max-width: 640px)", html)
         # Browser checks cover computed layout; this guards the served template contract.

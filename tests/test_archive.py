@@ -11,6 +11,7 @@ import requests
 from src.archive import (
     ArchiveStore,
     DISCOVERY_CUTOFF_DATE,
+    GEN2_CUTOFF_DATE,
     SNAPSHOT_FIELDS,
     _USEasternFallbackTz,
     _git_blob_sha,
@@ -18,6 +19,7 @@ from src.archive import (
     compute_day_summary,
     compute_edge_stats,
     compute_slate_baselines,
+    enrich_graded_rows_with_streaks,
 )
 from src.processor import build_daily_chart_rows
 from tests.test_app import SAMPLE_GAMES, SAMPLE_ATS
@@ -551,92 +553,154 @@ class ArchiveTests(unittest.TestCase):
             },
         )
 
-        # Build representative Discovery (<= 2026-12-08) and Out-of-Sample (2026-12-09+) rows
-        # Row 1 (Discovery, 2026-12-08): Away Dog +4.5, Opp Cov 66.7% (>=65), Conf 11.1 (<50) -> WIN (+6.5)
-        disc_battle_dog = {
-            **sample(event_id="d1"),
-            "_market_side": "away", "_market_spread": 4.5, "_away_spread": 4.5, "_home_spread": -4.5,
-            "_a_cov_num": 77.8, "_h_cov_num": 66.7, "_avg_conf_num": 11.1, "_ats_pm_num": 4.0,
-            "_is_final": True, "_away_score": 72, "_home_score": 70, "_score_display": "72-70",
-            "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 6.5,
-        }
-        # Row 2 (Discovery, 2026-12-08): Paper-Tiger Home Fav -5.5, ATS +/- -1.2, Conf 52.0 (>=50), 75 vs 23 -> LOSS (-8.5)
-        disc_trap_fav = {
-            **sample(event_id="d2"),
-            "_market_side": "home", "_market_spread": -5.5, "_away_spread": 5.5, "_home_spread": -5.5,
-            "_a_cov_num": 23.0, "_h_cov_num": 75.0, "_avg_conf_num": 52.0, "_ats_pm_num": -1.2,
-            "_is_final": True, "_away_score": 73, "_home_score": 70, "_score_display": "73-70",
-            "_status_detail": "Final", "_ats_result": "LOSS", "_ats_margin": -8.5,
-        }
-        # Row 3 (Discovery, 2026-11-20): Exact-Tie Away Fav -2.5 (Conf == 0.0) -> WIN (+3.5)
+        # Build representative Early Discovery (<= 2026-12-08), Mid-Dec OOS (12-09..12-23),
+        # and Gen-2 Forward OOS (2026-12-24+) rows, including multi-day streak transitions.
+        # Day 1 (2026-11-20): Exact-Tie Away Fav -2.5 (Conf == 0.0, ATS +/- -0.5) -> WIN (+3.5)
+        # Note: Even with ATS +/- <= 0, Conf == 0 must NOT trigger Non-Tie Paper-Tiger fades!
         disc_tie_fav = {
-            **sample(event_id="d3"),
+            **sample(event_id="d1"),
+            "Away": "Duke", "Home": "UConn",
+            "_away_canonical": "Duke University", "_home_canonical": "University of Connecticut",
             "_market_side": "away", "_market_spread": -2.5, "_away_spread": -2.5, "_home_spread": 2.5,
-            "_a_cov_num": 50.0, "_h_cov_num": 50.0, "_avg_conf_num": 0.0, "_ats_pm_num": 2.0,
+            "_a_cov_num": 50.0, "_h_cov_num": 50.0, "_avg_conf_num": 0.0, "_ats_pm_num": -0.5,
             "_is_final": True, "_away_score": 80, "_home_score": 74, "_score_display": "80-74",
             "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 3.5,
         }
-        # Row 4 (Validation, 2026-12-09): Home Dog +6.5, Conf 35.0 (Sweet Spot 30-49.9), Opp Cov 60.0 -> WIN (+9.5)
-        val_sweet_dog = {
+        # Day 2 (2026-12-08): Duke now on +1 ATS streak, UConn on -1 ATS streak.
+        # Row 2a: Duke Home Fav -5.5, Conf 25.0 (>=20), ATS +/- -1.2 (<=0) -> WIN (+2.5) ( puts Duke on +2 streak, UConn on -2 )
+        disc_paper_fav_win = {
+            **sample(event_id="d2"),
+            "Away": "UConn", "Home": "Duke",
+            "_away_canonical": "University of Connecticut", "_home_canonical": "Duke University",
+            "_market_side": "home", "_market_spread": -5.5, "_away_spread": 5.5, "_home_spread": -5.5,
+            "_a_cov_num": 40.0, "_h_cov_num": 65.0, "_avg_conf_num": 25.0, "_ats_pm_num": -1.2,
+            "_is_final": True, "_away_score": 70, "_home_score": 78, "_score_display": "70-78",
+            "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 2.5,
+        }
+        # Day 3 (2026-12-15, Mid-Dec OOS): Duke enters on +2 ATS win streak!
+        # Duke Home Fav -8.5, Conf 22.0 (>=20), ATS +/- +6.2 (>+5.0 Blowout Fav) -> Chart LOSS (-6.5), so FADE WINS (+6.5)!
+        val_hot_blowout_fav_loss = {
             **sample(event_id="v1"),
-            "_market_side": "home", "_market_spread": 6.5, "_away_spread": -6.5, "_home_spread": 6.5,
-            "_a_cov_num": 60.0, "_h_cov_num": 95.0, "_avg_conf_num": 35.0, "_ats_pm_num": 5.5,
-            "_is_final": True, "_away_score": 68, "_home_score": 71, "_score_display": "68-71",
-            "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 9.5,
+            "Away": "UNC", "Home": "Duke",
+            "_away_canonical": "University of North Carolina", "_home_canonical": "Duke University",
+            "_market_side": "home", "_market_spread": -8.5, "_away_spread": 8.5, "_home_spread": -8.5,
+            "_a_cov_num": 48.0, "_h_cov_num": 70.0, "_avg_conf_num": 22.0, "_ats_pm_num": 6.2,
+            "_is_final": True, "_away_score": 76, "_home_score": 78, "_score_display": "76-78",
+            "_status_detail": "Final", "_ats_result": "LOSS", "_ats_margin": -6.5,
+        }
+        # Day 4 (2026-12-24, Gen-2 Forward OOS):
+        # Row 4a: UConn enters on -2 ATS loss streak -> Bounce-Back Away Dog +4.5, Conf 12.0 -> WIN (+6.5)
+        fwd_bounce_dog = {
+            **sample(event_id="f1"),
+            "Away": "UConn", "Home": "Kansas",
+            "_away_canonical": "University of Connecticut", "_home_canonical": "University of Kansas",
+            "_market_side": "away", "_market_spread": 4.5, "_away_spread": 4.5, "_home_spread": -4.5,
+            "_a_cov_num": 62.0, "_h_cov_num": 50.0, "_avg_conf_num": 12.0, "_ats_pm_num": 1.5,
+            "_is_final": True, "_away_score": 72, "_home_score": 70, "_score_display": "72-70",
+            "_status_detail": "Final", "_ats_result": "WIN", "_ats_margin": 6.5,
+        }
+        # Row 4b: UNC enters on +1 ATS win streak (covered vs Duke on 12-15) -> Chasing Winner Dog +3.5, Conf 10.0 -> LOSS (-4.5)
+        fwd_chasing_dog_loss = {
+            **sample(event_id="f2"),
+            "Away": "UNC", "Home": "Kentucky",
+            "_away_canonical": "University of North Carolina", "_home_canonical": "University of Kentucky",
+            "_market_side": "away", "_market_spread": 3.5, "_away_spread": 3.5, "_home_spread": -3.5,
+            "_a_cov_num": 60.0, "_h_cov_num": 50.0, "_avg_conf_num": 10.0, "_ats_pm_num": 2.0,
+            "_is_final": True, "_away_score": 67, "_home_score": 75, "_score_display": "67-75",
+            "_status_detail": "Final", "_ats_result": "LOSS", "_ats_margin": -4.5,
         }
 
         self.store.save_day("2026-11-20", [disc_tie_fav])
-        self.store.save_day(DISCOVERY_CUTOFF_DATE, [disc_battle_dog, disc_trap_fav])
-        self.store.save_day("2026-12-09", [val_sweet_dog])
+        self.store.save_day(DISCOVERY_CUTOFF_DATE, [disc_paper_fav_win])
+        self.store.save_day("2026-12-15", [val_hot_blowout_fav_loss])
+        self.store.save_day("2026-12-24", [fwd_bounce_dog, fwd_chasing_dog_loss])
 
         analysis = self.store.compute_archive_analysis()
         self.assertEqual(analysis["discovery_cutoff"], "2026-12-08")
+        self.assertEqual(analysis["gen2_cutoff"], GEN2_CUTOFF_DATE)
         self.assertEqual(analysis["periods"]["discovery"]["days"], 2)
         self.assertEqual(analysis["periods"]["validation"]["days"], 1)
+        self.assertEqual(analysis["periods"]["forward"]["days"], 1)
         self.assertEqual(
             (analysis["periods"]["discovery"]["overall"]["wins"], analysis["periods"]["discovery"]["overall"]["losses"]),
-            (2, 1),
+            (2, 0),
         )
         self.assertEqual(
             (analysis["periods"]["validation"]["overall"]["wins"], analysis["periods"]["validation"]["overall"]["losses"]),
-            (1, 0),
+            (0, 1),
+        )
+        self.assertEqual(
+            (analysis["periods"]["forward"]["overall"]["wins"], analysis["periods"]["forward"]["overall"]["losses"]),
+            (1, 1),
         )
 
-        # Verify Side x Role buckets
-        self.assertEqual(analysis["side_role"]["Away Underdog"]["wins"], 1)
-        self.assertEqual(analysis["side_role"]["Home Favorite"]["losses"], 1)
+        # Verify Side x Role buckets across all 5 graded games
         self.assertEqual(analysis["side_role"]["Away Favorite"]["wins"], 1)
-        self.assertEqual(analysis["side_role"]["Home Underdog"]["wins"], 1)
+        self.assertEqual(analysis["side_role"]["Home Favorite"]["wins"], 1)
+        self.assertEqual(analysis["side_role"]["Home Favorite"]["losses"], 1)
+        self.assertEqual(analysis["side_role"]["Away Underdog"]["wins"], 1)
+        self.assertEqual(analysis["side_role"]["Away Underdog"]["losses"], 1)
 
-        # Verify Unconditional Slate Baselines across the 4 games:
-        # Game d1 (Away Dog won), Game d2 (Home Fav lost -> Away Dog won!), Game d3 (Away Fav won -> Home Dog lost), Game v1 (Home Dog won)
-        # => Blind Underdogs went 3-1 (75.0%)!
-        baselines = compute_slate_baselines([disc_battle_dog, disc_trap_fav, disc_tie_fav, val_sweet_dog])
-        self.assertEqual((baselines["All Underdogs (non-PK)"]["wins"], baselines["All Underdogs (non-PK)"]["losses"]), (3, 1))
-        self.assertEqual((baselines["All Favorites (non-PK)"]["wins"], baselines["All Favorites (non-PK)"]["losses"]), (1, 3))
-        self.assertEqual((baselines["All Away Teams"]["wins"], baselines["All Away Teams"]["losses"]), (3, 1))
+        # Verify Unconditional Slate Baselines across the 5 games:
+        # d1 (Away Fav won -> Dog lost), d2 (Home Fav won -> Dog lost), v1 (Home Fav lost -> Away Dog won),
+        # f1 (Away Dog won), f2 (Away Dog lost) => Blind Underdogs went 2-3!
+        all_five = [disc_tie_fav, disc_paper_fav_win, val_hot_blowout_fav_loss, fwd_bounce_dog, fwd_chasing_dog_loss]
+        baselines = compute_slate_baselines(all_five)
+        self.assertEqual((baselines["All Underdogs (non-PK)"]["wins"], baselines["All Underdogs (non-PK)"]["losses"]), (2, 3))
+        self.assertEqual((baselines["All Favorites (non-PK)"]["wins"], baselines["All Favorites (non-PK)"]["losses"]), (3, 2))
 
-        # Verify Frozen Pattern buckets split Discovery vs Validation accurately
+        # Verify Generation-2 Fade inversion, Exact-Tie isolation, and causal streak rules
         fp = analysis["frozen_patterns"]
-        self.assertEqual(fp["Battle of Good Covers (Opp Cov >= 60%)"]["discovery"]["wins"], 1)
-        self.assertEqual(fp["Battle of Good Covers (Opp Cov >= 60%)"]["validation"]["wins"], 1)
-        self.assertEqual(fp["Elite Battle of Covers (Opp Cov >= 65%)"]["discovery"]["wins"], 1)
-        self.assertEqual(fp["Elite Battle of Covers (Opp Cov >= 65%)"]["validation"]["graded_games"], 0)
-        self.assertEqual(fp["Underdog Goldilocks (Dog & 0 < Conf < 50)"]["overall"]["wins"], 2)
-        self.assertEqual(fp["Underdog Sweet Spot (Dog & Conf 30-49.9)"]["validation"]["wins"], 1)
-        self.assertEqual(fp["Exact-Tie Favorites (Conf == 0.0)"]["discovery"]["wins"], 1)
-        self.assertEqual(fp["Non-Tie Favorites (Fav & Conf > 0)"]["discovery"]["losses"], 1)
-        self.assertEqual(fp["Paper-Tiger Home Fav (Home Fav & ATS +/- <= 0)"]["discovery"]["losses"], 1)
-        self.assertEqual(fp["Overreaction Cliff (Avg Conf >= 50)"]["discovery"]["losses"], 1)
-        self.assertEqual(fp["Extreme Mismatch (Pick >= 70% & Opp <= 30%)"]["discovery"]["losses"], 1)
-        self.assertEqual(fp["Combined Danger Zones (Any Trap Above)"]["overall"]["losses"], 1)
-        self.assertEqual(fp["Clean Chart (Excluding Danger Zones)"]["overall"]["wins"], 3)
+        # d2 (Discovery Home Fav Conf 25 ATS -1.2) was a Chart WIN (+2.5) -> FADE LOSS (-2.5)
+        # v1 (Mid-Dec Home Fav Conf 22 ATS +6.2, Streak +2) was a Chart LOSS (-6.5) -> FADE WIN (+6.5)!
+        double_conf = fp["FADE: Double-Confirm Fav (Fav & Conf >= 15 & [ATS <= 0 or > +5])"]
+        self.assertEqual((double_conf["action"], double_conf["category"]), ("fade", "fade"))
+        self.assertEqual((double_conf["discovery"]["wins"], double_conf["discovery"]["losses"], double_conf["discovery"]["avg_ats_margin"]), (0, 1, -2.5))
+        self.assertEqual((double_conf["validation"]["wins"], double_conf["validation"]["losses"], double_conf["validation"]["avg_ats_margin"]), (1, 0, 6.5))
+        self.assertEqual((double_conf["overall"]["wins"], double_conf["overall"]["losses"]), (1, 1))
+
+        # Non-Tie Paper-Tiger Home Fav matches ONLY d2 (excludes d1 Exact-Tie even though d1 had ATS -0.5 <= 0)
+        paper_home = fp["FADE: Non-Tie Paper-Tiger Home Fav (Home Fav & Conf > 0 & ATS <= 0)"]
+        self.assertEqual(paper_home["overall"]["graded_games"], 1)
+        self.assertEqual(paper_home["discovery"]["losses"], 1)
+
+        # Blowout-Margin Fav matches v1 (Chart LOSS -> Fade WIN)
+        blowout_fav = fp["FADE: Blowout-Margin Fav (Fav & Conf > 0 & ATS > +5.0)"]
+        self.assertEqual((blowout_fav["validation"]["wins"], blowout_fav["validation"]["losses"]), (1, 0))
+
+        # Hot-Streak Fav (2+ ATS win streak) matches v1 (Duke entered 12-15 on +2 streak -> Fade WIN)
+        hot_fav = fp["FADE: Hot-Streak Favorite (Fav & Conf > 0 & 2+ ATS Win Streak)"]
+        self.assertEqual((hot_fav["validation"]["wins"], hot_fav["overall"]["graded_games"]), (1, 1))
+
+        # Bounce-Back Dog matches f1 in Forward OOS (UConn entered 12-24 on -2 streak -> Pick WIN)
+        bounce_dog = fp["PICK: Bounce-Back Underdog (Dog & Conf > 0 & Prior ATS Loss)"]
+        self.assertEqual((bounce_dog["forward"]["wins"], bounce_dog["overall"]["graded_games"]), (1, 1))
+
+        # Chasing Winner Dog matches f2 in Forward OOS (UNC entered 12-24 on +1 streak -> Pick LOSS)
+        chasing_dog = fp["TRAP: Chasing Winner Dog (Dog & Conf > 0 & Prior ATS Win)"]
+        self.assertEqual((chasing_dog["forward"]["losses"], chasing_dog["overall"]["graded_games"]), (1, 1))
+
+        # Exact-Tie Favorites matches d1
+        exact_tie = fp["PICK: Exact-Tie Favorites (Conf == 0.0)"]
+        self.assertEqual((exact_tie["discovery"]["wins"], exact_tie["overall"]["graded_games"]), (1, 1))
+
+        # Verify PUSH resets streaks and same-day games do not leak into each other
+        push_row = {**disc_tie_fav, "_ats_result": "PUSH", "_ats_margin": 0.0}
+        enriched_push = enrich_graded_rows_with_streaks([
+            ("2026-11-20", [disc_tie_fav]),
+            ("2026-11-21", [push_row]),
+            ("2026-11-22", [disc_paper_fav_win]),
+        ])
+        self.assertEqual(enriched_push[0]["_pick_streak"], 0)
+        self.assertEqual(enriched_push[1]["_pick_streak"], 1)
+        self.assertEqual(enriched_push[2]["_pick_streak"], 0)
 
         # Verify CLI report builder runs cleanly on isolated directory
         from scripts.analyze_archive import build_report
         cli_report = build_report(directory=Path(self.temp.name), min_team_games=1)
-        self.assertEqual(cli_report["discovery"]["overall"]["graded_games"], 3)
+        self.assertEqual(cli_report["discovery"]["overall"]["graded_games"], 2)
         self.assertEqual(cli_report["validation"]["overall"]["graded_games"], 1)
+        self.assertEqual(cli_report["forward"]["overall"]["graded_games"], 2)
 
     def test_us_eastern_fallback_handles_dst_and_standard_time(self):
         from datetime import datetime, timezone
