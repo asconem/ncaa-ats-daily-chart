@@ -13,7 +13,6 @@ RULES = (
     ('BB', 'Bounce-back', '#a34308', 9, 'Track the underdog when it has the higher cover rate but failed to cover its last graded game.'),
     ('EQ', 'Exact tie', '#535b11', 10, 'Track the favorite when both teams have the same cover rate.'),
     ('F60', 'Favorite ≥60%', '#006c92', None, 'Track the underdog whenever the favorite has covered at least 60% of its games, regardless of the underdog’s record.'),
-    ('CW', 'Chasing winner', '#b21c41', 11, 'Warning only. The underdog has the higher cover rate and covered its last graded game. This tracks how often it covers again.'),
     ('BM', 'Barbell', '#614331', 1, 'Track the underdog when the favorite has the higher cover rate and an average ATS margin of zero or less, or above +5.'),
     ('PH', 'Paper Tiger home', '#704b85', 2, 'Track the underdog when the home favorite has the higher cover rate but an average ATS margin of zero or less.'),
     ('PT', 'Paper Tiger', '#613438', 3, 'Track the underdog when the favorite has the higher cover rate but an average ATS margin of zero or less.'),
@@ -23,7 +22,7 @@ RULES = (
     ('HP', 'Hot pick', '#5945aa', 8, 'Track the opponent of the team with the higher cover rate if that team has covered at least twice in a row.'),
     ('T1', 'Tier-1 union', '#1b3952', 12, 'Track the underdog when the favorite has the higher cover rate and either leads by at least 20 percentage points or has an average ATS margin of zero or less, or above +5.'),
 )
-CATALOG = [dict(code=code, name=name, color=color, active=code in {"DC", "OH", "H15", "BB", "EQ", "F60", "CW"},
+CATALOG = [dict(code=code, name=name, color=color, active=code in {"DC", "OH", "H15", "BB", "EQ", "F60"},
                 description=info,
                 cutoff=GEN2_CUTOFF_DATE if idx is not None else '2026-12-26')
            for code, name, color, idx, info in RULES]

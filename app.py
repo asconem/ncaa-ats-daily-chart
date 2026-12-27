@@ -112,6 +112,11 @@ async def sync_scores(date: Optional[str] = Query(default=None)):
 async def get_archive():
     try:
         analysis = archive_store.compute_archive_analysis()
+        # Warning-only benchmarks stay in the offline audit.
+        analysis["frozen_patterns"] = {
+            name: rule for name, rule in analysis["frozen_patterns"].items()
+            if rule["category"] != "danger"
+        }
         return {"dates": analysis["history"], "analysis": analysis}
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))

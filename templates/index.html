@@ -376,7 +376,7 @@
 
     <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
     <section id="theoryPanel" hidden>
-      <strong>Theories</strong> · Select a theory to filter. Select it again to clear. Badges mark the tracked team. CW is a warning. <span id="gradeNote">Row shading grades Market.</span>
+      <strong>Theories</strong> · Select a theory to filter. Select it again to clear. Badges mark the tracked team. <span id="gradeNote">Row shading grades Market.</span>
       <label><input id="secondary" type="checkbox" onchange="chooseTheory('')"> Include secondary rules</label>
       <div id="theoryBar" class="theory-bar"></div>
       <div id="theoryNote" aria-live="polite"></div>
@@ -390,7 +390,7 @@
         <h2 id="archiveModalTitle">Archive &amp; Edge Analysis</h2>
         <button id="closeArchiveButton" class="btn btn-outline" type="button" onclick="closeArchiveModal()">Close</button>
       </div>
-      <p>FADE rows grade betting against the saved Market pick at -110; PICK/TRAP rows grade the Market pick. Win rates exclude pushes.</p>
+      <p>FADE rows grade betting against the saved Market pick at -110; PICK rows grade the Market pick. Win rates exclude pushes.</p>
       <div id="archiveContent">Loading archived results...</div>
     </dialog>
     <div id="requestStatus" role="status" aria-live="polite"></div>
@@ -500,7 +500,7 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Failed to load archive");
         const a = data.analysis;
-        const badgeLabel = { fade: "Fade", positive: "Sprout", watchlist: "Watch", danger: "Trap", composite: "Net" };
+        const badgeLabel = { fade: "Fade", positive: "Sprout", watchlist: "Watch", composite: "Net" };
         const disc = a.periods?.discovery;
         const val = a.periods?.validation;
         const fwd = a.periods?.forward;
@@ -554,7 +554,7 @@
       return theories.filter(t => t.active || document.getElementById("secondary").checked);
     }
     function badge(t) {
-      return `<span class="tag" style="background:${t.color}" data-theory="${t.code}" aria-label="${escapeHtml(t.name)}">${escapeHtml(t.code)}${t.code === "CW" ? " !" : ""}</span>`;
+      return `<span class="tag" style="background:${t.color}" data-theory="${t.code}" aria-label="${escapeHtml(t.name)}">${escapeHtml(t.code)}</span>`;
     }
     const tip = document.createElement("div");
     tip.id = "theoryTip";
@@ -649,7 +649,7 @@
           <td>${signedText(t.actual_roi,"%")} (n=${t.actual_n})</td></tr>`).join("")}</tbody></table></div>`;
       }
       return `<div class="analysis-section-title">Theory results and closing lines</div>
-        <p>Forward starts Dec 24, 2026 for existing rules and Dec 27 for H15 and F60. CW tracks the warned side. Rules overlap.
+        <p>Forward starts Dec 24, 2026 for existing rules and Dec 27 for H15 and F60. Rules overlap.
         CLV = snapshot − close in points. Historical estimates lack a confirmed snapshot book. Closing splits are retrospective. “Toward” means the tracked spread fell from open to close. “At close” regrades the same team at the final spread. Snapshot ROI uses only saved prices.</p>
         ${table(list.filter(t=>t.active))}
         <details><summary>Secondary theories</summary>${table(list.filter(t=>!t.active))}</details>`;

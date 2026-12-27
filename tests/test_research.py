@@ -103,3 +103,8 @@ class TheoryTests(unittest.TestCase):
         from src.research import closing_stats
         result = closing_stats([dict(_ats_margin=0.5, clv=1), dict(_ats_margin=1, clv=1)])
         self.assertEqual((result['losses'],result['pushes']), (1,1))
+
+    def test_warning_only_dog_has_no_public_badge(self):
+        dog = dict(ROW, _market_spread=7.5, _pick_streak=1)
+        self.assertNotIn('CW', matches(dog))
+        self.assertNotIn('CW', [t['code'] for t in CATALOG])
