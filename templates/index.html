@@ -338,8 +338,8 @@
     #theoryTip .stats {border-top:1px solid #ffffff55;margin-top:8px;padding-top:6px;font-size:12.5px}
     .stats {display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:4px;font-variant-numeric:tabular-nums}
     #shortlist {border:1px solid #cfc8b9;border-radius:10px;background:#fffdf8;margin-top:14px;overflow:hidden}
-    #shortlist>summary {font-size:16px;padding:12px 14px;background:#eee8db}
-    #shortlist>summary span {font-size:13px;font-weight:500;margin-left:6px}
+    #shortlist>h2 {margin:0;font-size:16px;padding:12px 14px;background:#eee8db}
+    #shortlist>h2 span {font-size:13px;font-weight:500;margin-left:6px}
     .short-body {padding:10px 14px}
     #shortStatus {margin:0 0 8px;font-weight:600}
     .short-row {display:grid;grid-template-columns:1.7fr 1fr 1fr 1.25fr .85fr;
@@ -350,8 +350,6 @@
     .short-row .tag {cursor:help}
     .rank {padding:4px 8px;border-radius:6px;justify-self:start;color:#7a470b;background:#f9ebc8;font-weight:650;font-size:12px}
     .rank.strong {background:#dcfce7;color:#065f46}
-    #moreGames[hidden] {display:none}
-    #moreGames {padding:6px 0;font:inherit;font-weight:600;border:0;background:none;color:#764611;cursor:pointer}
     #criteria {padding-top:6px;border-top:1px solid var(--border-subtle);margin-top:6px}
     #criteria p {margin:4px 0 8px;max-width:94ch}
     @media(max-width:1140px){.theory-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -364,7 +362,7 @@
       .short-row .rank{grid-row:1;grid-column:2;justify-self:end}
       .short-row .game-link {min-height:0}
       .short-row div:nth-child(4){grid-column:span 2}
-      #shortlist>summary span{display:block;margin-left:0}
+      #shortlist>h2 span{display:block;margin-left:0}
     }
     #theoryPanel {font-size:13px;line-height:1.45;margin:10px 0}
     #theoryPanel label {display:inline-flex;align-items:center;gap:4px;margin-left:6px}
@@ -383,7 +381,6 @@
       .theory-bar button{min-height:38px}
       .tag{font-size:10px}
       .game-link {width:clamp(105px,35vw,156px);white-space:normal;min-height:36px}
-      .game-link .markers:not(:empty){display:block;margin-top:3px}
     }
   </style>
 </head>
@@ -415,17 +412,16 @@
 
     <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
     <section id="theoryPanel" hidden>
-      <strong>Theories</strong> · Select a theory to filter. Select it again to clear. Badges mark the tracked team. <span id="gradeNote">Row shading grades Market.</span>
+      <strong>Theories</strong> · Select a theory to filter. Select it again to clear. <span id="gradeNote">Row shading grades Market.</span>
       <label><input id="secondary" type="checkbox" onchange="chooseTheory('')"> Include secondary rules</label>
       <div id="seasonNote"></div>
       <div id="theoryBar" class="theory-bar"></div>
       <div id="theoryNote" aria-live="polite"></div>
-      <details id="shortlist" open>
-        <summary><b id="shortTitle">Today’s shortlist</b><span id="shortCount"></span></summary>
+      <section id="shortlist" aria-labelledby="shortTitle">
+        <h2><b id="shortTitle">Today’s shortlist</b><span id="shortCount"></span></h2>
         <div class="short-body">
           <p id="shortStatus" aria-live="polite"></p>
           <div id="shortRows"></div>
-          <button id="moreGames" type="button" hidden></button>
           <div id="quoteNote" class="fine"></div>
           <details id="criteria">
             <summary>How games qualify and rank</summary>
@@ -435,7 +431,7 @@
             <p>Ranks use earlier dates only. Forward results include games after each rule was defined. CLV is the saved spread minus the closing spread. Historical estimates lack a confirmed snapshot sportsbook. These screens are exploratory and do not guarantee a profit.</p>
           </details>
         </div>
-      </details>
+      </section>
     </section>
     <dialog id="gamePanel" aria-labelledby="gameTitle">
       <button class="btn btn-outline" style="float:right" onclick="document.getElementById('gamePanel').close()">Close</button>
@@ -511,7 +507,6 @@
         theories = data.theories || [];
         isReplay = data.replay;
         document.getElementById("shortlist").hidden = false;
-        if (slateDay !== data.date) showEveryGame = false;
         slateDay = data.date;
         document.getElementById("shortTitle").textContent = data.date === data.today ?
           "Today’s shortlist" : (isReplay ? "Shortlist replay · " : "Upcoming shortlist · ") + slateDay;
@@ -616,7 +611,7 @@
     }
 
     let theories = [], selectedTheory = "";
-    let slateDay = "", isReplay = false, showEveryGame = false;
+    let slateDay = "", isReplay = false;
     const wl = s => !s?.graded_games ? "—" : s.wins+"–"+s.losses+(s.pushes ? "–"+s.pushes : "");
     const rate = s => s?.win_pct == null ? "—" : s.win_pct+"%";
     function theoryStats(t) {
@@ -643,7 +638,7 @@
         "Historical replay using prior results and saved spreads. No live selections." :
         strong ? "Strong candidates appear first. Check the current line before acting." :
         "No strong candidates. These games are for research only.";
-      document.getElementById("shortRows").innerHTML = list.slice(0,showEveryGame ? list.length : 5).map(r => {
+      document.getElementById("shortRows").innerHTML = list.map(r => {
         const c = r.info.candidate, away = c.side === "away";
         const lead = theories.find(t=>t.code===c.lead);
         const codes = [c.lead, ...c.codes.filter(code=>code!==c.lead)];
@@ -659,17 +654,10 @@
           <span class="rank ${c.level.toLowerCase()}">${c.level}</span>
         </div>`;
       }).join("");
-      const more = document.getElementById("moreGames");
-      more.hidden = list.length <= 5;
-      more.textContent = showEveryGame ? "Show top five" : "Show all "+list.length+" games";
       const observed = list[0]?.info.candidate.observed;
       document.getElementById("quoteNote").textContent = observed ?
         "ESPN quotes as of "+new Date(observed).toLocaleString("en-US",{timeZone:"America/New_York"})+" ET. Sync Scores to refresh. Grades use the saved spread." : "";
     }
-    document.getElementById("moreGames").onclick = () => {
-      showEveryGame = !showEveryGame;
-      filterRows();
-    };
     function visibleRules() {
       return theories.filter(t => t.active || document.getElementById("secondary").checked);
     }
@@ -723,15 +711,12 @@
       if (focusRule) document.getElementById("theoryNote").insertAdjacentHTML("beforeend", theoryStats(focusRule));
     }
     function chooseTheory(code) {
-      showEveryGame = false;
       selectedTheory = selectedTheory === code ? "" : code;
       drawLegend();
       filterRows();
     }
     function teamCell(r, side) {
-      const tags = visibleRules().filter(t => r.info.tags[t.code] === side);
-      return `<button class="game-link" onclick="gameInfoFor(${r.index})">${escapeHtml(r[side==='away'?'Away':'Home'])}
-      <span class="markers">${tags.map(badge).join("")}</span></button>`;
+      return `<button class="game-link" onclick="gameInfoFor(${r.index})">${escapeHtml(r[side==='away'?'Away':'Home'])}</button>`;
     }
     function gameInfoFor(index) {
       const r = currentRows[index], sides = ["away","home"];
