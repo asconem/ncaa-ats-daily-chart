@@ -1,9 +1,9 @@
 """Daily tags and retrospective evaluation share the same side-selection code."""
 from statistics import mean
 
-from src.archive import (FROZEN_PATTERN_SPECS, enrich_graded_rows_with_streaks,
+from src.archive import (FROZEN_PATTERN_SPECS,
                          compute_edge_stats, GEN2_CUTOFF_DATE)
-from src.markets import quote_for, market_data
+from src.markets import quote_for
 
 # code, name, color, frozen rule index (or new experiment), explanatory text
 RULES = (
@@ -53,19 +53,8 @@ def matches(r):
 
 
 def slate_info(store, date, rows):
-    if not rows:
-        return []
-    history = []
-    for day in store.archive_dates():
-        if day < date:
-            data = store.load_day(day, _skip_github=True)
-            if data:
-                history.append((day, data['rows']))
-    enriched = enrich_graded_rows_with_streaks(history + [(date, rows)], slate=date)
-    markets = market_data(store) if any(r.get('_is_final') for r in rows) else {}
-    return [dict(tags=matches(r), days=[r['_away_days_since'], r['_home_days_since']],
-                 quotes={s: quote_for(r, markets, s) for s in ('away', 'home')})
-            for r in enriched[-len(rows):]]
+    from src.shortlist import slate_report
+    return slate_report(store, date, rows, date, [])['insights']
 
 
 def closing_stats(rows):
@@ -80,7 +69,7 @@ def closing_stats(rows):
     return compute_edge_stats(results)
 
 
-def research_stats(graded, markets):
+def theory_samples(graded, markets):
     samples = {t['code']: [] for t in CATALOG}
     for r in graded:
         for code, side in matches(r).items():
@@ -94,6 +83,11 @@ def research_stats(graded, markets):
                 _ats_margin=-margin if flip and margin is not None else margin,
                 price=r.get('_'+side+'_price'), **q))
 
+    return samples
+
+
+def research_stats(graded, markets):
+    samples = theory_samples(graded, markets)
     output = []
     for theory in CATALOG:
         items = samples[theory['code']]

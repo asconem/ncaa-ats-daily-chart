@@ -323,10 +323,49 @@
     }
     #theoryTip strong {display:block;margin-bottom:3px;color:#ffe1a4}
     .tag {display:inline-block;font:700 11px/1.5 system-ui;color:white;border-radius:5px;padding:1px 5px;margin:1px 2px;vertical-align:middle}
-    .theory-bar {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0}
-    .theory-bar button,.more {background:#fffdf7;border:1px solid #cfc8b9;border-radius:8px;color:#403a33;font:500 12px system-ui;padding:6px;cursor:pointer}
+    .theory-bar {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:10px 0}
+    .theory-bar button {display:block;min-width:0;background:var(--bg-control);border:1px solid #cfc8b9;border-radius:9px;color:inherit;
+      font:500 12px/1.45 system-ui;padding:10px 9px;text-align:left;cursor:pointer;white-space:normal;font-variant-numeric:tabular-nums}
+    .theory-bar button:hover {border-color:#938670}
     .theory-bar button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #39372e;background:#efeada}
-    .theory-bar b {padding:0 4px}
+    .theory-bar button > span {display:block}
+    .theory-bar button > span:first-child {font-weight:650}
+    .theory-bar button > span:nth-child(2) {font-size:14px;font-weight:700;margin-top:6px}
+    .theory-bar button > span:last-child {color:#655f55;font-size:11.5px}
+    .theory-bar .tag {margin-left:0}
+    #seasonNote,.fine {font-size:12px;color:var(--text-muted);line-height:1.5}
+    #theoryNote {margin-bottom:10px}
+    #theoryTip .stats {border-top:1px solid #ffffff55;margin-top:8px;padding-top:6px;font-size:12.5px}
+    .stats {display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:4px;font-variant-numeric:tabular-nums}
+    #shortlist {border:1px solid #cfc8b9;border-radius:10px;background:#fffdf8;margin-top:14px;overflow:hidden}
+    #shortlist>summary {font-size:16px;padding:12px 14px;background:#eee8db}
+    #shortlist>summary span {font-size:13px;font-weight:500;margin-left:6px}
+    .short-body {padding:10px 14px}
+    #shortStatus {margin:0 0 8px;font-weight:600}
+    .short-row {display:grid;grid-template-columns:1.7fr 1fr 1fr 1.25fr .85fr;
+      align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--border-subtle);font-variant-numeric:tabular-nums}
+    .short-row .game-link {white-space:normal;text-align:left;width:auto;padding:0;font-size:14px;font-weight:700}
+    .short-row .game-link:hover {color:var(--primary)}
+    .short-row .fine {display:block}
+    .short-row .tag {cursor:help}
+    .rank {padding:4px 8px;border-radius:6px;justify-self:start;color:#7a470b;background:#f9ebc8;font-weight:650;font-size:12px}
+    .rank.strong {background:#dcfce7;color:#065f46}
+    #moreGames[hidden] {display:none}
+    #moreGames {padding:6px 0;font:inherit;font-weight:600;border:0;background:none;color:#764611;cursor:pointer}
+    #criteria {padding-top:6px;border-top:1px solid var(--border-subtle);margin-top:6px}
+    #criteria p {margin:4px 0 8px;max-width:94ch}
+    @media(max-width:1140px){.theory-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:720px){
+      .theory-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .theory-bar button{padding:7px}
+      .theory-bar button:first-child{grid-column:span 2;display:flex;justify-content:space-between;align-items:center}
+      .theory-bar button:first-child span{margin:0}
+      .short-row{grid-template-columns:1.4fr 1fr;gap:6px}
+      .short-row .rank{grid-row:1;grid-column:2;justify-self:end}
+      .short-row .game-link {min-height:0}
+      .short-row div:nth-child(4){grid-column:span 2}
+      #shortlist>summary span{display:block;margin-left:0}
+    }
     #theoryPanel {font-size:13px;line-height:1.45;margin:10px 0}
     #theoryPanel label {display:inline-flex;align-items:center;gap:4px;margin-left:6px}
     #theoryPanel summary, #archiveContent summary {cursor:pointer;font-weight:bold;padding:6px 0}
@@ -378,8 +417,25 @@
     <section id="theoryPanel" hidden>
       <strong>Theories</strong> · Select a theory to filter. Select it again to clear. Badges mark the tracked team. <span id="gradeNote">Row shading grades Market.</span>
       <label><input id="secondary" type="checkbox" onchange="chooseTheory('')"> Include secondary rules</label>
+      <div id="seasonNote"></div>
       <div id="theoryBar" class="theory-bar"></div>
       <div id="theoryNote" aria-live="polite"></div>
+      <details id="shortlist" open>
+        <summary><b id="shortTitle">Today’s shortlist</b><span id="shortCount"></span></summary>
+        <div class="short-body">
+          <p id="shortStatus" aria-live="polite"></p>
+          <div id="shortRows"></div>
+          <button id="moreGames" type="button" hidden></button>
+          <div id="quoteNote" class="fine"></div>
+          <details id="criteria">
+            <summary>How games qualify and rank</summary>
+            <p><b>Research</b> requires a primary theory with at least 50 prior decisions this season and positive ROI at −110. Opposing primary signals cancel out. Secondary rules are for comparison only. Unqualified games stay in the full chart. Live H15 leaders must still be under 15.</p>
+            <p><b>Strong</b> also needs 100 forward decisions, a 95% Wilson lower bound above 52.38%, profitable last 25 games and positive average closing-line value across at least 50 confirmed forward quotes. The current DraftKings spread must be at least as good as the snapshot and priced at −110 or better.</p>
+            <p>Each matchup counts once. The first badge is the lead rule. We rank by tier, then the lower confidence bound on cover rate using forward results once there are 100 decisions, otherwise season results. Last 25 ROI, average CLV, retaining the saved spread or better and movement toward the team break ties. Missing movement or CLV counts as zero. Overlapping rules earn no bonus.</p>
+            <p>Ranks use earlier dates only. Forward results include games after each rule was defined. CLV is the saved spread minus the closing spread. Historical estimates lack a confirmed snapshot sportsbook. These screens are exploratory and do not guarantee a profit.</p>
+          </details>
+        </div>
+      </details>
     </section>
     <dialog id="gamePanel" aria-labelledby="gameTitle">
       <button class="btn btn-outline" style="float:right" onclick="document.getElementById('gamePanel').close()">Close</button>
@@ -453,6 +509,15 @@
         if (!res.ok) throw new Error(data.detail || "Failed to load data");
         if (version !== requestVersion) return;
         theories = data.theories || [];
+        isReplay = data.replay;
+        document.getElementById("shortlist").hidden = false;
+        if (slateDay !== data.date) showEveryGame = false;
+        slateDay = data.date;
+        document.getElementById("shortTitle").textContent = data.date === data.today ?
+          "Today’s shortlist" : (isReplay ? "Shortlist replay · " : "Upcoming shortlist · ") + slateDay;
+        document.getElementById("seasonNote").textContent =
+          (data.records_through ? "Season through "+data.records_through : "No graded games yet") +
+          " · Wins–losses (pushes if any), cover rate and ROI at −110. Game counts refer to the selected slate.";
         currentRows = (data.rows || []).map((row,i) => ({...row, index:i, info:data.insights?.[i] || {tags:{}}}));
         drawLegend();
         loadedDate = data.date;
@@ -467,6 +532,7 @@
         if (document.getElementById("archivePanel").open) loadArchive();
       } catch (err) {
         if (version !== requestVersion) return;
+        document.getElementById("shortlist").hidden = true;
         status.textContent = `Error: ${err.message}`;
         if (loadedDate !== dateVal) tbody.innerHTML = '<tr><td colspan="8" class="status-msg">Unable to load this slate.</td></tr>';
       } finally {
@@ -550,6 +616,60 @@
     }
 
     let theories = [], selectedTheory = "";
+    let slateDay = "", isReplay = false, showEveryGame = false;
+    const wl = s => !s?.graded_games ? "—" : s.wins+"–"+s.losses+(s.pushes ? "–"+s.pushes : "");
+    const rate = s => s?.win_pct == null ? "—" : s.win_pct+"%";
+    function theoryStats(t) {
+      return `<div class="stats">
+        <span>Season <b>${wl(t.overall)} · ${rate(t.overall)}</b></span>
+        <span>ROI at −110 <b>${signedText(t.overall.roi_110,"%")}</b></span>
+        <span>Last 10 <b>${wl(t.last10)}</b></span><span>Last 25 <b>${wl(t.last25)}</b></span>
+        <span>Forward after ${escapeHtml(t.cutoff)} <b>${t.forward.graded_games ? wl(t.forward)+" · "+rate(t.forward) : "No results yet"}</b></span>
+        <span>Avg CLV <b>${signedText(t.clv)} pts</b> · ${t.quotes} lines${t.estimated ? " ("+t.estimated+" estimated)" : ""}</span>
+      </div>`;
+    }
+    function compareRank(a,b) {
+      const x = a.info.candidate.order, y = b.info.candidate.order;
+      for (let i=0; i<x.length; i++) if (x[i] !== y[i]) return y[i]-x[i];
+      return a.index-b.index;
+    }
+    function renderShortlist(rows) {
+      const list = rows.filter(r => r.info.candidate?.lead).sort(compareRank);
+      const strong = list.filter(r => r.info.candidate.level === "Strong").length;
+      document.getElementById("shortCount").textContent =
+        `${strong} strong · ${list.length-strong} research · ${rows.length-list.length} unqualified`;
+      document.getElementById("shortStatus").textContent = !list.length ?
+        "No qualifying matchups for this date and filter." : isReplay ?
+        "Historical replay using prior results and saved spreads. No live selections." :
+        strong ? "Strong candidates appear first. Check the current line before acting." :
+        "No strong candidates. These games are for research only.";
+      document.getElementById("shortRows").innerHTML = list.slice(0,showEveryGame ? list.length : 5).map(r => {
+        const c = r.info.candidate, away = c.side === "away";
+        const lead = theories.find(t=>t.code===c.lead);
+        const codes = [c.lead, ...c.codes.filter(code=>code!==c.lead)];
+        const line = isReplay ? signedText(c.saved) : signedText(c.latest)+(c.price==null?"":" ("+signedText(c.price)+")");
+        return `<div class="short-row">
+          <div><button class="game-link" type="button" onclick="gameInfoFor(${r.index})">${escapeHtml(away?r.Away:r.Home)} ${line}</button>
+          <span class="fine">vs ${escapeHtml(away?r.Home:r.Away)} · ${escapeHtml(r.Time)} ET</span></div>
+          <div>${codes.map(code=>badge(theories.find(t=>t.code===code))).join("")}
+            <span class="fine">${lead.code} leads</span></div>
+          <div><b>${wl(lead.prior.overall)} · ${rate(lead.prior.overall)}</b><span class="fine">Prior ${lead.code} record</span></div>
+          <div>${isReplay ? "Saved line" : escapeHtml(c.book || "ESPN")+" · Saved "+signedText(c.saved)}
+            <span class="fine">${isReplay ? "Prior ROI "+signedText(lead.prior.overall.roi_110,"%") : "From open "+signedText(c.movement," pts")}</span></div>
+          <span class="rank ${c.level.toLowerCase()}">${c.level}</span>
+        </div>`;
+      }).join("");
+      const more = document.getElementById("moreGames");
+      more.hidden = list.length <= 5;
+      more.textContent = showEveryGame ? "Show top five" : "Show all "+list.length+" games";
+      const observed = list[0]?.info.candidate.observed;
+      document.getElementById("quoteNote").textContent = observed ?
+        "ESPN quotes as of "+new Date(observed).toLocaleString("en-US",{timeZone:"America/New_York"})+" ET. Sync Scores to refresh. Grades use the saved spread." : "";
+    }
+    document.getElementById("moreGames").onclick = () => {
+      showEveryGame = !showEveryGame;
+      filterRows();
+    };
     function visibleRules() {
       return theories.filter(t => t.active || document.getElementById("secondary").checked);
     }
@@ -565,7 +685,7 @@
       const rule = theories.find(t => t.code === target.dataset.theory);
       if (!rule) return;
       (target.closest("dialog") || document.body).appendChild(tip);
-      tip.innerHTML = `<strong>${escapeHtml(rule.code)} · ${escapeHtml(rule.name)}</strong>${escapeHtml(rule.description)}`;
+      tip.innerHTML = `<strong>${escapeHtml(rule.code)} · ${escapeHtml(rule.name)}</strong>${escapeHtml(rule.description)}${theoryStats(rule)}`;
       const box = target.getBoundingClientRect();
       const left = box.left + (box.width - tip.offsetWidth) / 2;
       tip.style.left = Math.max(12, Math.min(left, innerWidth - tip.offsetWidth - 12)) + "px";
@@ -574,7 +694,10 @@
     }
     document.addEventListener("pointerover", showTip);
     document.addEventListener("focusin", showTip);
-    for (const type of ["pointerout", "focusout", "click", "scroll"]) {
+    document.addEventListener("scroll", () => {
+      if (tip.isConnected && !document.querySelector("[data-theory]:hover")) tip.remove();
+    }, true);
+    for (const type of ["pointerout", "focusout", "click"]) {
       document.addEventListener(type, () => tip.remove(), true);
     }
     window.addEventListener("resize", () => tip.remove());
@@ -587,15 +710,20 @@
         [{code:"",name:"All games"}, ...rules].map(t => {
           const n = currentRows.filter(r => !t.code || r.info.tags[t.code]).length;
           return `<button type="button" data-theory="${t.code}" aria-description="${escapeHtml(t.description)}" aria-pressed="${selectedTheory===t.code}" onclick="chooseTheory('${t.code}')">
-            ${t.code ? badge(t) : ""} ${escapeHtml(t.name)} <b>${n}</b></button>`;
+            <span>${t.code ? badge(t) : ""} ${escapeHtml(t.name)}</span>
+            <span>${t.code ? wl(t.overall)+" · "+rate(t.overall) : n+" games"}</span>
+            <span>${t.code ? signedText(t.overall.roi_110,"%")+" ROI · "+n+" on slate" : "Clear theory filter"}</span></button>`;
         }).join("");
       document.getElementById("gradeNote").textContent = selectedTheory ?
         "Row shading grades " + selectedTheory + " only. The daily record still grades Market." : "Row shading grades Market.";
+      const focusRule = rules.find(t => t.code === selectedTheory);
       document.getElementById("theoryNote").textContent =
-        (rules.find(t => t.code === selectedTheory)?.description || "A game can match several rules.") +
-        " Tap either team for both lines and the reasons behind each tag.";
+        (focusRule?.description || "A game can match several rules.") +
+        " Tap a team for its spread history and qualifying rules.";
+      if (focusRule) document.getElementById("theoryNote").insertAdjacentHTML("beforeend", theoryStats(focusRule));
     }
     function chooseTheory(code) {
+      showEveryGame = false;
       selectedTheory = selectedTheory === code ? "" : code;
       drawLegend();
       filterRows();
@@ -612,10 +740,15 @@
       const cell = (value,price) => value==null?"—":signedText(value)+(price==null?"":` <small>(${signedText(price)})</small>`);
       const line = (label,fn) => `<tr><th>${label}</th>${sides.map(s=>`<td>${fn(s)}</td>`).join("")}</tr>`;
       const meta = q("away");
+      const c = r.info.candidate;
+      const lead = theories.find(t=>t.code===c.lead);
       const context = [q("away")?.league, q("home")?.league, (meta?.conference ?? r._conference) ? "Conference game" : "",
         (meta?.neutral ?? r._neutral) ? "Neutral court" : ""].filter(Boolean).join(" · ");
       document.getElementById("gameInfo").innerHTML = `
         <h2 id="gameTitle">${name("away")} at ${name("home")}</h2>
+        <p><b>${isReplay?"Replay · ":""}${c.level}</b> · ${lead ? escapeHtml(lead.name)+" leads on prior results." : escapeHtml(c.reason)}</p>
+        ${lead ? `<p>Before this slate · ${wl(lead.prior.overall)} overall · ${wl(lead.prior.last25)} last 25 · ${wl(lead.prior.forward)} forward · ${signedText(lead.prior.clv)} pts average CLV${lead.prior.estimated?" (estimated)":""}</p>` : ""}
+        ${lead && !isReplay ? `<p>Latest · ${name(c.side)} ${cell(c.latest,c.price)} · ${escapeHtml(c.book)} · ${signedText(c.movement," pts")} from open</p>` : ""}
         ${visibleRules().filter(t=>r.info.tags[t.code]).map(t=>{
           const s=r.info.tags[t.code], flipped=s!==r._market_side;
           const outcome = flipped ? ({WIN:"LOSS",LOSS:"WIN"}[r._ats_result] || r._ats_result) : r._ats_result;
@@ -721,6 +854,7 @@
           return asc ? difference : -difference;
         });
       }
+      renderShortlist(filtered);
       renderTable(filtered);
     }
 

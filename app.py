@@ -7,7 +7,7 @@ from fastapi.templating import Jinja2Templates
 from src.espn_scraper import fetch_espn_games
 from src.teamrankings_scraper import fetch_teamrankings_ats
 from src.processor import build_daily_chart_rows
-from src.research import CATALOG, slate_info
+from src.shortlist import slate_report
 from src.exporters import generate_excel_bytes, generate_pdf_bytes
 from src.archive import ArchiveStore, compute_day_summary, eastern_tz, today_eastern, validate_date
 
@@ -23,7 +23,7 @@ def selected_date(value):
         raise HTTPException(status_code=422, detail=str(exc))
 
 
-def merged_chart(date):
+def merged_chart(date, observations=None):
     # Finished dates already contain the correct pregame inputs. Reopening
     # them should not depend on today's TeamRankings feed.
     if date < today_eastern():
@@ -31,13 +31,15 @@ def merged_chart(date):
         if saved and saved["rows"] and all(r.get("_is_final") for r in saved["rows"]):
             return saved["rows"]
     games = fetch_espn_games(date)
-    ats_data = fetch_teamrankings_ats()
+    if observations is not None:
+        observations.extend(games)
+    ats_data = fetch_teamrankings_ats() if games else {}
     return archive_store.merge_and_save_day(date, build_daily_chart_rows(games, ats_data))
 
 
-def chart_response(date, rows):
+def chart_response(date, rows, games):
     return {"date": date, "count": len(rows), "summary": compute_day_summary(rows), "rows": rows,
-            "theories": CATALOG, "insights": slate_info(archive_store, date, rows)}
+            **slate_report(archive_store, date, rows, today_eastern(), games)}
 
 
 def needs_pregame_ats(date, archived, fresh_rows):
@@ -82,7 +84,9 @@ async def index(request: Request, date: Optional[str] = None):
 async def get_chart_data(date: Optional[str] = Query(default=None, description="YYYY-MM-DD")):
     date = selected_date(date)
     try:
-        return chart_response(date, merged_chart(date))
+        games = []
+        rows = merged_chart(date, games)
+        return chart_response(date, rows, games)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
 
@@ -99,11 +103,11 @@ async def sync_scores(date: Optional[str] = Query(default=None)):
         # Building with empty ATS data still resolves identities and excludes non-D1 games.
         fresh_rows = build_daily_chart_rows(games, {})
         needs_ats = needs_pregame_ats(date, archived, fresh_rows)
-        if needs_ats:
+        if needs_ats and fresh_rows:
             fresh_rows = build_daily_chart_rows(games, fetch_teamrankings_ats())
         rows = archive_store.merge_and_save_day(
             date, fresh_rows, scores_only=not needs_ats, archived=archived)
-        return chart_response(date, rows)
+        return chart_response(date, rows, games)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=str(exc))
 

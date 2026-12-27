@@ -372,3 +372,35 @@ uses saved American prices only, risking one unit per decided game. Never
 substitute closing odds for missing snapshot prices. Closing splits and
 regrades are postgame diagnostics only. Historical data cannot establish
 the precise availability of a line or the timing of every original selection.
+
+## Running records and daily shortlist
+
+Each chart load and score sync recalculates records from graded games in the
+selected July–June season through the latest available results. Hover a badge
+or select its button for the latest 10 and 25 qualifying games by slate date
+and tip time, forward record and average CLV. Counts on the buttons describe
+the selected slate. The record belongs to the side indicated by the rule.
+Win rates and −110 ROI exclude pushes. A dash means no sample.
+
+The shortlist uses only prior dates in that season. Its historical replay is
+exploratory because the rules themselves were developed using those games.
+Final and live games cannot be upcoming candidates. The six primary rules
+are the only candidates for ranking. Opposing primary matches exclude a game.
+The lead rule is selected once, without extra votes for overlap. The full chart
+retains the frozen selection and spread. The shortlist quotes the latest ESPN
+pregame spread and price on refresh. Changing favorites disqualifies a game
+and H15 cannot lead at 15 points or more.
+
+The initial screening defaults are judgment calls, not calibrated probabilities.
+Research requires 50 prior decisions and positive ROI at −110. Strong additionally
+requires at least 100 forward decisions with the lower end of a two-sided 95%
+Wilson interval above 11/21, positive −110 ROI over 25 recent decisions in the
+last 25 games, positive mean forward point CLV from at least 50 same-book lines,
+and a current DraftKings quote at least as favorable as the archived DraftKings
+spread at −110 or better. The interval assumes independent games and does not
+adjust for multiple testing. Strong is unavailable in historical replay.
+
+Within tiers, sort by lower bound (forward after 100 decisions, otherwise
+season), then last 25 ROI, mean CLV, retaining the original spread or better,
+movement toward the side, then slate order. Missing CLV and movement break ties
+as zero. The latest line is observational. Only the snapshot determines grades.
