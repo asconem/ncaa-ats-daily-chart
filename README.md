@@ -325,3 +325,50 @@ continuity, filter/sort, scrolling, final-score archive reopening, and modal
 dismissal. No browser errors occurred. Screenshots and measured bounds are in
 `output/mobile-verification/`. Upstreams were mocked and archives disposable;
 live data availability and production behavior were not tested.
+
+## Daily theory tracking and ESPN markets
+
+Click a colored code to filter the slate. Row shading then grades that rule’s side.
+The daily Market record and the Excel/PDF exports retain the original chart convention.
+Select either team for an explanation, both spreads, available prices, rest and venue.
+CW grades the warned dog. A tie can put EQ and F60 on opposite sides.
+Seven rules are visible initially. Include secondary rules to see all fifteen.
+A game with multiple codes is one observation for each applicable rule.
+
+The old rules use the December 23, 2026 cutoff. Hot under 15 (H15) and favorite
+cover rate ≥60% (F60) start forward scoring on December 27, 2026. Streaks
+and elapsed days use strictly earlier graded archive dates and can miss untracked
+games. Missing covers, missing lines, pick'ems and known post-tip observations
+do not generate badges. The original Generation 2 table remains available
+under the historical windows section with its original eligibility rules.
+
+### Operation
+
+1. Keep the existing 11:30 Eastern score sync. The app locks the first available
+   spread, timestamp (UTC), sportsbook, prices, opening lines, both ATS records
+   and margins and venue flags. Opening a future slate can lock it early.
+2. Once on the default branch, the GitHub Actions workflow runs at 18:17 UTC.
+   Enable Actions with contents write permission for the job and allow its
+   commits to the default branch. It can also run manually from Actions.
+   No ESPN API key is needed. The upstream schema is unofficial.
+3. For a local run, install requirements and run
+   `python -m scripts.collect_markets` from the project root.
+   The scheduled job attempts up to 350 missing finals, newest first, using
+   four workers and up to three attempts per request. Unavailable events
+   remain unfilled for a later run. Review the job log for failures.
+4. Only completed summaries with matching event and team IDs, DraftKings
+   and complementary lines enter data/markets.json. This sidecar never
+   rewrites data/archive. The app reads the packaged file and refreshes it
+   from GitHub every five minutes on demand when GITHUB_TOKEN is configured.
+   The existing GitHub archive integration also needs GITHUB_REPO set correctly.
+5. Run `python -m unittest discover` for offline checks. Compare the theory
+   results in /api/archive with the corresponding matchups in /api/chart.
+
+Movement is signed close minus open for the tracked team. Point CLV is
+snapshot minus close. A positive value means a more favorable snapshot.
+An unknown historical snapshot book makes this comparison an estimate.
+Different known books are excluded from CLV comparisons. The price-based ROI
+uses saved American prices only, risking one unit per decided game. Never
+substitute closing odds for missing snapshot prices. Closing splits and
+regrades are postgame diagnostics only. Historical data cannot establish
+the precise availability of a line or the timing of every original selection.

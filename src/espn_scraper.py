@@ -1,11 +1,31 @@
 import requests
 import re
-from datetime import datetime
+from datetime import datetime, timezone
+from src.markets import line, price
 from typing import List, Dict, Any, Optional
 
 from src.archive import eastern_tz
 
 ESPN_SCOREBOARD_API = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
+
+
+def spread_quotes(book, side, snapshot):
+    """On a pregame scoreboard ESPN's 'close' field means the current quote."""
+    market = ((book.get("pointSpread") or {}).get(side) or {})
+    opening = market.get("open") or {}
+    current = market.get("close") or {}
+    try:
+        initial = line(opening.get("line"))
+        initial_price = price(opening.get("odds"))
+    except (TypeError, ValueError):
+        initial = initial_price = None
+    try:
+        juice = price((book.get(side+"TeamOdds") or {}).get("spreadOdds"))
+        if juice is None and snapshot is not None and line(current.get("line")) == snapshot:
+            juice = price(current.get("odds"))
+    except (TypeError, ValueError):
+        juice = None
+    return {side+"_open": initial, side+"_open_price": initial_price, side+"_price": juice}
 
 
 def parse_spread_from_odds(odds_list: List[Dict[str, Any]], away_abbrev: str, home_abbrev: str) -> Dict[str, Any]:
@@ -87,6 +107,7 @@ def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
     resp.raise_for_status()
     data = resp.json()
 
+    observed = datetime.now(timezone.utc)
     events = data.get("events", [])
     games = []
 
@@ -137,7 +158,15 @@ def fetch_espn_games(date_str: Optional[str] = None) -> List[Dict[str, Any]]:
                 return int(value)
             return None
 
+        book = (comp.get("odds") or [{}])[0] or {}
         games.append({
+            "pregame": state == "pre" and raw_date and observed < dt_sort and dt_sort.year < 9999,
+            "observed": observed.isoformat(),
+            "provider": (book.get("provider") or {}).get("name"),
+            "conference": comp.get("conferenceCompetition"),
+            "neutral": comp.get("neutralSite"),
+            **spread_quotes(book, "away", odds_info["away_spread"]),
+            **spread_quotes(book, "home", odds_info["home_spread"]),
             "event_id": event.get("id"),
             "status_name": status_type.get("name", ""),
             "status_state": state,

@@ -315,6 +315,30 @@
       .analysis-grid { flex-direction: column; gap: 12px; }
       .analysis-grid table { width: 100%; }
     }
+    .tag {display:inline-block;font:700 11px/1.5 system-ui;color:white;border-radius:5px;padding:1px 5px;margin:1px 2px;vertical-align:middle}
+    .theory-bar {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0}
+    .theory-bar button,.more {background:#fffdf7;border:1px solid #cfc8b9;border-radius:8px;color:#403a33;font:500 12px system-ui;padding:6px;cursor:pointer}
+    .theory-bar button[aria-pressed=true] {box-shadow:inset 0 0 0 2px #39372e;background:#efeada}
+    .theory-bar b {padding:0 4px}
+    #theoryPanel {font-size:13px;line-height:1.45;margin:10px 0}
+    #theoryPanel label {display:inline-flex;align-items:center;gap:4px;margin-left:6px}
+    #theoryPanel summary, #archiveContent summary {cursor:pointer;font-weight:bold;padding:6px 0}
+    .game-link {background:none;color:inherit;border:0;padding:3px;font:inherit;cursor:pointer}
+    .game-link:hover {text-decoration:underline}
+    #gamePanel {width:min(600px,94vw);box-sizing:border-box;border:1px solid #c8bfae;border-radius:14px;background:#fffcf5;color:#28251e;font:14px/1.5 system-ui;max-height:90dvh}
+    #gamePanel::backdrop {background:#211e1880}
+    #gamePanel h2 {font-size:18px;margin:4px 0 14px}
+    #gamePanel table {width:100%;border-collapse:collapse}
+    #gamePanel th,#gamePanel td {padding:6px 4px;border-bottom:1px solid #e3ded3;text-align:right}
+    #gamePanel th:first-child {text-align:left}
+    #gamePanel td {white-space:normal}
+    #gamePanel p {margin:10px 0}
+    @media(max-width:640px){
+      .theory-bar button{min-height:38px}
+      .tag{font-size:10px}
+      .game-link {width:clamp(105px,35vw,156px);white-space:normal;min-height:36px}
+      .game-link .markers:not(:empty){display:block;margin-top:3px}
+    }
   </style>
 </head>
 <body>
@@ -344,6 +368,16 @@
     </div>
 
     <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
+    <section id="theoryPanel" hidden>
+      <strong>Theories</strong> · Filter by color or code. Badges mark the tracked team. CW is a warning. <span id="gradeNote">Row shading grades Market.</span>
+      <label><input id="secondary" type="checkbox" onchange="chooseTheory('')"> Include secondary rules</label>
+      <div id="theoryBar" class="theory-bar"></div>
+      <div id="theoryNote" aria-live="polite"></div>
+    </section>
+    <dialog id="gamePanel" aria-labelledby="gameTitle">
+      <button class="btn btn-outline" style="float:right" onclick="document.getElementById('gamePanel').close()">Close</button>
+      <div id="gameInfo"></div>
+    </dialog>
     <dialog id="archivePanel" aria-labelledby="archiveModalTitle">
       <div class="archive-modal-header">
         <h2 id="archiveModalTitle">Archive &amp; Edge Analysis</h2>
@@ -397,6 +431,8 @@
       const tbody = document.getElementById("chartBody");
       if (loadedDate !== dateVal) {
         currentRows = [];
+        document.getElementById("theoryPanel").hidden = true;
+        selectedTheory = "";
         tbody.innerHTML = '<tr><td colspan="8" class="status-msg">Loading selected slate...</td></tr>';
         document.getElementById("rowCount").textContent = "0";
         document.getElementById("dailyRecord").textContent = "Market ATS Record: —";
@@ -409,7 +445,9 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Failed to load data");
         if (version !== requestVersion) return;
-        currentRows = data.rows || [];
+        theories = data.theories || [];
+        currentRows = (data.rows || []).map((row,i) => ({...row, index:i, info:data.insights?.[i] || {tags:{}}}));
+        drawLegend();
         loadedDate = data.date;
         for (const [id, format] of [["excelDownloadLink", "excel"], ["pdfDownloadLink", "pdf"]]) {
           document.getElementById(id).href = `/api/export/${format}?date=${encodeURIComponent(data.date)}`;
@@ -494,7 +532,8 @@
         ].filter(([, buckets]) => buckets);
         content.innerHTML = `<p>${a.days_archived} archived days | Overall: ${recordText(a)} | -110: ${roiText(a)} | Avg Margin: ${marginText(a)} | Graded: ${a.total_graded}</p>
           ${periodHtml}
-          ${patternsHtml}
+          ${researchTable(a.theories || [])}
+          <details><summary>Original tracker and historical windows</summary>${patternsHtml}</details>
           <div class="analysis-section-title">Cumulative Factor Breakdowns</div>
           <div class="analysis-grid">${sections.map(([title, buckets]) => `<table><caption>${escapeHtml(title)}</caption>
             <thead><tr><th>Group</th><th>W-L-P (Win %)</th><th>-110 (ROI)</th><th>AvgM</th><th>Graded</th></tr></thead><tbody>
@@ -503,23 +542,113 @@
       } catch (err) { content.textContent = `Error: ${err.message}`; }
     }
 
+    let theories = [], selectedTheory = "";
+    function visibleRules() {
+      return theories.filter(t => t.active || document.getElementById("secondary").checked);
+    }
+    function badge(t) {
+      return `<span class="tag" style="background:${t.color}" title="${escapeHtml(t.description)}">${escapeHtml(t.code)}${t.code === "CW" ? " !" : ""}</span>`;
+    }
+    function drawLegend() {
+      document.getElementById("theoryPanel").hidden = !theories.length;
+      const rules = visibleRules();
+      document.getElementById("theoryBar").innerHTML =
+        [{code:"",name:"All games"}, ...rules].map(t => {
+          const n = currentRows.filter(r => !t.code || r.info.tags[t.code]).length;
+          return `<button type="button" aria-pressed="${selectedTheory===t.code}" onclick="chooseTheory('${t.code}')">
+            ${t.code ? badge(t) : ""} ${escapeHtml(t.name)} <b>${n}</b></button>`;
+        }).join("");
+      document.getElementById("gradeNote").textContent = selectedTheory ?
+        "Row shading grades " + selectedTheory + " only. The daily record still grades Market." : "Row shading grades Market.";
+      document.getElementById("theoryNote").textContent =
+        (rules.find(t => t.code === selectedTheory)?.description || "A game can match several rules.") +
+        " Tap either team for both lines and the reasons behind each tag.";
+    }
+    function chooseTheory(code) {
+      selectedTheory = code;
+      drawLegend();
+      filterRows();
+    }
+    function teamCell(r, side) {
+      const tags = visibleRules().filter(t => r.info.tags[t.code] === side);
+      return `<button class="game-link" onclick="gameInfoFor(${r.index})">${escapeHtml(r[side==='away'?'Away':'Home'])}
+      <span class="markers">${tags.map(badge).join("")}</span></button>`;
+    }
+    function gameInfoFor(index) {
+      const r = currentRows[index], sides = ["away","home"];
+      const name = s => escapeHtml(s==="away"?r.Away:r.Home);
+      const q = s => r.info.quotes?.[s];
+      const cell = (value,price) => value==null?"—":signedText(value)+(price==null?"":` <small>(${signedText(price)})</small>`);
+      const line = (label,fn) => `<tr><th>${label}</th>${sides.map(s=>`<td>${fn(s)}</td>`).join("")}</tr>`;
+      const meta = q("away");
+      const context = [q("away")?.league, q("home")?.league, (meta?.conference ?? r._conference) ? "Conference game" : "",
+        (meta?.neutral ?? r._neutral) ? "Neutral court" : ""].filter(Boolean).join(" · ");
+      document.getElementById("gameInfo").innerHTML = `
+        <h2 id="gameTitle">${name("away")} at ${name("home")}</h2>
+        ${visibleRules().filter(t=>r.info.tags[t.code]).map(t=>{
+          const s=r.info.tags[t.code], flipped=s!==r._market_side;
+          const outcome = flipped ? ({WIN:"LOSS",LOSS:"WIN"}[r._ats_result] || r._ats_result) : r._ats_result;
+          return `<p>${badge(t)} <b>${name(s)} ${signedText(r["_"+s+"_spread"])}</b> · ${escapeHtml(outcome)}<br>${escapeHtml(t.description)}</p>`;
+        }).join("") || "No matching visible theories."}
+        <p>${escapeHtml(context)}</p>
+        <table><tr><th>Spread (price)</th><th>${name("away")}</th><th>${name("home")}</th></tr>
+        ${line("Open",s=>cell(q(s)?.open ?? r["_"+s+"_open"],q(s)?.open_price ?? r["_"+s+"_open_price"]))}
+        ${line("Snapshot",s=>cell(r["_"+s+"_spread"],r["_"+s+"_price"]))}
+        ${line("Close",s=>cell(q(s)?.close,q(s)?.close_price))}
+        ${line("Close − open",s=>cell(q(s)?.movement))}
+        ${line("CLV (points)",s=>cell(q(s)?.clv))}
+        ${line("ATS record",s=>escapeHtml(r["_"+s+"_record"] || "—"))}
+        ${line("ATS margin",s=>cell(r["_"+s+"_pm"] ?? (s===r._market_side?r._ats_pm_num:null)))}
+        ${line("Days since graded game",s=>r.info.days?.[s==="away"?0:1] ?? "—")}</table>
+        <p>Snapshot · ${escapeHtml(r._snapshot_provider || "Provider unknown")} · ${escapeHtml(r._snapshot_at || "Time unavailable")}</p>
+        <p>${meta ? "Open and close via ESPN / "+escapeHtml(meta.provider)+". Positive CLV means the snapshot gave more points than the close."+(meta.estimated?" Historical CLV is estimated.":"") : "Opening quotes appear when available. Closing quotes require a postgame sync."}</p>`;
+      document.getElementById("gamePanel").showModal();
+    }
+    function researchTable(list) {
+      function table(items) {
+        return `<div class="pattern-table-wrap"><table class="pattern-table"><thead><tr>
+          <th>Tracked side</th><th>Overall · ROI at −110</th><th>Forward W-L-P</th><th>Lines</th><th>Avg CLV</th><th>Close − open</th>
+          <th>Beat close</th><th>Same</th><th>Worse</th><th>At close</th><th>Moved toward</th><th>Moved away</th><th>Move ≥2 pts</th><th>Move ≥2 at close</th><th>Conference</th><th>Snapshot ROI</th>
+          </tr></thead><tbody>${items.map(t=>`<tr><td>${badge(t)} ${escapeHtml(t.name)}</td>
+          <td>${recordText(t.overall)} · ${signedText(t.overall.roi_110,"%")}</td><td>${recordText(t.forward)}</td>
+          <td>${t.quotes} (${t.estimated} est.)</td><td>${signedText(t.clv)}</td><td>${signedText(t.movement)}</td>
+          <td>${recordText(t.beat)}</td><td>${recordText(t.flat)}</td><td>${recordText(t.worse)}</td><td>${recordText(t.at_close)}</td>
+          <td>${recordText(t.toward)}</td><td>${recordText(t.away)}</td><td>${recordText(t.large_move)}</td>
+          <td>${recordText(t.large_at_close)}</td><td>${recordText(t.conference)}</td>
+          <td>${signedText(t.actual_roi,"%")} (n=${t.actual_n})</td></tr>`).join("")}</tbody></table></div>`;
+      }
+      return `<div class="analysis-section-title">Theory results and closing lines</div>
+        <p>Forward starts Dec 24, 2026 for existing rules and Dec 27 for H15 and F60. CW tracks the warned side. Rules overlap.
+        CLV = snapshot − close in points. Historical estimates lack a confirmed snapshot book. Closing splits are retrospective. “Toward” means the tracked spread fell from open to close. “At close” regrades the same team at the final spread. Snapshot ROI uses only saved prices.</p>
+        ${table(list.filter(t=>t.active))}
+        <details><summary>Secondary theories</summary>${table(list.filter(t=>!t.active))}</details>`;
+    }
     function renderTable(rows) {
       const tbody = document.getElementById("chartBody");
       document.getElementById("rowCount").textContent = rows.length;
 
+      if (selectedTheory) {
+        const results = rows.map(r => r.info.tags[selectedTheory] === r._market_side ?
+          r._ats_result : ({WIN:"LOSS", LOSS:"WIN"}[r._ats_result] || r._ats_result));
+        const record = ["WIN","LOSS","PUSH"].map(g => results.filter(v=>v===g).length).join("-");
+        document.getElementById("gradeNote").textContent =
+          "Shading grades " + selectedTheory + " · " + record + " W-L-P shown. Daily record grades Market.";
+      }
       if (rows.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8" class="status-msg">No matchups to display for this date or filter.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = rows.map(r => {
-        const rowClass = ["WIN", "PUSH", "LOSS"].includes(r._ats_result)
-          ? "ats-" + r._ats_result
+        const reverse = selectedTheory && r.info.tags[selectedTheory] !== r._market_side;
+        const grade = reverse ? ({WIN:"LOSS", LOSS:"WIN"}[r._ats_result] || r._ats_result) : r._ats_result;
+        const rowClass = ["WIN", "PUSH", "LOSS"].includes(grade)
+          ? "ats-" + grade
           : (r._in_progress ? "in-progress" : "");
         return `
           <tr class="${rowClass}">
-            <td>${escapeHtml(r["Away"])}</td>
-            <td>${escapeHtml(r["Home"])}</td>
+            <td>${teamCell(r,"away")}</td>
+            <td>${teamCell(r,"home")}</td>
             <td>${escapeHtml(r["Market"])}</td>
             <td>${escapeHtml(r["A Cover %"])}</td>
             <td>${escapeHtml(r["H Cover %"])}</td>
@@ -540,7 +669,7 @@
 
     function filterRows() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = currentRows.filter(r =>
+      const filtered = currentRows.filter(r => !selectedTheory || r.info.tags[selectedTheory]).filter(r =>
         r["Away"].toLowerCase().includes(q) ||
         r["Home"].toLowerCase().includes(q) ||
         r["Market"].toLowerCase().includes(q)

@@ -21,6 +21,11 @@ DEFAULT_GITHUB_REPO = "asconem/ncaa-ats-daily-chart"
 GITHUB_API_BASE = "https://api.github.com"
 DISCOVERY_CUTOFF_DATE = "2026-12-08"
 GEN2_CUTOFF_DATE = "2026-12-23"
+OBSERVATION_FIELDS = (
+    "_snapshot_at", "_snapshot_provider", "_pregame", "_conference", "_neutral",
+    "_away_open", "_home_open", "_away_open_price", "_home_open_price",
+    "_away_price", "_home_price", "_away_record", "_home_record", "_away_pm", "_home_pm",
+)
 SNAPSHOT_FIELDS = (
     "Market", "_market_side", "_market_team", "_market_abbrev", "_market_spread",
     "_away_spread", "_home_spread", "A Cover %", "H Cover %", "Avg Conf", "ATS +/-",
@@ -195,13 +200,14 @@ def _compute_pattern_stats(rows, pred, *, invert=False):
     return compute_edge_stats(faded)
 
 
-def enrich_graded_rows_with_streaks(dated_day_rows):
+def enrich_graded_rows_with_streaks(dated_day_rows, slate=None):
     """Tag graded rows chronologically with strictly causal prior-day ATS streaks."""
     streaks = {}
     enriched = []
+    prior = {}
     for day, day_rows in sorted(dated_day_rows, key=lambda item: item[0]):
         graded_today = [r for r in day_rows if r.get("_ats_result") in ("WIN", "LOSS", "PUSH")]
-        for r in graded_today:
+        for r in (day_rows if day == slate else graded_today):
             side = r.get("_market_side")
             away_key = r.get("_away_canonical") or r.get("Away")
             home_key = r.get("_home_canonical") or r.get("Home")
@@ -211,7 +217,11 @@ def enrich_graded_rows_with_streaks(dated_day_rows):
                 pick_key, opp_key = home_key, away_key
             else:
                 pick_key = opp_key = None
+            def rest(key):
+                return (date.fromisoformat(day) - prior[key]).days if key in prior else None
             enriched.append({
+                "_away_days_since": rest(away_key),
+                "_home_days_since": rest(home_key),
                 **r,
                 "_date": day,
                 "_pick_streak": streaks.get(pick_key, 0) if pick_key else 0,
@@ -228,6 +238,9 @@ def enrich_graded_rows_with_streaks(dated_day_rows):
                 pick_key, opp_key = home_key, away_key
             else:
                 continue
+            for team in (away_key, home_key):
+                if team:
+                    prior[team] = date.fromisoformat(day)
             if res == "PUSH":
                 if pick_key:
                     streaks[pick_key] = 0
@@ -525,11 +538,18 @@ class ArchiveStore:
                     row = {**old, **fresh}
                     row["_event_id"] = fresh.get("_event_id") or old.get("_event_id")
                     if old.get("_market_spread") is not None or date_str < today_eastern() or scores_only:
-                        row.update({key: old[key] for key in SNAPSHOT_FIELDS if key in old})
+                        # A later score refresh cannot timestamp or price a legacy pick.
+                        for key in OBSERVATION_FIELDS:
+                            row.pop(key, None)
+                        row.update({key: old[key] for key in SNAPSHOT_FIELDS + OBSERVATION_FIELDS if key in old})
                         if (old.get("Away"), old.get("Home")) == (fresh.get("Home"), fresh.get("Away")):
                             for a_key, h_key in (("_away_spread", "_home_spread"), ("A Cover %", "H Cover %"),
                                                  ("_a_cov_num", "_h_cov_num"), ("_away_matched", "_home_matched")):
                                 row[a_key], row[h_key] = old.get(h_key), old.get(a_key)
+                            for field in ("price", "record", "pm", "open", "open_price"):
+                                a, h = "_away_"+field, "_home_"+field
+                                if a in old or h in old:
+                                    row[a], row[h] = old.get(h), old.get(a)
                             if old.get("_market_side") in ("away", "home"):
                                 row["_market_side"] = "home" if old["_market_side"] == "away" else "away"
                 update_row_scores(row, {key: fresh.get("_" + key) for key in
@@ -574,11 +594,15 @@ class ArchiveStore:
             pass
         return remote_dates
 
-    def compute_archive_analysis(self):
+    def archive_dates(self):
         dates = set(self._sync_github_index())
         for directory in (self.directory, self.fallback_directory):
             if directory is not None:
                 dates.update(path.stem for path in directory.glob("????-??-??.json"))
+        return sorted(dates)
+
+    def compute_archive_analysis(self):
+        dates = self.archive_dates()
         dated_day_rows, history = [], []
         discovery_days = validation_days = forward_days = 0
         for day in sorted(dates):
@@ -637,7 +661,10 @@ class ArchiveStore:
             }
             for label, category, invert, pred in FROZEN_PATTERN_SPECS
         }
+        from src.research import research_stats
+        from src.markets import market_data
         return {
+            "theories": research_stats(graded, market_data(self)),
             "days_archived": len(dates),
             "total_graded": overall["graded_games"],
             **{key: overall[key] for key in ("wins", "losses", "pushes", "win_pct", "units_110", "roi_110", "avg_ats_margin")},

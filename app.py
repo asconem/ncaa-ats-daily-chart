@@ -7,6 +7,7 @@ from fastapi.templating import Jinja2Templates
 from src.espn_scraper import fetch_espn_games
 from src.teamrankings_scraper import fetch_teamrankings_ats
 from src.processor import build_daily_chart_rows
+from src.research import CATALOG, slate_info
 from src.exporters import generate_excel_bytes, generate_pdf_bytes
 from src.archive import ArchiveStore, compute_day_summary, eastern_tz, today_eastern, validate_date
 
@@ -23,13 +24,20 @@ def selected_date(value):
 
 
 def merged_chart(date):
+    # Finished dates already contain the correct pregame inputs. Reopening
+    # them should not depend on today's TeamRankings feed.
+    if date < today_eastern():
+        saved = archive_store.load_day(date)
+        if saved and saved["rows"] and all(r.get("_is_final") for r in saved["rows"]):
+            return saved["rows"]
     games = fetch_espn_games(date)
     ats_data = fetch_teamrankings_ats()
     return archive_store.merge_and_save_day(date, build_daily_chart_rows(games, ats_data))
 
 
 def chart_response(date, rows):
-    return {"date": date, "count": len(rows), "summary": compute_day_summary(rows), "rows": rows}
+    return {"date": date, "count": len(rows), "summary": compute_day_summary(rows), "rows": rows,
+            "theories": CATALOG, "insights": slate_info(archive_store, date, rows)}
 
 
 def needs_pregame_ats(date, archived, fresh_rows):

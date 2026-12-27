@@ -171,6 +171,19 @@ def build_daily_chart_rows(
             "_away_matched": away_ats["team_name"] if away_ats else None,
             "_home_matched": home_ats["team_name"] if home_ats else None,
         })
+        if game.get("observed"):
+            rows[-1].update({
+                "_snapshot_at": game["observed"],
+                "_snapshot_provider": game.get("provider"),
+                "_pregame": bool(game.get("pregame")),
+                "_conference": game.get("conference"),
+                "_neutral": game.get("neutral"),
+            })
+            for side, ats in (("away", away_ats), ("home", home_ats)):
+                for field in ("price", "open", "open_price"):
+                    rows[-1]["_"+side+"_"+field] = game.get(side+"_"+field)
+                rows[-1]["_"+side+"_record"] = ats.get("ats_record") if ats else None
+                rows[-1]["_"+side+"_pm"] = ats.get("ats_plus_minus") if ats else None
         update_row_scores(rows[-1], game)
 
     return rows
