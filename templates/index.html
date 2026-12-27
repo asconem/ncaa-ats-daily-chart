@@ -315,6 +315,13 @@
       .analysis-grid { flex-direction: column; gap: 12px; }
       .analysis-grid table { width: 100%; }
     }
+    #theoryTip {
+      position:fixed;z-index:1000;pointer-events:none;box-sizing:border-box;
+      width:min(320px,calc(100vw - 24px));background:#292820;color:#fffdf7;
+      padding:10px 13px;border-radius:8px;box-shadow:0 4px 16px #231f1830;
+      font:14px/1.45 system-ui;white-space:normal;text-align:left;
+    }
+    #theoryTip strong {display:block;margin-bottom:3px;color:#ffe1a4}
     .tag {display:inline-block;font:700 11px/1.5 system-ui;color:white;border-radius:5px;padding:1px 5px;margin:1px 2px;vertical-align:middle}
     .theory-bar {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0}
     .theory-bar button,.more {background:#fffdf7;border:1px solid #cfc8b9;border-radius:8px;color:#403a33;font:500 12px system-ui;padding:6px;cursor:pointer}
@@ -369,7 +376,7 @@
 
     <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
     <section id="theoryPanel" hidden>
-      <strong>Theories</strong> · Filter by color or code. Badges mark the tracked team. CW is a warning. <span id="gradeNote">Row shading grades Market.</span>
+      <strong>Theories</strong> · Select a theory to filter. Select it again to clear. Badges mark the tracked team. CW is a warning. <span id="gradeNote">Row shading grades Market.</span>
       <label><input id="secondary" type="checkbox" onchange="chooseTheory('')"> Include secondary rules</label>
       <div id="theoryBar" class="theory-bar"></div>
       <div id="theoryNote" aria-live="polite"></div>
@@ -547,15 +554,39 @@
       return theories.filter(t => t.active || document.getElementById("secondary").checked);
     }
     function badge(t) {
-      return `<span class="tag" style="background:${t.color}" title="${escapeHtml(t.description)}">${escapeHtml(t.code)}${t.code === "CW" ? " !" : ""}</span>`;
+      return `<span class="tag" style="background:${t.color}" data-theory="${t.code}" aria-label="${escapeHtml(t.name)}">${escapeHtml(t.code)}${t.code === "CW" ? " !" : ""}</span>`;
     }
+    const tip = document.createElement("div");
+    tip.id = "theoryTip";
+    tip.setAttribute("role", "tooltip");
+    function showTip(event) {
+      const target = event.target.closest("[data-theory]");
+      if (!target || event.pointerType === "touch") return;
+      const rule = theories.find(t => t.code === target.dataset.theory);
+      if (!rule) return;
+      (target.closest("dialog") || document.body).appendChild(tip);
+      tip.innerHTML = `<strong>${escapeHtml(rule.code)} · ${escapeHtml(rule.name)}</strong>${escapeHtml(rule.description)}`;
+      const box = target.getBoundingClientRect();
+      const left = box.left + (box.width - tip.offsetWidth) / 2;
+      tip.style.left = Math.max(12, Math.min(left, innerWidth - tip.offsetWidth - 12)) + "px";
+      tip.style.top = (box.bottom + tip.offsetHeight + 16 < innerHeight
+        ? box.bottom + 8 : Math.max(8, box.top - tip.offsetHeight - 8)) + "px";
+    }
+    document.addEventListener("pointerover", showTip);
+    document.addEventListener("focusin", showTip);
+    for (const type of ["pointerout", "focusout", "click", "scroll"]) {
+      document.addEventListener(type, () => tip.remove(), true);
+    }
+    window.addEventListener("resize", () => tip.remove());
+    document.addEventListener("keydown", e => { if (e.key === "Escape") tip.remove(); });
     function drawLegend() {
+      tip.remove();
       document.getElementById("theoryPanel").hidden = !theories.length;
       const rules = visibleRules();
       document.getElementById("theoryBar").innerHTML =
         [{code:"",name:"All games"}, ...rules].map(t => {
           const n = currentRows.filter(r => !t.code || r.info.tags[t.code]).length;
-          return `<button type="button" aria-pressed="${selectedTheory===t.code}" onclick="chooseTheory('${t.code}')">
+          return `<button type="button" data-theory="${t.code}" aria-description="${escapeHtml(t.description)}" aria-pressed="${selectedTheory===t.code}" onclick="chooseTheory('${t.code}')">
             ${t.code ? badge(t) : ""} ${escapeHtml(t.name)} <b>${n}</b></button>`;
         }).join("");
       document.getElementById("gradeNote").textContent = selectedTheory ?
@@ -565,7 +596,7 @@
         " Tap either team for both lines and the reasons behind each tag.";
     }
     function chooseTheory(code) {
-      selectedTheory = code;
+      selectedTheory = selectedTheory === code ? "" : code;
       drawLegend();
       filterRows();
     }

@@ -7,24 +7,24 @@ from src.markets import quote_for, market_data
 
 # code, name, color, frozen rule index (or new experiment), explanatory text
 RULES = (
-    ('DC', 'Double-Confirm', '#284fb5', 0, 'Fade the higher-cover favorite with gap ≥15 and ATS margin ≤0 or >5.'),
-    ('OH', 'Overhyped', '#87329f', 5, 'Fade the favorite when its cover rate leads by ≥20 points.'),
-    ('H15', 'Hot under 15', '#006a60', None, 'Fade the higher-cover favorite laying under 15 after 2+ consecutive covers.'),
-    ('BB', 'Bounce-back', '#a34308', 9, 'Track the higher-cover dog after an ATS loss.'),
-    ('EQ', 'Exact tie', '#535b11', 10, 'Track the favorite when cover rates are equal.'),
-    ('F60', 'Favorite ≥60%', '#006c92', None, 'Track the dog when the favorite has covered ≥60%, regardless of gap.'),
-    ('CW', 'Chasing winner', '#b21c41', 11, 'Warning only. Flag the higher-cover dog after a cover.'),
-    ('BM', 'Barbell', '#614331', 1, ''),
-    ('PH', 'Paper Tiger home', '#704b85', 2, ''),
-    ('PT', 'Paper Tiger', '#613438', 3, ''),
-    ('BO', 'Blowout', '#915c00', 4, ''),
-    ('NF', 'Non-tie favorite', '#415462', 6, ''),
-    ('HF', 'Hot favorite', '#276633', 7, ''),
-    ('HP', 'Hot pick', '#5945aa', 8, ''),
-    ('T1', 'Tier-1 union', '#1b3952', 12, ''),
+    ('DC', 'Double-Confirm', '#284fb5', 0, 'Track the underdog when the favorite leads in cover rate by at least 15 percentage points and its average ATS margin is zero or less, or above +5.'),
+    ('OH', 'Overhyped', '#87329f', 5, 'Track the underdog when the favorite’s cover rate is at least 20 percentage points higher.'),
+    ('H15', 'Hot under 15', '#006a60', None, 'Track the underdog when the favorite has the higher cover rate, has covered at least twice in a row and is favored by fewer than 15 points.'),
+    ('BB', 'Bounce-back', '#a34308', 9, 'Track the underdog when it has the higher cover rate but failed to cover its last graded game.'),
+    ('EQ', 'Exact tie', '#535b11', 10, 'Track the favorite when both teams have the same cover rate.'),
+    ('F60', 'Favorite ≥60%', '#006c92', None, 'Track the underdog whenever the favorite has covered at least 60% of its games, regardless of the underdog’s record.'),
+    ('CW', 'Chasing winner', '#b21c41', 11, 'Warning only. The underdog has the higher cover rate and covered its last graded game. This tracks how often it covers again.'),
+    ('BM', 'Barbell', '#614331', 1, 'Track the underdog when the favorite has the higher cover rate and an average ATS margin of zero or less, or above +5.'),
+    ('PH', 'Paper Tiger home', '#704b85', 2, 'Track the underdog when the home favorite has the higher cover rate but an average ATS margin of zero or less.'),
+    ('PT', 'Paper Tiger', '#613438', 3, 'Track the underdog when the favorite has the higher cover rate but an average ATS margin of zero or less.'),
+    ('BO', 'Blowout', '#915c00', 4, 'Track the underdog when the favorite has the higher cover rate and beats the spread by more than 5 points on average.'),
+    ('NF', 'Non-tie favorite', '#415462', 6, 'Track the underdog whenever the favorite has the higher cover rate.'),
+    ('HF', 'Hot favorite', '#276633', 7, 'Track the underdog when the favorite has the higher cover rate and has covered at least twice in a row.'),
+    ('HP', 'Hot pick', '#5945aa', 8, 'Track the opponent of the team with the higher cover rate if that team has covered at least twice in a row.'),
+    ('T1', 'Tier-1 union', '#1b3952', 12, 'Track the underdog when the favorite has the higher cover rate and either leads by at least 20 percentage points or has an average ATS margin of zero or less, or above +5.'),
 )
-CATALOG = [dict(code=code, name=name, color=color, active=bool(info),
-                description=info or FROZEN_PATTERN_SPECS[idx][0],
+CATALOG = [dict(code=code, name=name, color=color, active=code in {"DC", "OH", "H15", "BB", "EQ", "F60", "CW"},
+                description=info,
                 cutoff=GEN2_CUTOFF_DATE if idx is not None else '2026-12-26')
            for code, name, color, idx, info in RULES]
 
