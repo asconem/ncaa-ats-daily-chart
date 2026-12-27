@@ -350,8 +350,6 @@
     .short-row .tag {cursor:help}
     .rank {padding:4px 8px;border-radius:6px;justify-self:start;color:#7a470b;background:#f9ebc8;font-weight:650;font-size:12px}
     .rank.strong {background:#dcfce7;color:#065f46}
-    #criteria {padding-top:6px;border-top:1px solid var(--border-subtle);margin-top:6px}
-    #criteria p {margin:4px 0 8px;max-width:94ch}
     @media(max-width:1140px){.theory-bar{grid-template-columns:repeat(4,minmax(0,1fr))}}
     @media(max-width:720px){
       .theory-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -365,7 +363,7 @@
       #shortlist>h2 span{display:block;margin-left:0}
     }
     #theoryPanel {font-size:13px;line-height:1.45;margin:10px 0}
-    #theoryPanel summary, #archiveContent summary {cursor:pointer;font-weight:bold;padding:6px 0}
+    #archiveContent summary {cursor:pointer;font-weight:bold;padding:6px 0}
     .game-link {background:none;color:inherit;border:0;padding:3px;font:inherit;cursor:pointer}
     .game-link:hover {text-decoration:underline}
     #gamePanel {width:min(600px,94vw);box-sizing:border-box;border:1px solid #c8bfae;border-radius:14px;background:#fffcf5;color:#28251e;font:14px/1.5 system-ui;max-height:90dvh}
@@ -421,13 +419,6 @@
           <p id="shortStatus" aria-live="polite"></p>
           <div id="shortRows"></div>
           <div id="quoteNote" class="fine"></div>
-          <details id="criteria">
-            <summary>How games qualify and rank</summary>
-            <p><b>Research</b> requires a primary theory with at least 50 prior decisions this season and positive ROI at −110. Opposing primary signals cancel out. Unqualified games stay in the full chart. Live H15 leaders must still be under 15.</p>
-            <p><b>Strong</b> also needs 100 forward decisions, a 95% Wilson lower bound above 52.38%, profitable last 25 games and positive average closing-line value across at least 50 confirmed forward quotes. The current DraftKings spread must be at least as good as the snapshot and priced at −110 or better.</p>
-            <p>Each matchup counts once. The first badge is the lead rule. We rank by tier, then the lower confidence bound on cover rate using forward results once there are 100 decisions, otherwise season results. Last 25 ROI, average CLV, retaining the saved spread or better and movement toward the team break ties. Missing movement or CLV counts as zero. Overlapping rules earn no bonus.</p>
-            <p>Ranks use earlier dates only. Forward results include games after each rule was defined. CLV is the saved spread minus the closing spread. Historical estimates lack a confirmed snapshot sportsbook. These screens are exploratory and do not guarantee a profit.</p>
-          </details>
         </div>
       </section>
     </section>
