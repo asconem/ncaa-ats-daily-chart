@@ -7,6 +7,7 @@ from fastapi.templating import Jinja2Templates
 from src.espn_scraper import fetch_espn_games
 from src.teamrankings_scraper import fetch_teamrankings_ats
 from src.processor import build_daily_chart_rows
+from src.research import PUBLIC_PATTERNS
 from src.shortlist import slate_report
 from src.exporters import generate_excel_bytes, generate_pdf_bytes
 from src.archive import ArchiveStore, compute_day_summary, eastern_tz, today_eastern, validate_date
@@ -116,10 +117,11 @@ async def sync_scores(date: Optional[str] = Query(default=None)):
 async def get_archive():
     try:
         analysis = archive_store.compute_archive_analysis()
-        # Warning-only benchmarks stay in the offline audit.
+        # Keep secondary rules and warning benchmarks in the offline audit.
+        analysis["theories"] = [t for t in analysis["theories"] if t["active"]]
         analysis["frozen_patterns"] = {
             name: rule for name, rule in analysis["frozen_patterns"].items()
-            if rule["category"] != "danger"
+            if name in PUBLIC_PATTERNS
         }
         return {"dates": analysis["history"], "analysis": analysis}
     except Exception as exc:

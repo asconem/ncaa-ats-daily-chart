@@ -22,7 +22,10 @@ RULES = (
     ('HP', 'Hot pick', '#5945aa', 8, 'Track the opponent of the team with the higher cover rate if that team has covered at least twice in a row.'),
     ('T1', 'Tier-1 union', '#1b3952', 12, 'Track the underdog when the favorite has the higher cover rate and either leads by at least 20 percentage points or has an average ATS margin of zero or less, or above +5.'),
 )
-CATALOG = [dict(code=code, name=name, color=color, active=code in {"DC", "OH", "H15", "BB", "EQ", "F60"},
+PRIMARY = {"DC", "OH", "H15", "BB", "EQ", "F60"}
+PUBLIC_PATTERNS = {FROZEN_PATTERN_SPECS[idx][0] for code, _, _, idx, _ in RULES
+                   if code in PRIMARY and idx is not None}
+CATALOG = [dict(code=code, name=name, color=color, active=code in PRIMARY,
                 description=info,
                 cutoff=GEN2_CUTOFF_DATE if idx is not None else '2026-12-26')
            for code, name, color, idx, info in RULES]

@@ -332,7 +332,7 @@ Click a colored code to filter the slate. Row shading then grades that rule’s 
 The daily Market record and the Excel/PDF exports retain the original chart convention.
 Select either team for an explanation, both spreads, available prices, rest and venue.
 A tie can put EQ and F60 on opposite sides.
-Six rules are visible initially. Include secondary rules to see all fourteen.
+Only the six primary rules appear in the app. The offline audit retains secondary rules.
 A game with multiple codes is one observation for each applicable rule.
 
 The old rules use the December 23, 2026 cutoff. Hot under 15 (H15) and favorite

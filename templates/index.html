@@ -365,7 +365,6 @@
       #shortlist>h2 span{display:block;margin-left:0}
     }
     #theoryPanel {font-size:13px;line-height:1.45;margin:10px 0}
-    #theoryPanel label {display:inline-flex;align-items:center;gap:4px;margin-left:6px}
     #theoryPanel summary, #archiveContent summary {cursor:pointer;font-weight:bold;padding:6px 0}
     .game-link {background:none;color:inherit;border:0;padding:3px;font:inherit;cursor:pointer}
     .game-link:hover {text-decoration:underline}
@@ -413,7 +412,6 @@
     <div id="dailyRecord" class="record-bar" aria-live="polite">Market ATS Record: —</div>
     <section id="theoryPanel" hidden>
       <strong>Theories</strong> · Select a theory to filter. Select it again to clear. <span id="gradeNote">Row shading grades Market.</span>
-      <label><input id="secondary" type="checkbox" onchange="chooseTheory('')"> Include secondary rules</label>
       <div id="seasonNote"></div>
       <div id="theoryBar" class="theory-bar"></div>
       <div id="theoryNote" aria-live="polite"></div>
@@ -425,7 +423,7 @@
           <div id="quoteNote" class="fine"></div>
           <details id="criteria">
             <summary>How games qualify and rank</summary>
-            <p><b>Research</b> requires a primary theory with at least 50 prior decisions this season and positive ROI at −110. Opposing primary signals cancel out. Secondary rules are for comparison only. Unqualified games stay in the full chart. Live H15 leaders must still be under 15.</p>
+            <p><b>Research</b> requires a primary theory with at least 50 prior decisions this season and positive ROI at −110. Opposing primary signals cancel out. Unqualified games stay in the full chart. Live H15 leaders must still be under 15.</p>
             <p><b>Strong</b> also needs 100 forward decisions, a 95% Wilson lower bound above 52.38%, profitable last 25 games and positive average closing-line value across at least 50 confirmed forward quotes. The current DraftKings spread must be at least as good as the snapshot and priced at −110 or better.</p>
             <p>Each matchup counts once. The first badge is the lead rule. We rank by tier, then the lower confidence bound on cover rate using forward results once there are 100 decisions, otherwise season results. Last 25 ROI, average CLV, retaining the saved spread or better and movement toward the team break ties. Missing movement or CLV counts as zero. Overlapping rules earn no bonus.</p>
             <p>Ranks use earlier dates only. Forward results include games after each rule was defined. CLV is the saved spread minus the closing spread. Historical estimates lack a confirmed snapshot sportsbook. These screens are exploratory and do not guarantee a profit.</p>
@@ -658,9 +656,6 @@
       document.getElementById("quoteNote").textContent = observed ?
         "ESPN quotes as of "+new Date(observed).toLocaleString("en-US",{timeZone:"America/New_York"})+" ET. Sync Scores to refresh. Grades use the saved spread." : "";
     }
-    function visibleRules() {
-      return theories.filter(t => t.active || document.getElementById("secondary").checked);
-    }
     function badge(t) {
       return `<span class="tag" style="background:${t.color}" data-theory="${t.code}" aria-label="${escapeHtml(t.name)}">${escapeHtml(t.code)}</span>`;
     }
@@ -693,7 +688,7 @@
     function drawLegend() {
       tip.remove();
       document.getElementById("theoryPanel").hidden = !theories.length;
-      const rules = visibleRules();
+      const rules = theories;
       document.getElementById("theoryBar").innerHTML =
         [{code:"",name:"All games"}, ...rules].map(t => {
           const n = currentRows.filter(r => !t.code || r.info.tags[t.code]).length;
@@ -734,11 +729,11 @@
         <p><b>${isReplay?"Replay · ":""}${c.level}</b> · ${lead ? escapeHtml(lead.name)+" leads on prior results." : escapeHtml(c.reason)}</p>
         ${lead ? `<p>Before this slate · ${wl(lead.prior.overall)} overall · ${wl(lead.prior.last25)} last 25 · ${wl(lead.prior.forward)} forward · ${signedText(lead.prior.clv)} pts average CLV${lead.prior.estimated?" (estimated)":""}</p>` : ""}
         ${lead && !isReplay ? `<p>Latest · ${name(c.side)} ${cell(c.latest,c.price)} · ${escapeHtml(c.book)} · ${signedText(c.movement," pts")} from open</p>` : ""}
-        ${visibleRules().filter(t=>r.info.tags[t.code]).map(t=>{
+        ${theories.filter(t=>r.info.tags[t.code]).map(t=>{
           const s=r.info.tags[t.code], flipped=s!==r._market_side;
           const outcome = flipped ? ({WIN:"LOSS",LOSS:"WIN"}[r._ats_result] || r._ats_result) : r._ats_result;
           return `<p>${badge(t)} <b>${name(s)} ${signedText(r["_"+s+"_spread"])}</b> · ${escapeHtml(outcome)}<br>${escapeHtml(t.description)}</p>`;
-        }).join("") || "No matching visible theories."}
+        }).join("") || "No matching theories."}
         <p>${escapeHtml(context)}</p>
         <table><tr><th>Spread (price)</th><th>${name("away")}</th><th>${name("home")}</th></tr>
         ${line("Open",s=>cell(q(s)?.open ?? r["_"+s+"_open"],q(s)?.open_price ?? r["_"+s+"_open_price"]))}
@@ -769,8 +764,7 @@
       return `<div class="analysis-section-title">Theory results and closing lines</div>
         <p>Forward starts Dec 24, 2026 for existing rules and Dec 27 for H15 and F60. Rules overlap.
         CLV = snapshot − close in points. Historical estimates lack a confirmed snapshot book. Closing splits are retrospective. “Toward” means the tracked spread fell from open to close. “At close” regrades the same team at the final spread. Snapshot ROI uses only saved prices.</p>
-        ${table(list.filter(t=>t.active))}
-        <details><summary>Secondary theories</summary>${table(list.filter(t=>!t.active))}</details>`;
+        ${table(list)}`;
     }
     function renderTable(rows) {
       const tbody = document.getElementById("chartBody");

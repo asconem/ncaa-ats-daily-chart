@@ -4,10 +4,9 @@ from statistics import mean
 
 from src.archive import compute_edge_stats, enrich_graded_rows_with_streaks
 from src.markets import market_data, quote_for, TEAM_IDS
-from src.research import CATALOG, matches, theory_samples
+from src.research import CATALOG, PRIMARY, matches, theory_samples
 
 BREAK_EVEN = 11 / 21
-PRIMARY = {t['code'] for t in CATALOG if t['active']}
 
 
 def lower_bound(record):
@@ -109,6 +108,8 @@ def slate_report(store, date, rows, today, games):
     samples = theory_samples(graded, markets)
     theories, prior = [], {}
     for t in CATALOG:
+        if not t['active']:
+            continue
         code = t['code']
         items = samples[code]
         prior[code] = profile([r for r in items if r['_date'] < date], t['cutoff'])
@@ -119,7 +120,7 @@ def slate_report(store, date, rows, today, games):
     for row in enriched:
         if row['_date'] != date:
             continue
-        tags = matches(row)
+        tags = {c: side for c, side in matches(row).items() if c in PRIMARY}
         game = live.get(str(row.get('_event_id')), {})
         insights.append(dict(tags=tags, days=[row['_away_days_since'], row['_home_days_since']],
             quotes={s: quote_for(row, markets, s) for s in ('away','home')},

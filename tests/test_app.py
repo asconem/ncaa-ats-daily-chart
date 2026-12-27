@@ -341,7 +341,9 @@ class ArchiveEndpointTests(unittest.TestCase):
         self.assertEqual(archive["dates"][0]["date"], date)
         self.assertEqual(archive["analysis"]["wins"], 1)
         self.assertEqual(archive["analysis"]["discovery_cutoff"], "2026-12-08")
-        self.assertIn("frozen_patterns", archive["analysis"])
+        self.assertEqual(len(archive["analysis"]["frozen_patterns"]), 4)
+        self.assertEqual({t["code"] for t in archive["analysis"]["theories"]},
+                         {"DC", "OH", "H15", "BB", "EQ", "F60"})
         self.assertIn("baselines", archive["analysis"])
         self.assertIn("side_role", archive["analysis"])
         self.assertIn("periods", archive["analysis"])
